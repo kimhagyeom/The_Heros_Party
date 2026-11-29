@@ -19,15 +19,20 @@ public class BossController : Enemy
     [SerializeField] List<PhaseInfo> phases;
     [SerializeField] float idleTime;
     [SerializeField] float retryDelay = 0.2f;
+    [SerializeField] float restTime = 3f;        // 대기 상태 (평소보다 김)
     [SerializeField] private AttackTelegraph telegraph;
     [SerializeField] private PhaseGimmickPattern gimmickPattern;
     [SerializeField] List<BossPattern> openingPatterns;
+    [SerializeField] BossPattern iceSpike2;
+    [SerializeField] private float farDistance = 12f; // 플레이어랑 떨어진 거리
+    private int openingIndex;
     List<BossPattern> bag = new List<BossPattern>();
     // 시아 범위
     [SerializeField] float visualRange;
     int shieldTriggerIndex; //발동한 보호막 트리거 수
     float pendingStunDuration; //패턴 종료 휴 기절
-    float pendingStunMultiplier = 1f;
+    float pendingStunMultiplier = 1f;    
+    int attackCount;
 
     public void RequestStun(float duration, float multiplier)
     {
@@ -92,6 +97,8 @@ public class BossController : Enemy
         PlayerController pc = target.GetComponentInParent<PlayerController>();
         int layer = pc != null ? pc.HurtboxLayer : target.gameObject.layer;
 
+        openingIndex = 0;
+
         ctx = new BossContext
         {
             target = target,
@@ -103,6 +110,7 @@ public class BossController : Enemy
             //boss = transform,
         };
         phaseIndex = 0;
+        attackCount = 0;
         shieldTriggerIndex = 0;
         PickNext();
     }
@@ -130,6 +138,15 @@ public class BossController : Enemy
             StartPattern(next);                          // [변경]
             return;
         }
+
+        if (openingPatterns != null && openingIndex < openingPatterns.Count)
+        {
+            BossPattern opening = openingPatterns[openingIndex];
+            openingIndex++;
+            Debug.Log($"[Boss] 첫 공격 {openingIndex}: {opening.name}");
+            StartPattern(opening);
+            return;
+        }
         // List<BossPattern> candidates = phases[phaseIndex].patterns.FindAll(p=> p != null && p.CanUse() && p.InRange(transform.position, ctx.target.position));
 
         // if(candidates.Count == 0) 
@@ -140,6 +157,16 @@ public class BossController : Enemy
         //     return;
         // }
         // BossPattern picked = candidates[Random.Range(0, candidates.Count)];
+
+        Vector3 diff = ctx.target.position - transform.position;
+        diff.y = 0f;
+        if (iceSpike2 != null && diff.magnitude > farDistance)
+        {
+            Debug.Log($"[Boss] 플레이어가 멀어서 얼음가시2 확정 ({diff.magnitude:F1}m)");
+            StartPattern(iceSpike2);
+            // bag.Remove(iceSpike2); 기획 확인 후 수정 예정
+            return;
+        }
 
         BossPattern picked = DrawFromBag();
         if (picked == null)                     // 페이즈에 패턴이 하나도 없을 때 대비
@@ -167,6 +194,7 @@ public class BossController : Enemy
     }
     private void OnPatternEnd() // current 비우고 PickNext
     {
+        BossPattern ended = current; 
         current = null;
         if(pendingStunDuration > 0f)
         {
@@ -176,9 +204,18 @@ public class BossController : Enemy
             Stun(d,m);
             return;
         }
-        state = BossState.Chase;   // 쉬는 동안 추적
-        ResumeMoving();
-        waitRoutine = StartCoroutine(WaitThenPick(idleTime));
+        //state = BossState.Chase;   // 쉬는 동안 추적
+        //ResumeMoving();
+        state = BossState.Idle;
+        if (ended != null && ended.CountThis) attackCount++;        
+        float delay = idleTime;
+        if (attackCount >= 3)          // 3번 공격 → 대기 상태
+        {
+            attackCount = 0;
+            delay = restTime;
+        }
+        Debug.Log($"[Boss] {ended?.name} 끝, 공격 {attackCount}회, 대기 {delay}초");
+        waitRoutine = StartCoroutine(WaitThenPick(delay));
     }
 
     // 진행 중인 패턴과 대기 코루틴을 모두 끊음
@@ -198,6 +235,7 @@ public class BossController : Enemy
         if (next < phases.Count && ratio <= phases[next].hpRatio)
         {
             phaseIndex = next;
+            bag.Clear();
             if (phases[phaseIndex].entryPhasePattern != null)
                 pendingPattern = phases[phaseIndex].entryPhasePattern;
             Debug.Log($"[Boss] {phaseIndex + 1}페이즈 진입 (HP {ratio:P0})");
@@ -238,13 +276,13 @@ public class BossController : Enemy
         dir.y = 0f;
         return dir;
     }
-    void UpdateChase()
-    {
-        if (ctx.target == null) return;
-        Vector3 dir = FlatDirTo(ctx.target.position);
-        movement.LookAt(dir);
-        movement.MoveTo(ctx.target.position);
-    }
+    // void UpdateChase()
+    // {
+    //     if (ctx.target == null) return;
+    //     Vector3 dir = FlatDirTo(ctx.target.position);
+    //     movement.LookAt(dir);
+    //     movement.MoveTo(ctx.target.position);
+    // }
     void StopMoving()
     {
         if (agent == null || !agent.isOnNavMesh) return;
@@ -288,6 +326,6 @@ public class BossController : Enemy
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, visualRange);
+        Gizmos.DrawWireSphere(transform.position, farDistance);
     }
 }

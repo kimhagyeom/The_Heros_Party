@@ -870,7 +870,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
   teleportPattern: {fileID: 860130273}
-  iceSpikePrefab: {fileID: 2691841446480377768, guid: e0fc6226af12e4f99b1bb4fff0e72379, type: 3}
+  iceSpikePrefabs:
+  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
+  - {fileID: 1084463294881815414, guid: 720c0c2bdb0afe848b2bdc779012b875, type: 3}
   iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
   spikeLifeTime: 1.4
   shardLifeTime: 10
@@ -5582,9 +5584,14 @@ MonoBehaviour:
     entryPhasePattern: {fileID: 1922800657}
   idleTime: 1
   retryDelay: 0.2
+  restTime: 3
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
-  openingPatterns: []
+  openingPatterns:
+  - {fileID: 745653514}
+  - {fileID: 212527754}
+  iceSpike2: {fileID: 212527754}
+  farDistance: 12
   visualRange: 10
 --- !u!114 &1506927872
 MonoBehaviour:
