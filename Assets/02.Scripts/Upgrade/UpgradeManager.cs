@@ -44,6 +44,8 @@ public class UpgradeManager : Singleton<UpgradeManager>
                 }
         }
 
+        ApplyEffects(upgradeData);
+
         if (upgradeData.upgrade_Grade == UpgradeGrade.Special)
         {
             progress.takenSpecials.Add(upgradeData.upgrade_ID);
@@ -108,6 +110,20 @@ public class UpgradeManager : Singleton<UpgradeManager>
         applySkill.windup_Time -= upgradeData.windup_Increment;
         applySkill.range *= 1f + upgradeData.range_Increment; // 부채꼴
         applySkill.length *= 1f + upgradeData.range_Increment; // 박스
+    }
+    public void ApplyEffects(UpgradeData data)
+    {
+        if(data.upgradeEffect == null) return;
+
+        UpgradeContext ctx = new();
+        
+        if (data.target_Type == UpgradeTargetType.Normal_Attack)
+            ctx.weaponData = playerAttack.FindWeapon(data.target_ID);  
+        else
+            ctx.skillData = GetSkill(data.target_ID);
+        
+        foreach (var effect in data.upgradeEffect)            // 3. 효과 돌리기
+            if (effect != null) effect.Apply(ctx);
     }
 
     public void Replay(List<int> savedIds, Dictionary<int, UpgradeData> lookup)

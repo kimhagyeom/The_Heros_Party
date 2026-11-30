@@ -1359,7 +1359,7 @@ MonoBehaviour:
   playerController: {fileID: 756309399}
   playerAttack: {fileID: 756309398}
   upgrades: 
-  specialTriggerCount: 3
+  specialTriggerCount: 1
 --- !u!4 &372827356
 Transform:
   m_ObjectHideFlags: 0

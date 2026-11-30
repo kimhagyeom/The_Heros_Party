@@ -42,6 +42,8 @@ public class UpgradeData : ScriptableObject
     public UpgradeSkills upgradeSkills;
     public UpgradeStatus status_Increment;
     public UpgradeTargetType target_Type;
+    public UpgradeEffect[] upgradeEffect;
+    public UpgradeContext upgradeContext;
     public int target_ID;
     public bool is_Enabled = true;
     public string display_Name;
