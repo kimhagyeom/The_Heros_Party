@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class MagicMissilePattern : BossPattern
 {
@@ -12,13 +13,35 @@ public class MagicMissilePattern : BossPattern
     [SerializeField] private float telegraphWidth = 0.3f;  // 경고선 두께
     [SerializeField] private float spawnHeight = 1f;       // 발사 높이
 
+    [Header("이동 (임시, 기획 확인)")]
+    [SerializeField] private float moveDistance = 4f;      // 뒤로 비행하는 거리
+
+    private NavMeshAgent agent;
+
+    void Start()
+    {
+        agent = GetComponentInParent<NavMeshAgent>();
+    }
+
     protected override IEnumerator Execute(BossContext ctx)
     {
-        //조준 및 예고,발사 전까지 플레이어 방향으로 경고선 유지
+        // 플레이어 반대 방향으로 이동할지 정하기 (뒤에 벽이 있으면 제자리)
+        Vector3 away = -GetDirToTarget(ctx);
+        bool canMove = false;
+        if (agent != null)
+        {
+            Vector3 start = agent.transform.position;
+            canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
+        }
+
+        //조준 및 예고,발사 전까지 플레이어 방향으로 경고선 유지 (그동안 뒤로 비행)
         Vector3 dir = transform.forward;
         float t = 0f;
         while (t < D.warningTime)
         {
+            if (canMove)
+                agent.Move(away * (moveDistance / D.warningTime) * Time.deltaTime);
+
             dir = GetDirToTarget(ctx);
             ctx.telegraph.ShowBoxAt(transform.position, Quaternion.LookRotation(dir), telegraphWidth, D.Missile_Range);
             t += Time.deltaTime;

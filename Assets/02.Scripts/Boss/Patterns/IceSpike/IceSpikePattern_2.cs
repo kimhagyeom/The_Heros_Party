@@ -95,12 +95,4 @@ public class IceSpikePattern_2 : BossPattern
             Projectile p = projectileAttack.Shoot(iceShardPrefab, lastPos, rot, settings, dmg); 
         }
     }
-
-    IEnumerator RunAndWait(BossPattern pattern, BossContext ctx)
-    {
-        if(pattern == null || ctx == null) yield break;
-
-        pattern.Run(ctx, null);
-        while(pattern.IsRunning) yield return null;
-    }
 }

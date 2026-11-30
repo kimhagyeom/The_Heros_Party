@@ -302,7 +302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeteorPattern
   data: {fileID: 11400000, guid: bb43dbde06a3c41d2b3007d57d854768, type: 2}
   meteorPrefab: {fileID: 60762599081345009, guid: 9e89ee9a2adbb42afa8eb9d4f0b89868, type: 3}
-  burnGroundPrefab: {fileID: 6803207366237250946, guid: 109474ba844e1da4d8051a13d9081c83, type: 3}
+  burnGroundPrefab: {fileID: -348883060266005948, guid: ac91134b7727f4bf3b58fb1579a035ce, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
   fallSpeed: 3
   burnground_Damage: 6
@@ -539,7 +539,7 @@ Transform:
   m_GameObject: {fileID: 182269651}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 220, y: 8, z: 200}
+  m_LocalPosition: {x: 1200, y: 8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2697,6 +2697,9 @@ MonoBehaviour:
   shardLifeTime: 10
   shardRadius: 0.3
   shardPierce: 0
+  keepDistance: 10
+  stepAngle: 90
+  moveTimeout: 2
 --- !u!1 &748225366
 GameObject:
   m_ObjectHideFlags: 0
@@ -3122,7 +3125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 3
   arrivalPoint: {fileID: 336331296}
   roomType: 0
   spawnEntries:
@@ -3259,7 +3262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 1
   arrivalPoint: {fileID: 0}
   roomType: 0
   spawnEntries:
@@ -3722,6 +3725,9 @@ MonoBehaviour:
   lighting_duration: 0.2
   burnground_Damage: 6
   maxPickTries: 10
+  teleport: {fileID: 860130273}
+  mapCenter: {fileID: 176700969}
+  teleportRadius: 8
 --- !u!1001 &1086605427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4109,7 +4115,12 @@ MonoBehaviour:
   startRoom: {fileID: 801012099}
   player: {fileID: 756309399}
   deathDelay: 1
-  rooms: []
+  rooms:
+  - {fileID: 801012099}
+  - {fileID: 2077626094}
+  - {fileID: 772306095}
+  - {fileID: 1374857830}
+  - {fileID: 1941100880}
   roomIndex: 0
 --- !u!4 &1114284655
 Transform:
@@ -4472,6 +4483,7 @@ MonoBehaviour:
   infection: 0
   telegraphWidth: 0.3
   spawnHeight: 1
+  moveDistance: 8
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -5035,7 +5047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 4
   arrivalPoint: {fileID: 1892502274}
   roomType: 0
   spawnEntries:
@@ -5542,9 +5554,6 @@ MonoBehaviour:
   - hpRatio: 1
     patterns:
     - {fileID: 1079522255}
-    - {fileID: 1190375459}
-    - {fileID: 212527754}
-    - {fileID: 745653514}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
@@ -6981,7 +6990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 5
   arrivalPoint: {fileID: 1025624075}
   roomType: 2
   spawnEntries: []
@@ -7284,7 +7293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 2
   arrivalPoint: {fileID: 1071961466}
   roomType: 0
   spawnEntries:
