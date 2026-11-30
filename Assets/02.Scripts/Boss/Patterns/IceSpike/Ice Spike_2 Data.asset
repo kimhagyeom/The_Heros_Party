@@ -18,6 +18,7 @@ MonoBehaviour:
   warningTime: 0.5
   damage: 15
   atk_Range: 20
+  countThis: 1
   Spike_Set_Count: 3
   Spike_interval: 0.3
   S_Spike_Radius: 2

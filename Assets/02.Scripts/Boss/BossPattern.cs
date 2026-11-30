@@ -9,6 +9,7 @@ public abstract class BossPattern : MonoBehaviour
     [SerializeField] protected BossPatternData data;
 
     public bool IsRunning { get; private set; }
+    public bool CountThis => data == null || data.countThis;
 
     float lastEndTime = -999f;           // 마지막으로 끝난 시각 (쿨타임용)
     Coroutine routine;                    // 멈출 때 필요

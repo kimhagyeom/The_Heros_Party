@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class IceSpikePattern : BossPattern
 {
-    [SerializeField] private GameObject iceSpikePrefab;
+    [SerializeField] private GameObject[] iceSpikePrefabs;
     [SerializeField] private Projectile iceShardPrefab;
     readonly AoeAttack aoeAttack = new AoeAttack();
     readonly ProjectileAttack projectileAttack = new ProjectileAttack();
@@ -18,7 +18,7 @@ public class IceSpikePattern : BossPattern
 
 
     protected override IEnumerator Execute(BossContext ctx)
-    {
+    {        
         float[] radii = {D.S_Spike_Radius, D.M_Spike_Radius, D.L_Spike_Radius};
         GameObject lastSpike = null;
         Vector3 lastPos = Vector3.zero;
@@ -32,7 +32,7 @@ public class IceSpikePattern : BossPattern
 
         //for(int set = 0; set < D.Spike_Set_Count; set++) // SetCount 필요 없을듯?
         //{
-            for (int i = 0; i < radii.Length; i++)
+            for (int i = 0; i < iceSpikePrefabs.Length; i++)
             {
                 float r = radii[i];
                 // bool isLast = set == D.Spike_Set_Count - 1 && i == radii.Length - 1; //여기도 어차피 작중큰 얼음가시 소환하면 되니까
@@ -45,8 +45,8 @@ public class IceSpikePattern : BossPattern
                 ctx.telegraph.Show(hitbox, atkPos);   
 
                 yield return new WaitForSeconds(D.warningTime);
-                GameObject spike = Instantiate(iceSpikePrefab , atkPos, Quaternion.identity);
-                spike.transform.localScale = Vector3.one * (r * 2f); //프리팹 지름 1기준
+                GameObject spike = Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity);
+                //spike.transform.localScale = Vector3.one * (r * 2f); //프리팹 지름 1기준
                 DamageInfo dmg = new DamageInfo { damage = D.damage };
                 aoeAttack.Execute(atkPos, hitbox , dmg, ctx.targetMask);
                 if (i == radii.Length - 1)
@@ -54,7 +54,6 @@ public class IceSpikePattern : BossPattern
                     lastSpike = spike; 
                     lastPos = lastSpike.transform.position;
                     ctx.telegraph.Hide();
-                    Debug.Log("Last Spike");
                 }
                 else
                 {
@@ -70,7 +69,6 @@ public class IceSpikePattern : BossPattern
     }
     private void SpawnShard(Vector3 lastPos , BossContext ctx)
     {
-        Debug.Log("SpawnShard");
         float step = 360f / D.Shard_Count;
 
         var settings = new ProjectileSettings

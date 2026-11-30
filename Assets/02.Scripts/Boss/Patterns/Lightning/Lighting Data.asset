@@ -18,6 +18,7 @@ MonoBehaviour:
   warningTime: 0.4
   damage: 10
   atk_Range: 0
+  countThis: 0
   lighting_Count: 5
   set_Count: 1
   target_Strike_Count: 1
