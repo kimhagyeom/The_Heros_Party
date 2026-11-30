@@ -20,7 +20,7 @@ MonoBehaviour:
   atk_Range: 10
   countThis: 1
   Spike_Set_Count: 3
-  Spike_interval: 0.3
+  Spike_interval: 0.33
   S_Spike_Radius: 2
   M_Spike_Radius: 3
   L_Spike_Radius: 5

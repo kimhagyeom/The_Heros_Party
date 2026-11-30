@@ -18,9 +18,9 @@ MonoBehaviour:
   warningTime: 0.4
   damage: 10
   atk_Range: 0
-  countThis: 0
-  lighting_Count: 5
-  set_Count: 1
+  countThis: 1
+  lighting_Count: 30
+  set_Count: 5
   target_Strike_Count: 1
   random_Strike_Count: 5
   atk_Interval: 0.2

@@ -64,7 +64,15 @@ public abstract class BossPattern : MonoBehaviour
     {
         tracked.Add(obj);
         return obj;
-    } 
+    }
+
+    // 다른 패턴을 실행하고 끝날 때까지 기다림
+    protected IEnumerator RunAndWait(BossPattern pattern, BossContext ctx)
+    {
+        if (pattern == null) yield break;
+        pattern.Run(ctx, null);
+        while (pattern.IsRunning) yield return null;
+    }
 
     IEnumerator Wrapper(BossContext ctx)
     {

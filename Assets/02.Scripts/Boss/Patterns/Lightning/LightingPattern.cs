@@ -14,9 +14,35 @@ public class LightingPattern : BossPattern
     [SerializeField] private float random_Atk_Radius = 10f;
     [SerializeField] private float lighting_duration = 0.2f;
     [SerializeField] private float burnground_Damage;
-    [SerializeField] private int maxPickTries = 10; 
+    [SerializeField] private int maxPickTries = 10;
+
+    [Header("시전 전 텔레포트")]
+    [SerializeField] private TeleportPattern teleport;
+    [SerializeField] private Transform mapCenter;
+    [SerializeField] private float teleportRadius = 8f;  // 맵 중앙에서 1/3 지점 거리
 
     protected override IEnumerator Execute(BossContext ctx)
+    {
+        // 맵 중앙 기준 원 위의 랜덤한 위치로 텔레포트
+        if (teleport != null && mapCenter != null)
+        {
+            float angle = Random.Range(0f, 360f);
+            Vector3 pos = mapCenter.position + Quaternion.Euler(0f, angle, 0f) * Vector3.forward * teleportRadius;
+            if (NavMesh.SamplePosition(pos, out NavMeshHit teleportHit, 2f, NavMesh.AllAreas))
+            {
+                teleport.OverrideDestiantion = teleportHit.position;
+                yield return RunAndWait(teleport, ctx);
+            }
+        }
+
+        for (int set = 0; set < D.set_Count; set++)
+        {
+            yield return StrikeSet(ctx);
+        }
+    }
+
+    // 1세트: 플레이어 위치 1번 + 주변 랜덤 위치
+    IEnumerator StrikeSet(BossContext ctx)
     {
         // 1. 플레이어 위치를 바닥에 붙여서 기준점으로 (점프·낙하 중이어도 바닥 높이)
         Vector3 basePos = ctx.target.position;
@@ -46,6 +72,11 @@ public class LightingPattern : BossPattern
 
             yield return LightingAttack(strikePos, ctx);
         }
+    }
+
+    protected override void OnStopped()
+    {
+        if (teleport != null) teleport.Stop();
     }
     
     IEnumerator LightingAttack(Vector3 targetPos, BossContext ctx)

@@ -1,5 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic; 
+using System.Collections.Generic;
+using UnityEngine.AI;
 
 // 테스트용 AI: 추적 → 선딜 → 판정 1회 → 후딜 → 추적
 // 슈퍼아머/둔화는 아직 미구현
@@ -122,8 +123,8 @@ public class EnemyAI_S : MonoBehaviour
             StartWindup(toTarget);
             return;
         }
-        // 도망(근접 사거리 밖 , 대신 fleeRange안이면 도망)
-        if (isRanged && toTarget.sqrMagnitude < fleeRange * fleeRange)
+        // 도망(근접 사거리 밖 , 대신 fleeRange안이면 도망) - 도망칠 곳이 없으면 아래 원거리 공격으로
+        if (isRanged && toTarget.sqrMagnitude < fleeRange * fleeRange && CanFlee(toTarget))
         {
             repathTimer -= Time.deltaTime;
             if (repathTimer <= 0f)
@@ -168,6 +169,13 @@ public class EnemyAI_S : MonoBehaviour
             movement.MoveTo(target.position);
         }
     }
+    // 도망칠 방향에 맵 끝(NavMesh 경계)이 있으면 false
+    bool CanFlee(Vector3 toTarget)
+    {
+        Vector3 fleePos = transform.position - toTarget.normalized * fleeDistance;
+        return !NavMesh.Raycast(transform.position, fleePos, out _, NavMesh.AllAreas);
+    }
+
     private void CheckAttackList(Vector3 toTarget)
     {
         canAttackList.Clear();

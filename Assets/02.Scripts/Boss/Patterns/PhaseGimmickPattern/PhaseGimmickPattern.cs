@@ -42,13 +42,6 @@ public class PhaseGimmickPattern : BossPattern
         if (wall != null) wall.Stop(); // 보호막이 끝나면 남은 벽 정리
     }
 
-    IEnumerator RunAndWait(BossPattern pattern, BossContext ctx)
-    {
-        if (pattern == null) yield break;
-        pattern.Run(ctx, null);
-        while (pattern.IsRunning) yield return null;
-    }
-
     protected override void OnStopped()
     {
         if (push != null) push.Stop();

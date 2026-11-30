@@ -302,7 +302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeteorPattern
   data: {fileID: 11400000, guid: bb43dbde06a3c41d2b3007d57d854768, type: 2}
   meteorPrefab: {fileID: 60762599081345009, guid: 9e89ee9a2adbb42afa8eb9d4f0b89868, type: 3}
-  burnGroundPrefab: {fileID: 6803207366237250946, guid: 109474ba844e1da4d8051a13d9081c83, type: 3}
+  burnGroundPrefab: {fileID: -348883060266005948, guid: ac91134b7727f4bf3b58fb1579a035ce, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
   fallSpeed: 3
   burnground_Damage: 6
@@ -539,7 +539,7 @@ Transform:
   m_GameObject: {fileID: 182269651}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 220, y: 8, z: 200}
+  m_LocalPosition: {x: 1200, y: 8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -869,8 +869,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
-  teleportPattern: {fileID: 0}
-  iceSpikePrefab: {fileID: 2691841446480377768, guid: e0fc6226af12e4f99b1bb4fff0e72379, type: 3}
+  teleportPattern: {fileID: 860130273}
+  iceSpikePrefabs:
+  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
+  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
   iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
   spikeLifeTime: 1.4
   shardLifeTime: 10
@@ -953,6 +955,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShieldPattern
   data: {fileID: 11400000, guid: 2522a8da61836814f975dfffa4836365, type: 2}
   failPattern: {fileID: 39959408}
+  shieldPrefab: {fileID: 6944478496352457897, guid: 9fa6ed43beaf5445a85f9697e608cc7b, type: 3}
+  effectPosOffset: {x: 0, y: 4.8, z: -3}
 --- !u!4 &243894807
 Transform:
   m_ObjectHideFlags: 0
@@ -1535,7 +1539,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5089696355432504392, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1889691557}
+    - targetCorrespondingSourceObject: {fileID: 1839338785793108110, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 406395367}
   m_SourcePrefab: {fileID: 100100000, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
+--- !u!1 &406395366 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1839338785793108110, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
+  m_PrefabInstance: {fileID: 406395365}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &406395367
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406395366}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1591702503418287443, guid: 4b6d581157b50154f81b6a250bc5b1dc, type: 3}
 --- !u!4 &406395369 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2407832078501346132, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
@@ -2654,12 +2688,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern
   data: {fileID: 11400000, guid: c4dd94241afef2e4585d13a0c8de8396, type: 2}
-  iceSpikePrefab: {fileID: 2691841446480377768, guid: e0fc6226af12e4f99b1bb4fff0e72379, type: 3}
+  iceSpikePrefabs:
+  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
+  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
+  - {fileID: 1084463294881815414, guid: 720c0c2bdb0afe848b2bdc779012b875, type: 3}
   iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
   spikeLifeTime: 1.4
   shardLifeTime: 10
   shardRadius: 0.3
   shardPierce: 0
+  keepDistance: 10
+  stepAngle: 90
+  moveTimeout: 2
 --- !u!1 &748225366
 GameObject:
   m_ObjectHideFlags: 0
@@ -2975,6 +3015,7 @@ MonoBehaviour:
   attackMoveSpeedRate: 0.1
   dashEffectPos: {fileID: 828648178}
   dashEffectPrefab: {fileID: 103259545581077082, guid: 507e21510a664854a9595a66ea4d3336, type: 3}
+  hitbox: {fileID: 1872523177}
   stats:
     Character_ID: 1001
     Character_Name: "\uC544\uB974\uB9C8"
@@ -2996,6 +3037,7 @@ MonoBehaviour:
     base_Atk: 10
     currentStamina: 0
     currentInfection: 0
+  isDash: 0
   facingSign: 0
 --- !u!143 &756309400
 CharacterController:
@@ -3037,6 +3079,7 @@ Transform:
   m_Children:
   - {fileID: 638214807}
   - {fileID: 1595809368}
+  - {fileID: 1872523176}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &756309402
@@ -3082,7 +3125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 3
   arrivalPoint: {fileID: 336331296}
   roomType: 0
   spawnEntries:
@@ -3132,7 +3175,7 @@ Transform:
   m_GameObject: {fileID: 772306094}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 420}
+  m_LocalPosition: {x: 600, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3188,7 +3231,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: 72804ef9758d88143a9df718342db369, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &801012098
 Transform:
@@ -3219,7 +3262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 1
   arrivalPoint: {fileID: 0}
   roomType: 0
   spawnEntries:
@@ -3677,11 +3720,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 6803207366237250946, guid: 109474ba844e1da4d8051a13d9081c83, type: 3}
+  burnGroundPrefab: {fileID: 1083489332881716135, guid: 634af92d79c604ee3ac9380de0febb0f, type: 3}
   random_Atk_Radius: 10
   lighting_duration: 0.2
   burnground_Damage: 6
   maxPickTries: 10
+  teleport: {fileID: 860130273}
+  mapCenter: {fileID: 176700969}
+  teleportRadius: 8
 --- !u!1001 &1086605427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4069,7 +4115,12 @@ MonoBehaviour:
   startRoom: {fileID: 801012099}
   player: {fileID: 756309399}
   deathDelay: 1
-  rooms: []
+  rooms:
+  - {fileID: 801012099}
+  - {fileID: 2077626094}
+  - {fileID: 772306095}
+  - {fileID: 1374857830}
+  - {fileID: 1941100880}
   roomIndex: 0
 --- !u!4 &1114284655
 Transform:
@@ -4432,6 +4483,7 @@ MonoBehaviour:
   infection: 0
   telegraphWidth: 0.3
   spawnHeight: 1
+  moveDistance: 8
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -4995,7 +5047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 4
   arrivalPoint: {fileID: 1892502274}
   roomType: 0
   spawnEntries:
@@ -5051,7 +5103,7 @@ Transform:
   m_GameObject: {fileID: 1374857829}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 420, y: 0, z: 420}
+  m_LocalPosition: {x: 900, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5472,7 +5524,7 @@ Transform:
   m_GameObject: {fileID: 1506927868}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 220, y: 6, z: 200}
+  m_LocalPosition: {x: 1200, y: 6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5502,20 +5554,24 @@ MonoBehaviour:
   - hpRatio: 1
     patterns:
     - {fileID: 1079522255}
-    - {fileID: 1190375459}
-    - {fileID: 212527754}
-    - {fileID: 860130273}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
-    - {fileID: 745653514}
     - {fileID: 1079522255}
     - {fileID: 1190375459}
+    - {fileID: 745653514}
+    - {fileID: 212527754}
     entryPhasePattern: {fileID: 1922800657}
   idleTime: 1
   retryDelay: 0.2
+  restTime: 3
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
+  openingPatterns:
+  - {fileID: 745653514}
+  - {fileID: 212527754}
+  iceSpike2: {fileID: 212527754}
+  farDistance: 12
   visualRange: 10
 --- !u!114 &1506927872
 MonoBehaviour:
@@ -5760,7 +5816,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6364237044113581512, guid: 002406b3b97c9654db3a825d4663d970, type: 3}
       insertIndex: -1
       addedObject: {fileID: 748416088}
+    - targetCorrespondingSourceObject: {fileID: 6057359853007856512, guid: 002406b3b97c9654db3a825d4663d970, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1521756997}
   m_SourcePrefab: {fileID: 100100000, guid: 002406b3b97c9654db3a825d4663d970, type: 3}
+--- !u!1 &1521756996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6057359853007856512, guid: 002406b3b97c9654db3a825d4663d970, type: 3}
+  m_PrefabInstance: {fileID: 1521756995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1521756997
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521756996}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8537895941509321902, guid: 4b6d581157b50154f81b6a250bc5b1dc, type: 3}
 --- !u!4 &1521756999 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 428024503541493793, guid: 002406b3b97c9654db3a825d4663d970, type: 3}
@@ -5844,12 +5930,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8011744994893499259, guid: 591a12311f2c299448a1e0469b054477, type: 3}
       insertIndex: -1
       addedObject: {fileID: 410393282}
+    - targetCorrespondingSourceObject: {fileID: 2630273698335433181, guid: 591a12311f2c299448a1e0469b054477, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1530279504}
   m_SourcePrefab: {fileID: 100100000, guid: 591a12311f2c299448a1e0469b054477, type: 3}
+--- !u!1 &1530279502 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2630273698335433181, guid: 591a12311f2c299448a1e0469b054477, type: 3}
+  m_PrefabInstance: {fileID: 1530279501}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1530279503 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6445635791097173327, guid: 591a12311f2c299448a1e0469b054477, type: 3}
   m_PrefabInstance: {fileID: 1530279501}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &1530279504
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530279502}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2745735111628161391, guid: 4b6d581157b50154f81b6a250bc5b1dc, type: 3}
 --- !u!1 &1584538337
 GameObject:
   m_ObjectHideFlags: 0
@@ -6542,6 +6658,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849636546}
   m_CullTransparentMesh: 1
+--- !u!1 &1872523175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1872523176}
+  - component: {fileID: 1872523177}
+  m_Layer: 9
+  m_Name: hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1872523176
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872523175}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 756309401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1872523177
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872523175}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.0463583
+  m_Height: 4.0923185
+  m_Direction: 1
+  m_Center: {x: -0.046358105, y: 0.68688333, z: 0}
 --- !u!1 &1889691553 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5089696355432504392, guid: dbfd218cef5857b4da0142584d75e3e2, type: 3}
@@ -6819,7 +6990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 5
   arrivalPoint: {fileID: 1025624075}
   roomType: 2
   spawnEntries: []
@@ -6855,7 +7026,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: fbe1f741885794908afc9f593dfd9963, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 14fa8608cd260b74f898020ac43ab1b9, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1941100882
 Transform:
@@ -6866,7 +7037,7 @@ Transform:
   m_GameObject: {fileID: 1941100879}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 220, y: 0, z: 200}
+  m_LocalPosition: {x: 1200, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7122,7 +7293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e701feceb8f04bfcadef095199c2704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  roomIndex: 0
+  roomIndex: 2
   arrivalPoint: {fileID: 1071961466}
   roomType: 0
   spawnEntries:
@@ -7161,7 +7332,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: e4b3a7dffa40fdc4da9e03dce371e8a3, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &2077626096
 Transform:
@@ -7172,7 +7343,7 @@ Transform:
   m_GameObject: {fileID: 2077626093}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 420, y: 0, z: 0}
+  m_LocalPosition: {x: 300, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
