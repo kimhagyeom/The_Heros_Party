@@ -20,9 +20,10 @@ MonoBehaviour:
   atk_Range: 20
   countThis: 1
   Spike_Set_Count: 2
-  Spike_interval: 0.33
-  S_Spike_Radius: 2
-  M_Spike_Radius: 3
-  L_Spike_Radius: 5
-  Shard_Count: 8
-  Shard_Speed: 6
+  Spike_interval: 0.15
+  S_Spike_Radius: 5
+  M_Spike_Radius: 0
+  L_Spike_Radius: 10
+  Shard_Count: 0
+  Shard_Speed: 0
+  Shard_Damage: 0

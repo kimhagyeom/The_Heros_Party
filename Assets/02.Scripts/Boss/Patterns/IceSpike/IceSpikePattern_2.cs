@@ -4,95 +4,83 @@ using UnityEngine;
 public class IceSpikePattern_2 : BossPattern
 {
     [SerializeField] private TeleportPattern teleportPattern;
-    [SerializeField] private GameObject[] iceSpikePrefabs;
-    [SerializeField] private Projectile iceShardPrefab;
-    readonly AoeAttack aoeAttack = new AoeAttack();
-    readonly ProjectileAttack projectileAttack = new ProjectileAttack();
-    
+    [SerializeField] private GameObject iceSpikePrefab;
+
     IceSpikeData D => (IceSpikeData)data;
 
-    [Header("시트에 없는 값 (임시, 기획 확인)")]
-    [SerializeField] private float spikeLifeTime = 1.4f;
-    [SerializeField] private float shardLifeTime = 10f;
-     [SerializeField] float shardRadius = 0.3f; // 파편 감지 범위
-    [SerializeField] bool shardPierce = false; //파편 관통 여부
-
+    [Header("수치 조정")]
+    [SerializeField] private float spikeLifeTime = 0.5f;
+    [SerializeField] private int innerSpikeCount = 6;    // 1타 원 둘레 가시 수
+    [SerializeField] private int outerSpikeCount = 14;   // 2타 원 둘레 가시 수
+    [SerializeField] private float ringSpikeScale = 0.7f; // 둘레 가시 크기
 
     protected override IEnumerator Execute(BossContext ctx)
     {
-        float[] radii = {D.S_Spike_Radius, D.L_Spike_Radius};
-        GameObject lastSpike = null;
-        Vector3 lastPos = Vector3.zero;
+        Vector3 center = ctx.target.position;
+        float inner = D.S_Spike_Radius;
+        float outer = D.L_Spike_Radius;
+        DamageInfo dmg = new DamageInfo { damage = D.damage };
 
-        Vector3 targetPos = ctx.target.position;
-        Vector3 dir = targetPos - transform.position;
-        dir.y = 0f;
-        Vector3 atkDir = dir.normalized;
-        
-        if(teleportPattern != null)
+        // 순간이동하는 동안 플레이어 위치에 1타 경고
+        //경고 표시가 보스 자식이라 보스가 이동하면 같이 끌려가서 매 프레임 다시 고정
+        if (teleportPattern != null)
         {
-            teleportPattern.OverrideDestiantion = targetPos;
-            yield return RunAndWait(teleportPattern, ctx);
-        }
-
-        for (int i = 0; i < radii.Length; i++)
-        {
-            float r = radii[i];
-            // bool isLast = set == D.Spike_Set_Count - 1 && i == radii.Length - 1; //여기도 어차피 작중큰 얼음가시 소환하면 되니까
-                
-            var hitbox = new HitboxInfo { shape = HitboxShape.Sector, atk_Type = AttackType.Aoe,atk_Range = 10f, radius = r, angle = 360f };//atk_Range 수정 필요
-            ctx.telegraph.Show(hitbox, targetPos);   
-
-            yield return new WaitForSeconds(D.warningTime);
-            GameObject spike = Instantiate(iceSpikePrefabs[i] , targetPos, Quaternion.identity);
-
-            //spike.transform.localScale = Vector3.one * (r * 2f); //프리팹 지름 1기준
-            
-            DamageInfo dmg = new DamageInfo { damage = D.damage };
-            aoeAttack.Execute(targetPos, hitbox , dmg, ctx.targetMask);
-            if (i == radii.Length - 1)
+            teleportPattern.OverrideDestiantion = center;
+            teleportPattern.Run(ctx, null);
+            while (teleportPattern.IsRunning)
             {
-                lastSpike = spike; 
-                lastPos = lastSpike.transform.position;
-                ctx.telegraph.Hide();
-                Debug.Log("Last Spike");
-            }
-            else
-            {
-                Destroy(spike, spikeLifeTime);
-                yield return new WaitForSeconds(D.Spike_interval);
+                ctx.telegraph.ShowCircleAt(center, inner);
+                yield return null;
             }
         }
 
-        yield return new WaitForSeconds(spikeLifeTime); // 얼음 가시 생존 시간
+        // 1타: 작은 원 (나타나자마자)
+        ctx.telegraph.Hide();
+        SpawnRing(center, inner, innerSpikeCount);
+        HitArea(center, 0f, inner, dmg, ctx);
 
-        if (lastSpike != null) Destroy(lastSpike);
-        SpawnShard(lastPos, ctx);
+        yield return new WaitForSeconds(D.Spike_interval);
+
+        // 2타 경고: 큰원 -작은원
+        ctx.telegraph.ShowRingAt(center, inner, outer);
+        yield return new WaitForSeconds(D.warningTime);
+        ctx.telegraph.Hide();
+
+        // 2타: 공격
+        SpawnRing(center, outer, outerSpikeCount);
+        HitArea(center, inner, outer, dmg, ctx);
+
+        yield return new WaitForSeconds(spikeLifeTime);
     }
-    private void SpawnShard(Vector3 lastPos , BossContext ctx)
+
+    // 원 둘레에 가시를 같은 간격으로 세움
+    void SpawnRing(Vector3 center, float radius, int count)
     {
-        Debug.Log("SpawnShard");
-        float step = 360f / D.Shard_Count;
-
-        var settings = new ProjectileSettings
+        for (int i = 0; i < count; i++)
         {
-            speed = D.Shard_Speed,
-            lifeTime = shardLifeTime,
-            radius = shardRadius,
-            pierce = shardPierce,
-            targetMask = ctx.targetMask,
-            obstacleMask = 0
-        };
-        var dmg = new DamageInfo { damage = D.damage };
-        //var hitbox = new HitboxInfo { shape = HitboxShape.Box, atk_Type = AttackType.Projectile , atk_Range = 10f, width = 4f, length = 4f };//atk_Range 수정 필요
-
-        for(int i = 0; i < D.Shard_Count; i++)
-        {
-            // ctx.telegraph.Show(hitbox, lastPos);
-            float angle = step * i;
-            Quaternion rot = Quaternion.Euler(0, angle, 0);
-        
-            Projectile p = projectileAttack.Shoot(iceShardPrefab, lastPos, rot, settings, dmg); 
+            Vector3 dir = Quaternion.Euler(0f, 360f / count * i, 0f) * Vector3.forward;
+            GameObject spike = Instantiate(iceSpikePrefab, center + dir * radius, Quaternion.identity);
+            spike.transform.localScale = Vector3.one * ringSpikeScale;
+            Destroy(spike, spikeLifeTime);
         }
+    }
+    // inner ~ outer 사이에 있는 대상에게 데미지
+    void HitArea(Vector3 center, float inner, float outer, DamageInfo dmg, BossContext ctx)
+    {
+        foreach (IDamageable target in HitDetector.CheckSectorAoe(center, outer, 360f, ctx.targetMask))
+        {
+            Vector3 diff = target.transform.position - center;
+            diff.y = 0f;
+            if (diff.magnitude < inner) continue;//안쪽
+
+            DamageInfo hit = dmg;
+            hit.hitDirection = diff.normalized;
+            target.TakeDamage(hit);
+        }
+    }
+
+    protected override void OnStopped()
+    {
+        if (teleportPattern != null) teleportPattern.Stop();
     }
 }

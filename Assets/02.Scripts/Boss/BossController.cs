@@ -164,7 +164,7 @@ public class BossController : Enemy
         {
             Debug.Log($"[Boss] 플레이어가 멀어서 얼음가시2 확정 ({diff.magnitude:F1}m)");
             StartPattern(iceSpike2);
-            // bag.Remove(iceSpike2); 기획 확인 후 수정 예정
+            bag.Remove(iceSpike2);   // 확정으로 썼으니 이번 바퀴에서 뺌
             return;
         }
 

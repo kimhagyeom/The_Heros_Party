@@ -870,10 +870,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
   teleportPattern: {fileID: 860130273}
-  iceSpikePrefab: {fileID: 7905114406677285757, guid: 2c8f54e9ed094b0db69be4875235e0c6, type: 3}
-  spikeLifeTime: 0.5
-  innerSpikeCount: 8
-  outerSpikeCount: 12
+  iceSpikePrefab: {fileID: 7905114406677285757, guid: 4efdcf71a4314bb5ac3eb0365b6e5428, type: 3}
+  spikeLifeTime: 0.9
+  innerSpikeCount: 10
+  outerSpikeCount: 20
+  ringSpikeScale: 0.7
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
