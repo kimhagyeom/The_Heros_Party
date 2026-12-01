@@ -101,7 +101,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8596055534137043437}
   - component: {fileID: -6027325465900502313}
-  - component: {fileID: -6195051061101792139}
   m_Layer: 0
   m_Name: IceSpike_L
   m_TagString: Untagged
@@ -140,19 +139,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DelayedVisual
   visual: {fileID: 9113306629441513209}
   delay: 0.2
---- !u!114 &-6195051061101792139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1084463294881815414}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 743c290ac9b90495d84b4186fe45428e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillEffect
-  activeTime: 1
 --- !u!1001 &9024229631415929839
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -5553,7 +5553,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 212527754}
+    - {fileID: 745653514}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
