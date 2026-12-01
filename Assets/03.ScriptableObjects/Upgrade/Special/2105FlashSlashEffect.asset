@@ -9,8 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3263cc6cedb16e447b06b5325e29b49b, type: 3}
-  m_Name: 2001 Effect
-  m_EditorClassIdentifier: Assembly-CSharp::ComboStepEffect
-  stepPercents: f6fffffff6ffffff32000000
-  removeLastStep: 0
+  m_Script: {fileID: 11500000, guid: efa5ada0311b5ee4082fc01bd8ab7cc1, type: 3}
+  m_Name: 2105FlashSlashEffect
+  m_EditorClassIdentifier: Assembly-CSharp::SkillSettingEffect
+  changeMove: 0
+  isPierce: 0
+  hit_Count: 1
+  moveType: 0
+  moveDistance: 0

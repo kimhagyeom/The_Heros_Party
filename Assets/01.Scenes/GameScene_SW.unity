@@ -2718,6 +2718,9 @@ MonoBehaviour:
   shardLifeTime: 10
   shardRadius: 0.3
   shardPierce: 0
+  keepDistance: 6
+  stepAngle: 90
+  moveTimeout: 2
 --- !u!1 &748225366
 GameObject:
   m_ObjectHideFlags: 0
@@ -2947,6 +2950,7 @@ MonoBehaviour:
     m_Bits: 1
   behindDistance: 3.5
   projectileSpawnOffset: 0.5
+  bonusDamage: 0
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3008,6 +3012,7 @@ MonoBehaviour:
   upgradeRangeRate: 1
   upgradeSpeedRate: 1
   hitDetectionWidth: 15
+  fevorCount: 0
   comboResetTime: 0.5
   comboFinishDelay: 0.7
   attackEffectPos: {fileID: 610451482}
@@ -3743,6 +3748,9 @@ MonoBehaviour:
   lighting_duration: 0.2
   burnground_Damage: 6
   maxPickTries: 10
+  teleport: {fileID: 0}
+  mapCenter: {fileID: 0}
+  teleportRadius: 8
 --- !u!1001 &1086605427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4498,6 +4506,7 @@ MonoBehaviour:
   infection: 0
   telegraphWidth: 0.3
   spawnHeight: 1
+  moveDistance: 4
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -5605,7 +5614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df9c7a50d2f14901ad2be4770cd71c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  shieldHP: 100
+  shieldHP: 0
 --- !u!136 &1506927873
 CapsuleCollider:
   m_ObjectHideFlags: 0

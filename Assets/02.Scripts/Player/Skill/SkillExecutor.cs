@@ -12,11 +12,14 @@ public class SkillExecutor : MonoBehaviour
 
     private DPMTracker dpmTracker;
     private CharacterController characterController;
+    private PlayerAttack playerAttack;
+    public int bonusDamage = 0; // 스킬에 의한 추가 피해량
 
     void Awake()
     {
         dpmTracker = GetComponent<DPMTracker>();
         characterController = GetComponent<CharacterController>();
+        playerAttack = GetComponent<PlayerAttack>();
     }
 
     //일섬: 커서 반경 안 + 사거리 안에 있는 적 중 커서에 가장 가까운 적, 없으면 null
@@ -86,6 +89,10 @@ public class SkillExecutor : MonoBehaviour
 
     public void Execute(PlayerController player, SkillData data, Enemy target)
     {
+        if(data.move_Type == MoveType.Move)
+        {
+            StartCoroutine(MoveRoutine(player, data));
+        }
         if (data.atk_Type == AttackType.Melee && data.hitbox_Shape == HitboxShape.Sector)
         {
             StartCoroutine(MeleeSectorRoutine(player, data));
@@ -106,6 +113,7 @@ public class SkillExecutor : MonoBehaviour
 
         Debug.Log($"{data.skill_Name}: {data.atk_Type}/{data.hitbox_Shape} 스킬은 아직 구현 안 됨");
     }
+    
 
     // 일섬?: 대상까지의 경로에 있는 적과 대상을 한 번에 베고 대상의 뒤로 순간이동
     void TargetSlash(PlayerController player, SkillData data, Enemy target)
@@ -126,10 +134,34 @@ public class SkillExecutor : MonoBehaviour
         if (target.TryGetComponent(out IDamageable targetDamageable))
             hitTargets.Add(targetDamageable); // 대상은 경로(최대 length) 밖이어도 항상 맞음
 
-        foreach (IDamageable hit in hitTargets)
-            DealDamage(player, hit, data);
-
+        if(data.hit_Count >= 1)
+        {
+            for (int i = 1; i <= data.hit_Count; i++)
+            {
+                foreach (IDamageable hit in hitTargets)
+                    DealDamage(player, hit, data);
+            }
+        }
         player.Teleport(destination);
+    }
+    // 이동 스킬: 이동만 하고 공격은 없음
+    IEnumerator MoveRoutine(PlayerController player, SkillData data)
+    {
+        Vector3 dir = player.transform.forward;
+        float moveDistance = GetDistanceBeforeWall(player.transform, dir, data.move_Distance);
+        float elapsed = 0f;
+        if (data.move_Time <= 0f)
+        {
+            characterController.Move(dir * moveDistance);
+            yield break;
+        }
+        while (elapsed < data.move_Time)
+        {
+            float step = moveDistance * Time.deltaTime / data.move_Time;
+            characterController.Move(dir * step);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
     }
 
     // 단검 쇄도: 바라보는 방향 기준으로 확산각 안에 투사체를 고르게 퍼뜨려 발사
@@ -207,6 +239,8 @@ public class SkillExecutor : MonoBehaviour
     void DealDamage(PlayerController player, IDamageable target, SkillData d)
     {
         float damage = Mathf.Floor(player.stats.base_Atk * d.dmg_Rate + 0.5f);
+        damage *= bonusDamage > 0 ? 1f + bonusDamage/100f : 1f;
+        Debug.Log(damage);
 
         Vector3 hitDirection = target.transform.position - player.transform.position;
         hitDirection.y = 0f;

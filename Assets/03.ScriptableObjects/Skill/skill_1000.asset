@@ -30,7 +30,7 @@ MonoBehaviour:
   length: 0
   move_Type: 0
   move_Distance: 0
-  move_Time: 0
+  move_Time: 1
   has_Invincibility: 0
   projectile_Pierce: 0
   projectile_Speed: 0

@@ -16,7 +16,7 @@ public class WeaponData : ScriptableObject
     {
         public float damageRate;
         public float duration;
-        public GameObject swingEffect; //attack ÀÌÆåÆ®
+        public GameObject swingEffect; //attack ï¿½ï¿½ï¿½ï¿½Æ®
     }
     public int weapon_ID;
     public string weapon_Name;
@@ -28,4 +28,5 @@ public class WeaponData : ScriptableObject
     public AttackType atk_Type;
     public HitboxShape hitbox_Shape;
     public float Angle;
+    public bool hasFevor;
 }

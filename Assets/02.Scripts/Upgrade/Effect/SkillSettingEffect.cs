@@ -1,0 +1,28 @@
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "Upgrade/SkillSettingEffect")]
+public class SkillSettingEffect : UpgradeEffect
+{
+    [Header("숫자")]
+
+    [Header("이동 설정")]
+    public bool changeMove;           // 이동 방식을 바꿀지
+    public bool isPierce;
+    public int hit_Count = 1;
+    public MoveType moveType;
+    public float moveDistance;
+
+    public override void Apply(UpgradeContext ctx)
+    {
+        if(ctx.skillData == null) return;
+        if (changeMove)
+        {
+            ctx.skillData.move_Type = moveType;
+            ctx.skillData.move_Distance = moveDistance;
+        }
+        if (isPierce)
+            ctx.skillData.projectile_Pierce = true;
+        if (hit_Count > 1)
+            ctx.skillData.hit_Count = hit_Count;
+    }
+}

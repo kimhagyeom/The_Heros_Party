@@ -42,4 +42,5 @@ public class SkillData : ScriptableObject
     [Header("기타")]
     public GameObject projectilePrefab; // 아직 시트엔 x
     public GameObject effectPrefab;
+    public int hit_Count = 1;
 }

@@ -43,6 +43,7 @@ public class PlayerSkillController : MonoBehaviour
     [SerializeField] private float hoverRadius = 1.2f; // 커서에서 이 반경 안에 있는 적만 대상으로 잡음
 
     private PlayerController playerController;
+    private PlayerAttack playerAtk;
     private AttackTelegraph pathTelegraph;   // 일섬 경로 표시
     private AttackTelegraph shownTelegraph;  // 지금 보이는 범위(경로)
     private Coroutine hideTelegraphRoutine;
@@ -61,6 +62,7 @@ public class PlayerSkillController : MonoBehaviour
     void Awake()
     {
         playerController = GetComponent<PlayerController>();
+        playerAtk = GetComponent<PlayerAttack>();
         skillExecutor = GetComponent<SkillExecutor>();
         animator = GetComponentInChildren<Animator>();
 
@@ -323,6 +325,8 @@ public class PlayerSkillController : MonoBehaviour
         }
         IsCancelable = false;                   // 선딜 끝: 이제부터 취소 불가
 
+        skillExecutor.bonusDamage = playerAtk.fevorCount > 0 ? playerAtk.fevorCount : 0; // 스킬에 의한 추가 피해량
+        playerAtk.fevorCount = 0; //스킬 시전 후 연계 초기화
         // 판정: 범위 꽉 찬 상태로 유지
         SetPhase(SkillPhase.Active, data);
         if (hasTelegraph) shownTelegraph.SetProgress(1f);
@@ -402,7 +406,7 @@ public class PlayerSkillController : MonoBehaviour
     void SetPhase(SkillPhase phase, SkillData data)
     {
         Phase = phase;
-        Debug.Log($"[{data.skill_Name}] {GetPhaseName(phase)}");
+        //Debug.Log($"[{data.skill_Name}] {GetPhaseName(phase)}");
     }
 
     public static string GetPhaseName(SkillPhase phase)
