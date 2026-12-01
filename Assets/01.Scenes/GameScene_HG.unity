@@ -3720,7 +3720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 1083489332881716135, guid: 634af92d79c604ee3ac9380de0febb0f, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: 60d60295f8c548418d05eb175cc2ac61, type: 3}
   random_Atk_Radius: 8
   lighting_duration: 0.2
   burnground_Damage: 3
