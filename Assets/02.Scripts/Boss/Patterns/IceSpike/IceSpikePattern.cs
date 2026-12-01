@@ -11,13 +11,14 @@ public class IceSpikePattern : BossPattern
 
     IceSpikeData D => (IceSpikeData)data;
 
-    [Header("시트에 없는 값 (임시, 기획 확인)")]
+    [Header("파편 정보")]
     [SerializeField] private float spikeLifeTime = 1.4f;
     [SerializeField] private float shardLifeTime = 10f;
      [SerializeField] float shardRadius = 0.3f; // 파편 감지 범위
     [SerializeField] bool shardPierce = false; //파편 관통 여부
+    [SerializeField] LayerMask shardObstacleMask; // 파편이 막히는 레이어(비우면 통과) 사용 여부는 추후 기획 필요
 
-    [Header("이동 (임시, 기획 확인)")]
+    [Header("거리, 각도, 시간")]
     [SerializeField] private float keepDistance = 6f;  // 플레이어와 유지할 거리 D
     [SerializeField] private float stepAngle = 90f;    // 한 번 이동할 때 원을 따라 도는 각도
     [SerializeField] private float moveTimeout = 2f;   // 이 시간 안에 도착 못 하면 그 자리에서 공격
@@ -102,7 +103,7 @@ public class IceSpikePattern : BossPattern
 
         Vector3 atkPos = transform.position;
 
-        for (int i = 0; i < iceSpikePrefabs.Length; i++)
+        for (int i = 0; i < radii.Length; i++)
         {
             float r = radii[i];
 
@@ -147,9 +148,9 @@ public class IceSpikePattern : BossPattern
             radius = shardRadius,
             pierce = shardPierce,
             targetMask = ctx.targetMask,
-            obstacleMask = 0
+            obstacleMask = shardObstacleMask
         };
-        var dmg = new DamageInfo { damage = D.damage };
+        var dmg = new DamageInfo { damage = D.Shard_Damage };
         //var hitbox = new HitboxInfo { shape = HitboxShape.Box, atk_Type = AttackType.Projectile , atk_Range = 10f, width = 4f, length = 4f };//atk_Range 수정 필요
 
         for(int i = 0; i < D.Shard_Count; i++)

@@ -870,14 +870,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
   teleportPattern: {fileID: 860130273}
-  iceSpikePrefabs:
-  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
-  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
-  iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
-  spikeLifeTime: 1.4
-  shardLifeTime: 10
-  shardRadius: 0.3
-  shardPierce: 0
+  iceSpikePrefab: {fileID: 7905114406677285757, guid: 2c8f54e9ed094b0db69be4875235e0c6, type: 3}
+  spikeLifeTime: 0.5
+  innerSpikeCount: 8
+  outerSpikeCount: 12
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2689,16 +2685,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern
   data: {fileID: 11400000, guid: c4dd94241afef2e4585d13a0c8de8396, type: 2}
   iceSpikePrefabs:
-  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
-  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
-  - {fileID: 1084463294881815414, guid: 720c0c2bdb0afe848b2bdc779012b875, type: 3}
-  iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
-  spikeLifeTime: 1.4
-  shardLifeTime: 10
+  - {fileID: 7905114406677285757, guid: 2c8f54e9ed094b0db69be4875235e0c6, type: 3}
+  - {fileID: 7664866098108695943, guid: 3ec1e6310edc4548a125c7157e07fc43, type: 3}
+  - {fileID: 1084463294881815414, guid: 2259f78284e34311b692f661f83dd333, type: 3}
+  iceShardPrefab: {fileID: 8621090898542561031, guid: 4c6ea24e451a42d985aec140d41efbfb, type: 3}
+  spikeLifeTime: 0.5
+  shardLifeTime: 2
   shardRadius: 0.3
   shardPierce: 0
+  shardObstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   keepDistance: 10
-  stepAngle: 90
+  stepAngle: 60
   moveTimeout: 2
 --- !u!1 &748225366
 GameObject:
@@ -5553,7 +5552,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1079522255}
+    - {fileID: 212527754}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
@@ -5619,7 +5618,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 3
-  m_Speed: 3.5
+  m_Speed: 6
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120

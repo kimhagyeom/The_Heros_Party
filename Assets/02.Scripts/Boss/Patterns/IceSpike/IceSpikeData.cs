@@ -9,5 +9,6 @@ public class IceSpikeData : BossPatternData
     public float M_Spike_Radius;
     public float L_Spike_Radius;
     public int Shard_Count;
-    public int Shard_Speed; //float?
+    public float Shard_Speed;
+    public int Shard_Damage;
 }
