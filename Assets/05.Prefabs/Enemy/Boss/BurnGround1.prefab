@@ -4907,6 +4907,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a8e22c3c6306aa499e6658a40cea28e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BurnGround
-  tickInterval: 2
+  tickInterval: 0.5
   fireFx: {fileID: 3017208220164792792}
   areaVisual: {fileID: 8362506540413095855}

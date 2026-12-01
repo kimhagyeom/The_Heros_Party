@@ -428,7 +428,7 @@ Transform:
   m_GameObject: {fileID: 176700968}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3721,13 +3721,13 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
   burnGroundPrefab: {fileID: 1083489332881716135, guid: 634af92d79c604ee3ac9380de0febb0f, type: 3}
-  random_Atk_Radius: 10
+  random_Atk_Radius: 8
   lighting_duration: 0.2
-  burnground_Damage: 6
-  maxPickTries: 10
+  burnground_Damage: 3
+  maxPickTries: 20
   teleport: {fileID: 860130273}
   mapCenter: {fileID: 176700969}
-  teleportRadius: 8
+  teleportRadius: 12
 --- !u!1001 &1086605427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5556,7 +5556,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1190375459}
+    - {fileID: 1079522255}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:

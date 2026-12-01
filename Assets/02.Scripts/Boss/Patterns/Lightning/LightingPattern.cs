@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Data.Common;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.AI; 
+using UnityEngine.AI;
 
 public class LightingPattern : BossPattern
 {
@@ -10,16 +10,16 @@ public class LightingPattern : BossPattern
     readonly private AoeAttack aoeAttack = new AoeAttack();
     LightingData D => (LightingData)data;
 
-    [Header("시트에 없는 값 (임시, 기획 확인)")]
-    [SerializeField] private float random_Atk_Radius = 10f;
+    [Header("공격 수치 조정")]
+    [SerializeField] private float random_Atk_Radius = 8f;
     [SerializeField] private float lighting_duration = 0.2f;
     [SerializeField] private float burnground_Damage;
-    [SerializeField] private int maxPickTries = 10;
+    [SerializeField] private int maxPickTries = 20;
 
     [Header("시전 전 텔레포트")]
     [SerializeField] private TeleportPattern teleport;
     [SerializeField] private Transform mapCenter;
-    [SerializeField] private float teleportRadius = 8f;  // 맵 중앙에서 1/3 지점 거리
+    [SerializeField] private float teleportRadius = 8f;  // 맵 중앙에서 tr 지점 거리
 
     protected override IEnumerator Execute(BossContext ctx)
     {
@@ -39,9 +39,11 @@ public class LightingPattern : BossPattern
         {
             yield return StrikeSet(ctx);
         }
+        // 마지막 낙뢰가 떨어질 때까지 기다림
+        yield return new WaitForSeconds(D.warningTime);
     }
 
-    // 1세트: 플레이어 위치 1번 + 주변 랜덤 위치
+    // 1세트: 플레이어 위치 1번 + 주변 랜덤 위치 (서로 안 겹치게)
     IEnumerator StrikeSet(BossContext ctx)
     {
         // 1. 플레이어 위치를 바닥에 붙여서 기준점으로 (점프·낙하 중이어도 바닥 높이)
@@ -49,59 +51,96 @@ public class LightingPattern : BossPattern
         if (NavMesh.SamplePosition(basePos, out NavMeshHit baseHit, 5f, NavMesh.AllAreas))
             basePos = baseHit.position;
 
-        // 첫 번째 낙뢰: 플레이어 위치(바닥)
-        yield return LightingAttack(basePos, ctx);
+        // 2. 이번 세트에 떨어질 위치를 먼저 다 고름
+        List<Vector3> points = new List<Vector3>();
+        points.Add(basePos);
 
         for (int i = 0; i < D.random_Strike_Count; i++)
         {
-            Vector3 strikePos = basePos;   // 끝까지 못 찾으면 기준점에 떨어짐
+            if (TryPickPoint(basePos, points, out Vector3 point))
+                points.Add(point);   // 못 찾으면 그 낙뢰는 생략
+        }
 
-            for (int t = 0; t < maxPickTries; t++)
+        // 3. 같은 간격으로 하나씩 시작 (경고가 겹쳐서 보임)
+        foreach (Vector3 point in points)
+        {
+            StartCoroutine(LightingAttack(point, ctx));
+            yield return new WaitForSeconds(D.atk_Interval);
+        }
+    }
+
+    // 기준점 주변에서 맵 안이고, 이미 고른 위치와 안 겹치는 곳 찾기
+    bool TryPickPoint(Vector3 basePos, List<Vector3> picked, out Vector3 point)
+    {
+        float minGap = D.atk_Radius * 2f;// 이보다 가까우면 원이 겹침
+
+        for (int t = 0; t < maxPickTries; t++)
+        {
+            Vector2 r = Random.insideUnitCircle * random_Atk_Radius;
+            Vector3 candidate = basePos + new Vector3(r.x, 0f, r.y);
+
+            // 맵 밖이면 다시
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 1f, NavMesh.AllAreas))
+                continue;
+
+            bool tooClose = false;
+            foreach (Vector3 p in picked)
             {
-                // 2. 기준점 + 랜덤 오프셋
-                Vector2 r = Random.insideUnitCircle * random_Atk_Radius;
-                Vector3 randomAtkPos = basePos + new Vector3(r.x, 0f, r.y);
-
-                // 3. 맵 안인지 검사 (거리 작게 → 맵 밖이면 false)
-                if (NavMesh.SamplePosition(randomAtkPos, out NavMeshHit hit, 1f, NavMesh.AllAreas))
+                if (Vector3.Distance(hit.position, p) < minGap)
                 {
-                    strikePos = hit.position;
+                    tooClose = true;
                     break;
                 }
             }
+            if (tooClose) continue;
 
-            yield return LightingAttack(strikePos, ctx);
+            point = hit.position;
+            return true;
         }
+
+        point = basePos;
+        return false;
     }
 
     protected override void OnStopped()
     {
+        StopAllCoroutines();
         if (teleport != null) teleport.Stop();
     }
-    
+
     IEnumerator LightingAttack(Vector3 targetPos, BossContext ctx)
     {
         HitboxInfo hitboxInfo = new HitboxInfo
         {
-             shape = HitboxShape.Sector, 
+             shape = HitboxShape.Sector,
              atk_Type = AttackType.Aoe,
-             atk_Range = 10f, 
-             radius = D.atk_Radius, 
-             angle = 360f 
+             atk_Range = 10f,
+             radius = D.atk_Radius,
+             angle = 360f
         };
+        AttackTelegraph warning = Instantiate(ctx.telegraph);
+        Track(warning.gameObject);
+        warning.ShowCircleAt(targetPos, D.atk_Radius);
 
-        ctx.telegraph.Show(hitboxInfo, targetPos);
-        yield return new WaitForSeconds(D.warningTime);
-        ctx.telegraph.Hide();
+        float t = 0f;
+        while (t < D.warningTime)
+        {
+            warning.SetProgress(t / D.warningTime);// 안쪽이 차오름
+            t += Time.deltaTime;
+            yield return null;
+        }
+        Destroy(warning.gameObject);
 
         Vector3 effectPos = targetPos + new Vector3(0f, 3f, 0f); // 바닥에 붙지 않게 살짝 띄움
-        GameObject lighting = Instantiate(lightingPrefab,effectPos,Quaternion.identity);
+        GameObject lighting = Track(Instantiate(lightingPrefab, effectPos, Quaternion.identity));
         Destroy(lighting, lighting_duration);
+
         DamageInfo dmg = new DamageInfo { damage = D.damage };
-        aoeAttack.Execute(targetPos,hitboxInfo, dmg ,ctx.targetMask);
+        aoeAttack.Execute(targetPos, hitboxInfo, dmg, ctx.targetMask);
+
         BurnGroundSettings bgSettings = new BurnGroundSettings
         {
-            radius = D.atk_Radius * 2f,
+            radius = D.atk_Radius,
             lifeTime = D.Burn_Ground_Duration,
             damage = burnground_Damage,
             targetMask = ctx.targetMask

@@ -15,14 +15,14 @@ MonoBehaviour:
   patternId: 1004
   castTime: 1
   cooldown: 2
-  warningTime: 0.4
+  warningTime: 0.6
   damage: 10
   atk_Range: 0
   countThis: 1
-  lighting_Count: 30
-  set_Count: 5
+  lighting_Count: 24
+  set_Count: 4
   target_Strike_Count: 1
   random_Strike_Count: 5
-  atk_Interval: 0.2
-  atk_Radius: 3
-  Burn_Ground_Duration: 10
+  atk_Interval: 0.25
+  atk_Radius: 2.5
+  Burn_Ground_Duration: 4
