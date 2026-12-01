@@ -4479,11 +4479,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MagicMissilePattern
   data: {fileID: 11400000, guid: aebabefa82c3e0e49a607878ed15cce8, type: 2}
   missilePrefab: {fileID: -2279990811217238854, guid: d8928463bf5574b60a6478ee3cabd964, type: 3}
-  sideOffset: 4
+  sideOffset: 2.5
   infection: 0
   telegraphWidth: 0.3
-  spawnHeight: 1
+  spawnHeight: 2
   moveDistance: 8
+  moveTime: 1
+  chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
+  orbScale: 1
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -5553,7 +5556,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 745653514}
+    - {fileID: 1190375459}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:

@@ -13,8 +13,13 @@ public class MagicMissilePattern : BossPattern
     [SerializeField] private float telegraphWidth = 0.3f;  // 경고선 두께
     [SerializeField] private float spawnHeight = 1f;       // 발사 높이
 
-    [Header("이동 (임시, 기획 확인)")]
-    [SerializeField] private float moveDistance = 4f;      // 뒤로 비행하는 거리
+    [Header("이동")]
+    [SerializeField] private float moveDistance = 6f;      // 뒤로 비행하는 거리
+    [SerializeField] private float moveTime = 0.3f;        // 뒤로 비행하는 시간
+
+    [Header("차징 이펙트")]
+    [SerializeField] private GameObject chargeOrbPrefab;    // 미사일 자리에 하나씩 생기는 구체
+    [SerializeField] private float orbScale = 1f;           // 다 찼을 때 구체 크기
 
     private NavMeshAgent agent;
 
@@ -25,32 +30,60 @@ public class MagicMissilePattern : BossPattern
 
     protected override IEnumerator Execute(BossContext ctx)
     {
-        // 플레이어 반대 방향으로 이동할지 정하기 (뒤에 벽이 있으면 제자리)
+        //이동: 플레이어 반대 방향으로 튕겨 나감 (뒤에 벽이 있으면 제자리)
         Vector3 away = -GetDirToTarget(ctx);
-        bool canMove = false;
         if (agent != null)
         {
             Vector3 start = agent.transform.position;
-            canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
+            bool canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
+
+            float moved = 0f;
+            float t = 0f;
+            while (canMove && t < moveTime)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / moveTime);
+                float goal = moveDistance * (1f - Mathf.Pow(1f - k, 3f));// 처음 빠르고 끝에서 감속
+                agent.Move(away * (goal - moved));
+                moved = goal;
+                yield return null;
+            }
         }
+        //차징: 제자리에서 계속 조준, 미사일 자리에 구체가 하나씩 생김
+        Vector3 dir = GetDirToTarget(ctx);
+        int count = D.Missile_Count;
+        GameObject[] orbs = new GameObject[count];
 
-        //조준 및 예고,발사 전까지 플레이어 방향으로 경고선 유지 (그동안 뒤로 비행)
-        Vector3 dir = transform.forward;
-        float t = 0f;
-        while (t < D.warningTime)
+        float charge = 0f;
+        while (charge < D.warningTime)
         {
-            if (canMove)
-                agent.Move(away * (moveDistance / D.warningTime) * Time.deltaTime);
-
+            float progress = charge / D.warningTime;
             dir = GetDirToTarget(ctx);
             ctx.telegraph.ShowBoxAt(transform.position, Quaternion.LookRotation(dir), telegraphWidth, D.Missile_Range);
-            t += Time.deltaTime;
+            ctx.telegraph.SetProgress(progress);   // 0 에서 1 로 차오름
+
+            for (int i = 0; i < count; i++)
+            {
+                // i번째 구체는 차징의 i/count 지점에 생겨서 1/count 동안 다 커짐
+                float grow = Mathf.Clamp01(progress * count - i);
+                if (grow <= 0f) continue;
+
+                if (orbs[i] == null && chargeOrbPrefab != null)
+                    orbs[i] = Track(Instantiate(chargeOrbPrefab, MissilePos(i, dir), chargeOrbPrefab.transform.rotation)); // 패턴이 끊기면 같이 삭제
+
+                if (orbs[i] != null)
+                {
+                    orbs[i].transform.position = MissilePos(i, dir);//조준 따라 움직임
+                    orbs[i].transform.localScale = Vector3.one * orbScale * grow;
+                }
+            }
+
+            charge += Time.deltaTime;
             yield return null;
         }
         ctx.telegraph.Hide();
 
-        //모두 같은 방향으로 직선 이동
-        Vector3 right = Vector3.Cross(Vector3.up, dir);
+        //발사: 구체가 하나씩 미사일로 바뀌어 날아감 모두 같은 방향으로 직선 이동
         Quaternion rot = Quaternion.LookRotation(dir);
 
         var settings = new ProjectileSettings
@@ -64,17 +97,24 @@ public class MagicMissilePattern : BossPattern
         };
         var dmg = new DamageInfo { damage = D.damage, infection = infection };
 
-        for (int i = 0; i < D.Missile_Count; i++)
+        for (int i = 0; i < count; i++)
         {
-            int side = (i % 2 == 1) ? -(i + 1) / 2 : i / 2;
-            Vector3 pos = transform.position + Vector3.up * spawnHeight + right * side * sideOffset;
+            if (orbs[i] != null) Destroy(orbs[i]);
 
-            Projectile p = projectileAttack.Shoot(missilePrefab, pos, rot, settings, dmg);
+            Projectile p = projectileAttack.Shoot(missilePrefab, MissilePos(i, dir), rot, settings, dmg);
             Track(p.gameObject);
 
-            if (i < D.Missile_Count - 1)
+            if (i < count - 1)
                 yield return new WaitForSeconds(D.Missile_Interval);
         }
+    }
+
+    // i번째 미사일이 나가는 자리 (0: 가운데, 1: 왼쪽, 2: 오른쪽)
+    Vector3 MissilePos(int i, Vector3 dir)
+    {
+        Vector3 right = Vector3.Cross(Vector3.up, dir);
+        int side = (i % 2 == 1) ? -(i + 1) / 2 : i / 2;
+        return transform.position + Vector3.up * spawnHeight + right * side * sideOffset;
     }
 
     Vector3 GetDirToTarget(BossContext ctx)
