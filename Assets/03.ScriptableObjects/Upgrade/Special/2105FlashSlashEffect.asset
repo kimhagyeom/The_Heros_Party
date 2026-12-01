@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSettingEffect
   changeMove: 0
   isPierce: 0
-  hit_Count: 1
+  hit_Count: 5
   moveType: 0
   moveDistance: 0

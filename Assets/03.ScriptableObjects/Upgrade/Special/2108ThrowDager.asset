@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 2108ThrowDager
   m_EditorClassIdentifier: Assembly-CSharp::SkillSettingEffect
   changeMove: 0
-  isPierce: 0
+  isPierce: 1
+  hit_Count: 1
   moveType: 0
   moveDistance: 0
