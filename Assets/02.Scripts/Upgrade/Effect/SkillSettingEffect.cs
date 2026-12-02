@@ -8,7 +8,7 @@ public class SkillSettingEffect : UpgradeEffect
     [Header("이동 설정")]
     public bool changeMove;           // 이동 방식을 바꿀지
     public bool isPierce;
-    public int hit_Count = 1;
+    public SkillExtra skillExtra;
     public MoveType moveType;
     public float moveDistance;
 
@@ -22,7 +22,9 @@ public class SkillSettingEffect : UpgradeEffect
         }
         if (isPierce)
             ctx.skillData.projectile_Pierce = true;
-        if (hit_Count > 1)
-            ctx.skillData.hit_Count = hit_Count;
+        if (skillExtra.hit_Count > 1)
+            ctx.skillData.skillExtra.hit_Count = skillExtra.hit_Count;
+        if(skillExtra.clearProjectiles)
+            ctx.skillData.skillExtra.clearProjectiles = true;
     }
 }

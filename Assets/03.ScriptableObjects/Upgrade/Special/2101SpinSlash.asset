@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: 2101SpinSlash
   m_EditorClassIdentifier: Assembly-CSharp::SkillSettingEffect
   changeMove: 1
+  isPierce: 0
+  skillExtra:
+    hit_Count: 1
+    otherCooldownReduce: 0
+    clearProjectiles: 0
   moveType: 1
-  moveDistance: 10
+  moveDistance: 3

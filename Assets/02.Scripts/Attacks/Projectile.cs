@@ -22,6 +22,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float lifeTime = 15f;
 
     private ProjectileSettings settings;
+    public LayerMask TargetMask => settings.targetMask;
     private Action<IDamageable> onHit;
     private HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
 

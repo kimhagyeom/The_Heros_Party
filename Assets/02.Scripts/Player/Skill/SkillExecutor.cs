@@ -7,6 +7,7 @@ public class SkillExecutor : MonoBehaviour
     [SerializeField] private LayerMask enemyMask;
     [SerializeField] private LayerMask obstacleMask = 1;    // 투사체를 막는 벽 레이어 (기본: Default)
     [SerializeField] private LayerMask teleportBlockMask = 1; // 일섬을 막는 벽 레이어 (흙벽은 빼기)
+    [SerializeField] LayerMask playerHitMask;
     [SerializeField] private float behindDistance = 1f;     //일섬?: 대상 중심에서 얼마나 뒤로 이동할지
     [SerializeField] private float projectileSpawnOffset = 0.5f; // 단검 쇄도: 몸 앞 몇 m에서 투사체 생성
 
@@ -134,9 +135,9 @@ public class SkillExecutor : MonoBehaviour
         if (target.TryGetComponent(out IDamageable targetDamageable))
             hitTargets.Add(targetDamageable); // 대상은 경로(최대 length) 밖이어도 항상 맞음
 
-        if(data.hit_Count >= 1)
+        if(data.skillExtra.hit_Count >= 1)
         {
-            for (int i = 1; i <= data.hit_Count; i++)
+            for (int i = 1; i <= data.skillExtra.hit_Count; i++)
             {
                 foreach (IDamageable hit in hitTargets)
                     DealDamage(player, hit, data);
@@ -222,6 +223,24 @@ public class SkillExecutor : MonoBehaviour
     {
         HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
         float elapsed = 0f;
+        if (data.skillExtra.clearProjectiles)
+        {
+            Vector3 ownerPos = player.transform.position;
+            float sqrRange = data.range * data.range;
+            int playerLayerBit = 1 << player.gameObject.layer;
+
+            Projectile[] all = FindObjectsByType<Projectile>(FindObjectsSortMode.None);
+            Debug.Log($"[환기] 찾은 투사체 {all.Length}개, 플레이어칸={playerLayerBit} (layer {player.gameObject.layer})");
+            foreach(Projectile p in all)
+            {
+                Vector3 toP = p.transform.position - ownerPos;
+                toP.y = 0f;
+                if(toP.sqrMagnitude > sqrRange) continue;
+                if((p.TargetMask & playerHitMask) == 0) continue;
+                Destroy(p.gameObject);
+            }
+        }
+        Debug.Log($"[환기] clearProjectiles={data.skillExtra.clearProjectiles}");
 
         do
         {

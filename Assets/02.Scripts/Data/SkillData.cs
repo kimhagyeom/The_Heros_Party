@@ -1,5 +1,13 @@
 using UnityEngine;
 
+[System.Serializable]
+public class SkillExtra   // 시트에 없는, 강화로만 바뀌는 값들
+{
+    public int hit_Count = 1;
+    public float otherCooldownReduce = 0f;
+    public bool clearProjectiles = false;
+}
+
 [CreateAssetMenu(menuName = "SkillData")]
 public class SkillData : ScriptableObject
 {
@@ -39,8 +47,11 @@ public class SkillData : ScriptableObject
     public int projectile_Count;
     public float spread_Angle;         // 확산각
 
+    [Header("특수 강화")]
+    public SkillExtra skillExtra;
+
     [Header("기타")]
     public GameObject projectilePrefab; // 아직 시트엔 x
     public GameObject effectPrefab;
-    public int hit_Count = 1;
+   
 }

@@ -24,7 +24,7 @@ MonoBehaviour:
   active_Time: 0.2
   recovery_Time: 0.1
   hitbox_Shape: 0
-  range: 3.5
+  range: 10
   angle: 360
   width: 0
   length: 0
@@ -36,5 +36,9 @@ MonoBehaviour:
   projectile_Speed: 0
   projectile_Count: 0
   spread_Angle: 0
+  skillExtra:
+    hit_Count: 1
+    otherCooldownReduce: 0
+    clearProjectiles: 0
   projectilePrefab: {fileID: 0}
   effectPrefab: {fileID: 0}
