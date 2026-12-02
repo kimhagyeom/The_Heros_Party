@@ -3720,7 +3720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 100003, guid: 5ad17465bf874bfc93b754dcf4d53c4e, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: c64b07a53a6951f4fb6a64766ef8e6dc, type: 3}
   random_Atk_Radius: 8
   lighting_duration: 0.2
   burnground_Damage: 3
@@ -5571,7 +5571,7 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
+  - {fileID: 1079522255}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
