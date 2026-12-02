@@ -3720,7 +3720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 100003, guid: 60d60295f8c548418d05eb175cc2ac61, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: 5ad17465bf874bfc93b754dcf4d53c4e, type: 3}
   random_Atk_Radius: 8
   lighting_duration: 0.2
   burnground_Damage: 3
@@ -4479,11 +4479,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MagicMissilePattern
   data: {fileID: 11400000, guid: aebabefa82c3e0e49a607878ed15cce8, type: 2}
   missilePrefab: {fileID: -2279990811217238854, guid: d8928463bf5574b60a6478ee3cabd964, type: 3}
-  sideOffset: 2.5
+  sideOffset: 3
   infection: 0
   telegraphWidth: 0.3
   spawnHeight: 2
-  moveDistance: 8
+  moveDistance: 13
   moveTime: 1
   chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
   orbScale: 1
@@ -5326,7 +5326,7 @@ MonoBehaviour:
   playerAttack: {fileID: 756309398}
   playerHealth: {fileID: 756309393}
   defaultMainWeaponId: 1001
-  defaultSubWeaponId: 1011
+  defaultSubWeaponId: 1002
   defaultSkillIds: 11270000122700001327000000000000
 --- !u!4 &1479039093
 Transform:
