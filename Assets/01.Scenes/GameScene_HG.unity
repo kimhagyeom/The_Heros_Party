@@ -428,7 +428,7 @@ Transform:
   m_GameObject: {fileID: 176700968}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -870,14 +870,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
   teleportPattern: {fileID: 860130273}
-  iceSpikePrefabs:
-  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
-  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
-  iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
-  spikeLifeTime: 1.4
-  shardLifeTime: 10
-  shardRadius: 0.3
-  shardPierce: 0
+  iceSpikePrefab: {fileID: 7905114406677285757, guid: 4efdcf71a4314bb5ac3eb0365b6e5428, type: 3}
+  spikeLifeTime: 0.9
+  innerSpikeCount: 10
+  outerSpikeCount: 20
+  ringSpikeScale: 0.7
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2689,16 +2686,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern
   data: {fileID: 11400000, guid: c4dd94241afef2e4585d13a0c8de8396, type: 2}
   iceSpikePrefabs:
-  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
-  - {fileID: 7664866098108695943, guid: 3ee3b7632402c2847afc2149716c8af7, type: 3}
-  - {fileID: 1084463294881815414, guid: 720c0c2bdb0afe848b2bdc779012b875, type: 3}
-  iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
-  spikeLifeTime: 1.4
-  shardLifeTime: 10
+  - {fileID: 7905114406677285757, guid: 2c8f54e9ed094b0db69be4875235e0c6, type: 3}
+  - {fileID: 7664866098108695943, guid: 3ec1e6310edc4548a125c7157e07fc43, type: 3}
+  - {fileID: 1084463294881815414, guid: 2259f78284e34311b692f661f83dd333, type: 3}
+  iceShardPrefab: {fileID: 8621090898542561031, guid: 4c6ea24e451a42d985aec140d41efbfb, type: 3}
+  spikeLifeTime: 0.5
+  shardLifeTime: 2
   shardRadius: 0.3
   shardPierce: 0
+  shardObstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   keepDistance: 10
-  stepAngle: 90
+  stepAngle: 60
   moveTimeout: 2
 --- !u!1 &748225366
 GameObject:
@@ -3720,14 +3720,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 1083489332881716135, guid: 634af92d79c604ee3ac9380de0febb0f, type: 3}
-  random_Atk_Radius: 10
+  burnGroundPrefab: {fileID: 100003, guid: c64b07a53a6951f4fb6a64766ef8e6dc, type: 3}
+  random_Atk_Radius: 8
   lighting_duration: 0.2
-  burnground_Damage: 6
-  maxPickTries: 10
+  burnground_Damage: 3
+  maxPickTries: 20
   teleport: {fileID: 860130273}
   mapCenter: {fileID: 176700969}
-  teleportRadius: 8
+  teleportRadius: 12
 --- !u!1001 &1086605427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4479,11 +4479,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MagicMissilePattern
   data: {fileID: 11400000, guid: aebabefa82c3e0e49a607878ed15cce8, type: 2}
   missilePrefab: {fileID: -2279990811217238854, guid: d8928463bf5574b60a6478ee3cabd964, type: 3}
-  sideOffset: 4
+  sideOffset: 3
   infection: 0
   telegraphWidth: 0.3
-  spawnHeight: 1
-  moveDistance: 8
+  spawnHeight: 2
+  moveDistance: 13
+  moveTime: 1
+  chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
+  orbScale: 1
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -5323,7 +5326,7 @@ MonoBehaviour:
   playerAttack: {fileID: 756309398}
   playerHealth: {fileID: 756309393}
   defaultMainWeaponId: 1001
-  defaultSubWeaponId: 1011
+  defaultSubWeaponId: 1002
   defaultSkillIds: 11270000122700001327000000000000
 --- !u!4 &1479039093
 Transform:
@@ -5568,7 +5571,7 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
+  - {fileID: 1079522255}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
@@ -5619,7 +5622,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 3
-  m_Speed: 3.5
+  m_Speed: 6
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120

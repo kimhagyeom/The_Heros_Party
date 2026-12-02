@@ -15,14 +15,14 @@ MonoBehaviour:
   patternId: 1003
   castTime: 0
   cooldown: 0
-  warningTime: 0.8
+  warningTime: 0.4
   damage: 10
   atk_Range: 15
   countThis: 1
   Missile_Count: 3
-  Missile_Speed: 12
+  Missile_Speed: 25
   Missile_Interval: 0.08
   Missile_Range: 30
-  Missile_Radius: 0.3
+  Missile_Radius: 0.5
   Homing_Enabled: 0
   Homing_Strength: 0

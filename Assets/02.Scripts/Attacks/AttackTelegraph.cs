@@ -152,6 +152,25 @@ public class AttackTelegraph : MonoBehaviour
         DrawSector(radius, 360f);
     }
 
+    // Icespike2: 바깥 원과 안쪽 원 테두리
+    public void ShowRingAt(Vector3 worldPos, float inner, float outer)
+    {
+        transform.SetPositionAndRotation(worldPos + Vector3.up * 0.02f, Quaternion.identity);
+
+        // 선 하나로 바깥 원 한 바퀴 -> 안쪽 원 한 바퀴 (두 원 사이에 이음새 선 1개 생김)
+        outline.widthMultiplier = lineWidth;
+        outline.positionCount = (SectorSegments + 1) * 2;
+        for (int i = 0; i <= SectorSegments; i++)
+        {
+            Vector3 dir = Quaternion.Euler(0f, 360f * i / SectorSegments, 0f) * Vector3.forward;
+            outline.SetPosition(i, dir * outer);
+            outline.SetPosition(SectorSegments + 1 + i, dir * inner);
+        }
+
+        inlineFilter.transform.localScale = Vector3.zero;// 다른 경고처럼 테두리만 표시
+        gameObject.SetActive(true);
+    }
+
     public void SetProgress(float t)
     {
         inlineFilter.transform.localScale = Vector3.one * Mathf.Clamp01(t);
