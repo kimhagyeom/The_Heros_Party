@@ -870,14 +870,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceSpikePattern_2
   data: {fileID: 11400000, guid: e523ba4282a8be048b1254e55f0c8a38, type: 2}
   teleportPattern: {fileID: 860130273}
-  iceSpikePrefabs:
-  - {fileID: 7905114406677285757, guid: 701306620c61de64aa17ad9e3fd252d2, type: 3}
-  - {fileID: 1084463294881815414, guid: 720c0c2bdb0afe848b2bdc779012b875, type: 3}
-  iceShardPrefab: {fileID: 8621090898542561031, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
+  iceSpikePrefab: {fileID: 0}
   spikeLifeTime: 1.4
-  shardLifeTime: 10
-  shardRadius: 0.3
-  shardPierce: 0
+  innerSpikeCount: 6
+  outerSpikeCount: 14
+  ringSpikeScale: 0.7
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2718,6 +2715,9 @@ MonoBehaviour:
   shardLifeTime: 10
   shardRadius: 0.3
   shardPierce: 0
+  shardObstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   keepDistance: 6
   stepAngle: 90
   moveTimeout: 2
@@ -2948,6 +2948,9 @@ MonoBehaviour:
   teleportBlockMask:
     serializedVersion: 2
     m_Bits: 1
+  playerHitMask:
+    serializedVersion: 2
+    m_Bits: 0
   behindDistance: 3.5
   projectileSpawnOffset: 0.5
   bonusDamage: 0
@@ -4507,6 +4510,9 @@ MonoBehaviour:
   telegraphWidth: 0.3
   spawnHeight: 1
   moveDistance: 4
+  moveTime: 0.3
+  chargeOrbPrefab: {fileID: 0}
+  orbScale: 1
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0

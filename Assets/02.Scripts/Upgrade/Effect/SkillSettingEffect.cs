@@ -26,5 +26,11 @@ public class SkillSettingEffect : UpgradeEffect
             ctx.skillData.skillExtra.hit_Count = skillExtra.hit_Count;
         if(skillExtra.clearProjectiles)
             ctx.skillData.skillExtra.clearProjectiles = true;
+        if(skillExtra.otherCooldownReduce > 0)
+            ctx.skillData.skillExtra.otherCooldownReduce = skillExtra.otherCooldownReduce;
+        if(skillExtra.isPull)
+            ctx.skillData.skillExtra.isPull = true;
+        if(skillExtra.returnWindow > 0)
+            ctx.skillData.skillExtra.returnWindow = skillExtra.returnWindow;
     }
 }

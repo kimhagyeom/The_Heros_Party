@@ -14,6 +14,7 @@ public class SkillExecutor : MonoBehaviour
     private DPMTracker dpmTracker;
     private CharacterController characterController;
     private PlayerAttack playerAttack;
+    private Vector3 returnPos;
     public int bonusDamage = 0; // 스킬에 의한 추가 피해량
 
     void Awake()
@@ -102,6 +103,7 @@ public class SkillExecutor : MonoBehaviour
 
         if (data.move_Type == MoveType.Target_Back && target != null)
         {
+
             TargetSlash(player, data, target);
             return;
         }
@@ -257,19 +259,21 @@ public class SkillExecutor : MonoBehaviour
 
     void DealDamage(PlayerController player, IDamageable target, SkillData d)
     {
+        float pull = d.skillExtra.isPull ? -1f : 1f;
         float damage = Mathf.Floor(player.stats.base_Atk * d.dmg_Rate + 0.5f);
         damage *= bonusDamage > 0 ? 1f + bonusDamage/100f : 1f;
-        Debug.Log(damage);
+        Debug.Log($"damage: {damage}, pull: {pull}");
 
         Vector3 hitDirection = target.transform.position - player.transform.position;
         hitDirection.y = 0f;
+
 
         DamageInfo damageInfo = new DamageInfo
         {
             damage = damage,
             infection = 0f,
-            hitDirection = hitDirection.normalized,
-            knockbackDistance = 0f
+            hitDirection = hitDirection.normalized * pull,
+            knockbackDistance = 0f,
         };
         target.TakeDamage(damageInfo);
 

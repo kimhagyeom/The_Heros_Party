@@ -18,7 +18,7 @@ MonoBehaviour:
   atk_Type: 0
   has_Target: 1
   dmg_Rate: 3
-  cooldown: 2
+  cooldown: 10
   max_Stacks: 2
   windup_Time: 0
   active_Time: 0.1
@@ -36,5 +36,10 @@ MonoBehaviour:
   projectile_Speed: 0
   projectile_Count: 0
   spread_Angle: 0
+  skillExtra:
+    hit_Count: 1
+    otherCooldownReduce: 0
+    clearProjectiles: 0
+    isPull: 0
   projectilePrefab: {fileID: 0}
   effectPrefab: {fileID: 0}

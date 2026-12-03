@@ -21,7 +21,7 @@ public class EnemyData : ScriptableObject
     public bool can_Stagger;
     public float stagger_Duration;
     public bool can_Knockback;
-    public float knockback_Resistance;
+    public float knockback_Resistance; // 넉백 저항력 (0~1) 0이면 넉백 안됨, 1이면 넉백 그대로
 
     [Header("이동 / 충돌")]
     public bool is_Chasing_Player = true;

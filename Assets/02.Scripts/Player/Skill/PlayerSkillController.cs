@@ -11,6 +11,9 @@ public class SkillSlot
     public SkillData data;           // ★ 복사본
     public int stacks;               // 지금 쓸 수 있는 횟수
     public float rechargeRemaining;  // 다음 스택 충전까지 남은 시간
+    public Vector3 returnPos;
+    public float lastCastTime;     // 마지막 일섬 시간
+    public bool canReturn;
 
     public SkillSlot(SkillData data)
     {
@@ -197,6 +200,14 @@ public class PlayerSkillController : MonoBehaviour
     public bool TryUseSkill(int index)
     {
         SkillSlot slot = GetSlot(index);
+
+        if (slot.canReturn && Time.time - slot.lastCastTime <= slot.data.skillExtra.returnWindow)
+        {
+            playerController.Teleport(slot.returnPos);
+            slot.canReturn = false;
+            return true;
+        }
+        
         if (slot == null || slot.IsEmpty)
         {
             Debug.Log($"[{index + 1}]번 슬롯에 스킬이 없음");
@@ -227,6 +238,13 @@ public class PlayerSkillController : MonoBehaviour
     void StartCast(int index, Enemy target)
     {
         SkillSlot slot = slots[index];
+
+        if (slot.data.skillExtra.returnWindow > 0f)
+        {
+            slot.returnPos = transform.position;
+            slot.lastCastTime = Time.time;
+            slot.canReturn = true;
+        }
 
         if (target != null)
             playerController.FaceDirection(target.transform.position - transform.position);
@@ -331,6 +349,12 @@ public class PlayerSkillController : MonoBehaviour
         SetPhase(SkillPhase.Active, data);
         if (hasTelegraph) shownTelegraph.SetProgress(1f);
         skillExecutor.Execute(playerController, data, target);
+        for(int i = 0; i < slots.Length; i++)
+        {
+            if(index == i) continue; // 사용중인 슬롯 제외
+            if(slots[i].IsFull) continue; // 이미 가득 찬 슬롯 제외
+            slots[i].rechargeRemaining -= data.skillExtra.otherCooldownReduce; // 다른 슬롯 쿨타임 감소
+        }
         if (data.atk_Type != AttackType.Projectile && data.active_Time > 0f)
             yield return new WaitForSeconds(data.active_Time);
 

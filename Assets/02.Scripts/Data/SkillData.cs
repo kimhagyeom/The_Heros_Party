@@ -6,6 +6,8 @@ public class SkillExtra   // 시트에 없는, 강화로만 바뀌는 값들
     public int hit_Count = 1;
     public float otherCooldownReduce = 0f;
     public bool clearProjectiles = false;
+    public bool isPull = false;
+    public float returnWindow = 0f; // 일섬: 타겟 뒤로 이동 후 원래 위치로 돌아오기
 }
 
 [CreateAssetMenu(menuName = "SkillData")]
