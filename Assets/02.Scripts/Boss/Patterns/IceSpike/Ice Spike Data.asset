@@ -15,15 +15,15 @@ MonoBehaviour:
   patternId: 1001
   castTime: 1
   cooldown: 8
-  warningTime: 0.4
+  warningTime: 0.2
   damage: 15
   atk_Range: 10
   countThis: 1
   Spike_Set_Count: 3
   Spike_interval: 0.05
-  S_Spike_Radius: 2
-  M_Spike_Radius: 3.5
-  L_Spike_Radius: 5
+  S_Spike_Radius: 4
+  M_Spike_Radius: 6
+  L_Spike_Radius: 8
   Shard_Count: 8
   Shard_Speed: 12
   Shard_Damage: 8

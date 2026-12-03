@@ -74,6 +74,18 @@ public abstract class BossPattern : MonoBehaviour
         while (pattern.IsRunning) yield return null;
     }
 
+    protected IEnumerator Charge(AttackTelegraph telegraph, float time)
+    {
+        float t = 0f;
+        while (t < time)
+        {
+            telegraph.SetProgress(t / time);
+            t += Time.deltaTime;
+            yield return null;
+        }
+        telegraph.SetProgress(1f);
+    }
+
     IEnumerator Wrapper(BossContext ctx)
     {
         yield return Execute(ctx);

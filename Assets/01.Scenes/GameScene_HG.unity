@@ -2927,8 +2927,12 @@ MonoBehaviour:
   teleportBlockMask:
     serializedVersion: 2
     m_Bits: 1
+  playerHitMask:
+    serializedVersion: 2
+    m_Bits: 0
   behindDistance: 3.5
   projectileSpawnOffset: 0.5
+  bonusDamage: 0
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2990,6 +2994,7 @@ MonoBehaviour:
   upgradeRangeRate: 1
   upgradeSpeedRate: 1
   hitDetectionWidth: 15
+  fevorCount: 0
   comboResetTime: 0.5
   comboFinishDelay: 0.7
   attackEffectPos: {fileID: 610451482}
@@ -5556,7 +5561,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1079522255}
+    - {fileID: 745653514}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
@@ -5571,7 +5576,7 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 1079522255}
+  - {fileID: 745653514}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
