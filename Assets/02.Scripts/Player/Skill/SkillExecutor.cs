@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Analytics;
 
 public class SkillExecutor : MonoBehaviour
 {
@@ -193,6 +194,8 @@ public class SkillExecutor : MonoBehaviour
             obstacleMask = obstacleMask
         };
 
+        HashSet<IDamageable> volleyHits = new();
+
         for (int i = 0; i < count; i++)
         {
             Quaternion rotation = owner.rotation * Quaternion.Euler(0f, startAngle + stepAngle * i, 0f);
@@ -204,7 +207,16 @@ public class SkillExecutor : MonoBehaviour
                 Destroy(obj);
                 return;
             }
-            projectile.Init(settings, hit => DealDamage(player, hit, data));
+            projectile.Init(settings, hit =>
+            {
+                if (volleyHits.Add(hit))                       // 처음 맞는 적
+                {
+                    DealDamage(player, hit, data);
+                    return;
+                }
+                if (data.skillExtra.repeatHitRate <= 0f) return;   // 집중 공격 없으면 끝
+                DealDamage(player, hit, data, data.skillExtra.repeatHitRate);   // 30%
+            });
         }
     }
 
@@ -257,10 +269,10 @@ public class SkillExecutor : MonoBehaviour
         } while (elapsed < data.active_Time);
     }
 
-    void DealDamage(PlayerController player, IDamageable target, SkillData d)
+    void DealDamage(PlayerController player, IDamageable target, SkillData d, float rate = 1f)
     {
         float pull = d.skillExtra.isPull ? -1f : 1f;
-        float damage = Mathf.Floor(player.stats.base_Atk * d.dmg_Rate + 0.5f);
+        float damage = Mathf.Floor(player.stats.base_Atk * d.dmg_Rate * rate + 0.5f);
         damage *= bonusDamage > 0 ? 1f + bonusDamage/100f : 1f;
         Debug.Log($"damage: {damage}, pull: {pull}");
 

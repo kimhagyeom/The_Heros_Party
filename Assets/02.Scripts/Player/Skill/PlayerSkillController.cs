@@ -294,7 +294,7 @@ public class PlayerSkillController : MonoBehaviour
         {
             for (int i = 0; i < SlotCount; i++)
             {
-                if (i == slotIndex) continue;
+                // if (i == slotIndex) continue; 사용중인 스킬은 제외
                 if (!slots[i].IsEmpty && slots[i].data.skill_ID == skill.skill_ID)
                 {
                     if (i < slotSkills.Length) slotSkills[i] = null;

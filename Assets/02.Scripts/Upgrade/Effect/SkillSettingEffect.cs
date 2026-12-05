@@ -32,5 +32,7 @@ public class SkillSettingEffect : UpgradeEffect
             ctx.skillData.skillExtra.isPull = true;
         if(skillExtra.returnWindow > 0)
             ctx.skillData.skillExtra.returnWindow = skillExtra.returnWindow;
+        if(skillExtra.repeatHitRate > 0)
+            ctx.skillData.skillExtra.repeatHitRate = skillExtra.repeatHitRate;
     }
 }
