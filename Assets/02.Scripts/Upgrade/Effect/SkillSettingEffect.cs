@@ -34,5 +34,7 @@ public class SkillSettingEffect : UpgradeEffect
             ctx.skillData.skillExtra.returnWindow = skillExtra.returnWindow;
         if(skillExtra.repeatHitRate > 0)
             ctx.skillData.skillExtra.repeatHitRate = skillExtra.repeatHitRate;
+        if(skillExtra.shadowAtkdelay > 0)
+            ctx.skillData.skillExtra.shadowAtkdelay = skillExtra.shadowAtkdelay;
     }
 }

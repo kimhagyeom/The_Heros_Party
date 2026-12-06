@@ -141,6 +141,16 @@ public class PlayerSkillController : MonoBehaviour
         }
         return null;
     }
+    public int FindSlot(int skillId)
+    {
+        if (slots == null) return -1;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (!slots[i].IsEmpty && slots[i].data.skill_ID == skillId)
+                return i;
+        }
+        return -1;
+    }
 
     public int[] GetSkillIds()
     {
@@ -200,6 +210,11 @@ public class PlayerSkillController : MonoBehaviour
     public bool TryUseSkill(int index)
     {
         SkillSlot slot = GetSlot(index);
+        if (slot == null || slot.IsEmpty)
+        {
+            Debug.Log($"[{index + 1}]번 슬롯에 스킬이 없음");
+            return false;
+        }
 
         if (slot.canReturn && Time.time - slot.lastCastTime <= slot.data.skillExtra.returnWindow)
         {
@@ -208,11 +223,7 @@ public class PlayerSkillController : MonoBehaviour
             return true;
         }
         
-        if (slot == null || slot.IsEmpty)
-        {
-            Debug.Log($"[{index + 1}]번 슬롯에 스킬이 없음");
-            return false;
-        }
+        
 
         if (playerController.IsBusy) return false;
         if (slot.stacks <= 0) return false;
@@ -318,7 +329,6 @@ public class PlayerSkillController : MonoBehaviour
 
     IEnumerator CastRoutine(int index, SkillData data, Enemy target)
     {
-        Debug.Log("Cast!");
         IsCasting = true;
         CastingSlot = index;
         PlaySkillAnimation(data);
@@ -351,10 +361,11 @@ public class PlayerSkillController : MonoBehaviour
         skillExecutor.Execute(playerController, data, target);
         for(int i = 0; i < slots.Length; i++)
         {
-            if(index == i) continue; // 사용중인 슬롯 제외
+            //if(index == i) continue; // 사용중인 슬롯 제외
             if(slots[i].IsFull) continue; // 이미 가득 찬 슬롯 제외
             slots[i].rechargeRemaining -= data.skillExtra.otherCooldownReduce; // 다른 슬롯 쿨타임 감소
         }
+        
         if (data.atk_Type != AttackType.Projectile && data.active_Time > 0f)
             yield return new WaitForSeconds(data.active_Time);
 
@@ -442,5 +453,15 @@ public class PlayerSkillController : MonoBehaviour
             case SkillPhase.Recovery: return "후딜";
             default: return "종료";
         }
+    }
+    public void ReduceSkillCooldown(int index, float amount)
+    {
+        SkillSlot slot = GetSlot(index);
+        if (slot == null || slot.IsEmpty) return;
+        if (slot.IsFull) return;
+
+        slot.rechargeRemaining -= amount;
+        if (slot.rechargeRemaining < 0f)
+            slot.rechargeRemaining = 0f;
     }
 }

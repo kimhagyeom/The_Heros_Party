@@ -9,6 +9,7 @@ public class SkillExtra   // 시트에 없는, 강화로만 바뀌는 값들
     public bool isPull = false;
     public float returnWindow = 0f; // 일섬: 타겟 뒤로 이동 후 원래 위치로 돌아오기
     public float repeatHitRate = 0f; // 같은 적에게 반복 적중할 때 데미지 배율
+    public float shadowAtkdelay = 0f; // 그림자 분신 공격 딜레이
 }
 
 [CreateAssetMenu(menuName = "SkillData")]

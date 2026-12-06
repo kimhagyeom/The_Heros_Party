@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Analytics;
 
 public class SkillExecutor : MonoBehaviour
 {
@@ -11,11 +10,14 @@ public class SkillExecutor : MonoBehaviour
     [SerializeField] LayerMask playerHitMask;
     [SerializeField] private float behindDistance = 1f;     //일섬?: 대상 중심에서 얼마나 뒤로 이동할지
     [SerializeField] private float projectileSpawnOffset = 0.5f; // 단검 쇄도: 몸 앞 몇 m에서 투사체 생성
+    [SerializeField] private AfterimageEffect afterimageEffect;
+    [SerializeField] private PlayerSkillController skillController;
+
+    private Transform shadowOrigin;
 
     private DPMTracker dpmTracker;
     private CharacterController characterController;
     private PlayerAttack playerAttack;
-    private Vector3 returnPos;
     public int bonusDamage = 0; // 스킬에 의한 추가 피해량
 
     void Awake()
@@ -23,6 +25,7 @@ public class SkillExecutor : MonoBehaviour
         dpmTracker = GetComponent<DPMTracker>();
         characterController = GetComponent<CharacterController>();
         playerAttack = GetComponent<PlayerAttack>();
+        shadowOrigin = new GameObject("ShadowOrigin").transform;
     }
 
     //일섬: 커서 반경 안 + 사거리 안에 있는 적 중 커서에 가장 가까운 적, 없으면 null
@@ -105,7 +108,7 @@ public class SkillExecutor : MonoBehaviour
         if (data.move_Type == MoveType.Target_Back && target != null)
         {
 
-            TargetSlash(player, data, target);
+            TargetSlash(player, data, target);        
             return;
         }
 
@@ -118,9 +121,10 @@ public class SkillExecutor : MonoBehaviour
         Debug.Log($"{data.skill_Name}: {data.atk_Type}/{data.hitbox_Shape} 스킬은 아직 구현 안 됨");
     }
     
+    
 
     // 일섬?: 대상까지의 경로에 있는 적과 대상을 한 번에 베고 대상의 뒤로 순간이동
-    void TargetSlash(PlayerController player, SkillData data, Enemy target)
+    void TargetSlash(PlayerController player, SkillData data, Enemy target, float rate = 1f)
     {
         Transform owner = player.transform;
         Vector3 toTarget = target.transform.position - owner.position;
@@ -143,10 +147,36 @@ public class SkillExecutor : MonoBehaviour
             for (int i = 1; i <= data.skillExtra.hit_Count; i++)
             {
                 foreach (IDamageable hit in hitTargets)
-                    DealDamage(player, hit, data);
+                    DealDamage(player, hit, data, rate);
             }
         }
+        if (data.skillExtra.shadowAtkdelay > 0f)
+        {
+            afterimageEffect.CreateGhost();   // A 자리에 그림자
+            StartCoroutine(ShadowSlashRoutine(player, data, owner.position, owner.rotation, pathLength));
+        }
+        
         player.Teleport(destination);
+    }
+    IEnumerator ShadowSlashRoutine(PlayerController player, SkillData data,
+                               Vector3 startPos, Quaternion startRot, float pathLength)
+    {
+        yield return new WaitForSeconds(data.skillExtra.shadowAtkdelay);
+
+        // A 자리, 그때 방향으로 기준점 옮기기
+        shadowOrigin.SetPositionAndRotation(startPos, startRot);
+
+        bool hitAny = false;
+        foreach (IDamageable hit in HitDetector.CheckBox(shadowOrigin, data.width, pathLength, enemyMask))
+        {
+            DealDamage(player, hit, data, 0.5f);   // 그림자 50%
+            Debug.Log($"[그림자] {hit} 맞음");
+            hitAny = true;
+        }
+
+        // 하나라도 맞았으면 일섬 쿨 1초 감소
+        if (hitAny)
+            skillController.ReduceSkillCooldown(skillController.FindSlot(data.skill_ID), 1f);
     }
     // 이동 스킬: 이동만 하고 공격은 없음
     IEnumerator MoveRoutine(PlayerController player, SkillData data)
@@ -274,7 +304,6 @@ public class SkillExecutor : MonoBehaviour
         float pull = d.skillExtra.isPull ? -1f : 1f;
         float damage = Mathf.Floor(player.stats.base_Atk * d.dmg_Rate * rate + 0.5f);
         damage *= bonusDamage > 0 ? 1f + bonusDamage/100f : 1f;
-        Debug.Log($"damage: {damage}, pull: {pull}");
 
         Vector3 hitDirection = target.transform.position - player.transform.position;
         hitDirection.y = 0f;
@@ -291,5 +320,9 @@ public class SkillExecutor : MonoBehaviour
 
         if (dpmTracker != null)
             dpmTracker.RecordDamage(damage);
+    }
+    void OnDestroy()
+    {
+        if (shadowOrigin != null) Destroy(shadowOrigin.gameObject);
     }
 }

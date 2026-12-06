@@ -17,9 +17,6 @@ MonoBehaviour:
   upgrade_Name: "\uC77C\uC12C_\uC794\uC601"
   upgrade_Type: 0
   upgrade_Grade: 1
-  upgradeProgress:
-    normalCount: 0
-    takenSpecials: 
   upgradeSkills:
     dmg_Rate_Increment: 0
     projectile_Count_Increment: 0
@@ -33,6 +30,8 @@ MonoBehaviour:
     increase_maxStamina: 0
     increase_BaseAtk: 0
   target_Type: 1
+  upgradeEffect:
+  - {fileID: 11400000, guid: cf3a49f8753d5d24ca8d951f4e5f9dfe, type: 2}
   target_ID: 10002
   is_Enabled: 1
   display_Name: "\uC794\uC601"
