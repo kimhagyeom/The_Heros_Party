@@ -12,7 +12,7 @@ public class LightingPattern : BossPattern
 
     [Header("공격 수치 조정")]
     [SerializeField] private float random_Atk_Radius = 8f;
-    [SerializeField] private float lighting_duration = 0.2f;
+    [SerializeField] private float lighting_duration = 0.5f;
     [SerializeField] private float burnground_Damage;
     [SerializeField] private int maxPickTries = 20;
 
@@ -20,6 +20,13 @@ public class LightingPattern : BossPattern
     [SerializeField] private TeleportPattern teleport;
     [SerializeField] private Transform mapCenter;
     [SerializeField] private float teleportRadius = 8f;  // 맵 중앙에서 tr 지점 거리
+
+    [Header("연출")]
+    [SerializeField] private float punchTime = 0.08f;    // 번개가 팍 부푸는 시간
+    [SerializeField] private float punchScale = 1.4f;    // 번개가 부푸는 크기
+    [SerializeField] private float targetShake = 0.4f;   // 플레이어 위치 낙뢰 카메라 흔들림
+    [SerializeField] private float randomShake = 0.15f;  // 랜덤 위치 낙뢰 카메라 흔들림
+    [SerializeField] private float shakeTime = 0.15f;    // 카메라 흔들림 시간
 
     protected override IEnumerator Execute(BossContext ctx)
     {
@@ -62,9 +69,10 @@ public class LightingPattern : BossPattern
         }
 
         // 3. 같은 간격으로 하나씩 시작 (경고가 겹쳐서 보임)
-        foreach (Vector3 point in points)
+        for (int i = 0; i < points.Count; i++)
         {
-            StartCoroutine(LightingAttack(point, ctx));
+            float shake = i == 0 ? targetShake : randomShake;
+            StartCoroutine(LightingAttack(points[i], shake, ctx));
             yield return new WaitForSeconds(D.atk_Interval);
         }
     }
@@ -102,13 +110,31 @@ public class LightingPattern : BossPattern
         return false;
     }
 
+    // 떨어지는 순간 1 → punchScale → 1배로 팍 부풂
+    IEnumerator Punch(Transform target)
+    {
+        Vector3 start = target.localScale;
+        float t = 0f;
+        while (t < punchTime)
+        {
+            if (target == null) yield break;
+
+            float s = 1f + Mathf.Sin(t / punchTime * Mathf.PI) * (punchScale - 1f);
+            target.localScale = start * s;
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+        if (target != null) target.localScale = start;
+    }
+
     protected override void OnStopped()
     {
         StopAllCoroutines();
         if (teleport != null) teleport.Stop();
     }
 
-    IEnumerator LightingAttack(Vector3 targetPos, BossContext ctx)
+    IEnumerator LightingAttack(Vector3 targetPos, float shake, BossContext ctx)
     {
         HitboxInfo hitboxInfo = new HitboxInfo
         {
@@ -134,6 +160,8 @@ public class LightingPattern : BossPattern
         Vector3 effectPos = targetPos + new Vector3(0f, 3f, 0f); // 바닥에 붙지 않게 살짝 띄움
         GameObject lighting = Track(Instantiate(lightingPrefab, effectPos, Quaternion.identity));
         Destroy(lighting, lighting_duration);
+        StartCoroutine(Punch(lighting.transform));
+        Shake(shake, shakeTime);
 
         DamageInfo dmg = new DamageInfo { damage = D.damage };
         aoeAttack.Execute(targetPos, hitboxInfo, dmg, ctx.targetMask);
