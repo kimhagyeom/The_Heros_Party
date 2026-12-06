@@ -19,7 +19,7 @@ MonoBehaviour:
   has_Target: 1
   dmg_Rate: 3
   cooldown: 10
-  max_Stacks: 2
+  max_Stacks: 1
   windup_Time: 0
   active_Time: 0.1
   recovery_Time: 0
@@ -41,5 +41,8 @@ MonoBehaviour:
     otherCooldownReduce: 0
     clearProjectiles: 0
     isPull: 0
+    returnWindow: 0
+    repeatHitRate: 0
+    shadowAtkdelay: 0
   projectilePrefab: {fileID: 0}
   effectPrefab: {fileID: 0}
