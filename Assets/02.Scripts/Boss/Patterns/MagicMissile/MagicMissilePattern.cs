@@ -20,6 +20,14 @@ public class MagicMissilePattern : BossPattern
     [Header("차징 이펙트")]
     [SerializeField] private GameObject chargeOrbPrefab;    // 미사일 자리에 하나씩 생기는 구체
     [SerializeField] private float orbScale = 1f;           // 다 찼을 때 구체 크기
+    [SerializeField] private float fullRatio = 0.8f;        // 차징의 이 비율까지 구체가 다 자람, 나머지는 떨림
+    [SerializeField] private float punchTime = 0.12f;       // 다 자란 구체가 팍 부푸는 시간
+    [SerializeField] private float orbJitter = 0.05f;       // 발사 직전 구체 떨림 크기
+
+    [Header("발사 연출")]
+    [SerializeField] private float fireShake = 0.2f;        // 한 발마다 카메라 흔들림 세기
+    [SerializeField] private float shakeTime = 0.1f;        // 카메라 흔들림 시간
+    [SerializeField] private float recoilDistance = 0.3f;   // 한 발마다 뒤로 밀리는 거리
 
     private NavMeshAgent agent;
 
@@ -32,31 +40,33 @@ public class MagicMissilePattern : BossPattern
     {
         //이동: 플레이어 반대 방향으로 튕겨 나감 (뒤에 벽이 있으면 제자리)
         Vector3 away = -GetDirToTarget(ctx);
+        bool canMove = false;
         if (agent != null)
         {
             Vector3 start = agent.transform.position;
-            bool canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
-
-            float moved = 0f;
-            float t = 0f;
-            while (canMove && t < moveTime)
-            {
-                t += Time.deltaTime;
-                float k = Mathf.Clamp01(t / moveTime);
-                float goal = moveDistance * (1f - Mathf.Pow(1f - k, 3f));// 처음 빠르고 끝에서 감속
-                agent.Move(away * (goal - moved));
-                moved = goal;
-                yield return null;
-            }
+            canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
         }
-        //차징: 제자리에서 계속 조준, 미사일 자리에 구체가 하나씩 생김
+        float moved = 0f;
+
+        //차징: 뒤로 빠지면서 바로 시작, 계속 조준, 미사일 자리에 구체가 하나씩 생김
         Vector3 dir = GetDirToTarget(ctx);
         int count = D.Missile_Count;
         GameObject[] orbs = new GameObject[count];
+        float[] fullAt = new float[count];   // 구체가 다 자란 시각 (-1: 아직)
+        for (int i = 0; i < count; i++) fullAt[i] = -1f;
 
         float charge = 0f;
         while (charge < D.warningTime)
         {
+            // 앞쪽 moveTime 동안 뒤로 이동 (처음 빠르고 끝에서 감속)
+            if (canMove && moved < moveDistance)
+            {
+                float k = Mathf.Clamp01(charge / moveTime);
+                float goal = moveDistance * (1f - Mathf.Pow(1f - k, 3f));
+                agent.Move(away * (goal - moved));
+                moved = goal;
+            }
+
             float progress = charge / D.warningTime;
             dir = GetDirToTarget(ctx);
             ctx.telegraph.ShowBoxAt(transform.position, Quaternion.LookRotation(dir), telegraphWidth, D.Missile_Range);
@@ -64,8 +74,8 @@ public class MagicMissilePattern : BossPattern
 
             for (int i = 0; i < count; i++)
             {
-                // i번째 구체는 차징의 i/count 지점에 생겨서 1/count 동안 다 커짐
-                float grow = Mathf.Clamp01(progress * count - i);
+                // 구체는 차징 앞쪽 fullRatio(80%) 안에 하나씩 다 자람
+                float grow = Mathf.Clamp01(progress / fullRatio * count - i);
                 if (grow <= 0f) continue;
 
                 if (orbs[i] == null && chargeOrbPrefab != null)
@@ -73,8 +83,18 @@ public class MagicMissilePattern : BossPattern
 
                 if (orbs[i] != null)
                 {
-                    orbs[i].transform.position = MissilePos(i, dir);//조준 따라 움직임
-                    orbs[i].transform.localScale = Vector3.one * orbScale * grow;
+                    float size = grow;
+                    if (grow >= 1f)
+                    {
+                        if (fullAt[i] < 0f) fullAt[i] = charge;
+                        float p = Mathf.Clamp01((charge - fullAt[i]) / punchTime);
+                        size = 1f + Mathf.Sin(p * Mathf.PI) * 0.3f;
+                    }
+                    orbs[i].transform.localScale = Vector3.one * orbScale * size;
+
+                    // 마지막 구간에선 떨림
+                    Vector3 jitter = progress > fullRatio ? Random.insideUnitSphere * orbJitter : Vector3.zero;
+                    orbs[i].transform.position = MissilePos(i, dir) + jitter;
                 }
             }
 
@@ -103,6 +123,10 @@ public class MagicMissilePattern : BossPattern
 
             Projectile p = projectileAttack.Shoot(missilePrefab, MissilePos(i, dir), rot, settings, dmg);
             Track(p.gameObject);
+
+            // 반동: 카메라 흔들림 + 쏘는 반대 방향으로 살짝 밀림
+            Shake(fireShake, shakeTime);
+            if (agent != null) agent.Move(-dir * recoilDistance);
 
             if (i < count - 1)
                 yield return new WaitForSeconds(D.Missile_Interval);

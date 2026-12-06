@@ -4505,6 +4505,12 @@ MonoBehaviour:
   moveTime: 1
   chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
   orbScale: 1
+  fullRatio: 0.8
+  punchTime: 0.12
+  orbJitter: 0.05
+  fireShake: 0.2
+  shakeTime: 0.1
+  recoilDistance: 0.3
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
@@ -5574,7 +5580,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 212527754}
+    - {fileID: 1190375459}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:
