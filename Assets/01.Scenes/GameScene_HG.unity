@@ -875,6 +875,7 @@ MonoBehaviour:
   innerSpikeCount: 10
   outerSpikeCount: 20
   ringSpikeScale: 0.7
+  followTime: 0.3
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
@@ -5561,7 +5562,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 745653514}
+    - {fileID: 212527754}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.4
     patterns:

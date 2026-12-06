@@ -13,6 +13,7 @@ public class IceSpikePattern_2 : BossPattern
     [SerializeField] private int innerSpikeCount = 6;    // 1타 원 둘레 가시 수
     [SerializeField] private int outerSpikeCount = 14;   // 2타 원 둘레 가시 수
     [SerializeField] private float ringSpikeScale = 0.7f; // 둘레 가시 크기
+    [SerializeField] private float followTime = 1f;       // 1타 원이 플레이어를 따라가며 차징하는 시간
 
     protected override IEnumerator Execute(BossContext ctx)
     {
@@ -21,7 +22,17 @@ public class IceSpikePattern_2 : BossPattern
         float outer = D.L_Spike_Radius;
         DamageInfo dmg = new DamageInfo { damage = D.damage };
 
-        // 순간이동하는 동안 플레이어 위치에 1타 경고
+        // 1타 경고: 플레이어를 따라다니면서 차오름
+        float t = 0f;
+        while (t < followTime)
+        {
+            center = ctx.target.position;
+            ctx.telegraph.ShowCircleAt(center, inner);
+            ctx.telegraph.SetProgress(t / followTime);
+            t += Time.deltaTime;
+            yield return null;
+        }
+        // 차징이 끝난 자리로 순간이동
         //경고 표시가 보스 자식이라 보스가 이동하면 같이 끌려가서 매 프레임 다시 고정
         if (teleportPattern != null)
         {
@@ -30,6 +41,7 @@ public class IceSpikePattern_2 : BossPattern
             while (teleportPattern.IsRunning)
             {
                 ctx.telegraph.ShowCircleAt(center, inner);
+                ctx.telegraph.SetProgress(1f);
                 yield return null;
             }
         }
@@ -41,9 +53,14 @@ public class IceSpikePattern_2 : BossPattern
 
         yield return new WaitForSeconds(D.Spike_interval);
 
-        // 2타 경고: 큰원 -작은원
-        ctx.telegraph.ShowRingAt(center, inner, outer);
-        yield return new WaitForSeconds(D.warningTime);
+        // 2타 경고: 큰원 - 작은원 안쪽 원에서 바깥으로 차오름
+        t = 0f;
+        while (t < D.warningTime)
+        {
+            ctx.telegraph.ShowRingAt(center, inner, outer, t / D.warningTime);
+            t += Time.deltaTime;
+            yield return null;
+        }
         ctx.telegraph.Hide();
 
         // 2타: 공격

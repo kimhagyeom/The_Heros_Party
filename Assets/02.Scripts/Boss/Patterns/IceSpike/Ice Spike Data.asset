@@ -21,9 +21,9 @@ MonoBehaviour:
   countThis: 1
   Spike_Set_Count: 3
   Spike_interval: 0.05
-  S_Spike_Radius: 4
-  M_Spike_Radius: 6
-  L_Spike_Radius: 8
+  S_Spike_Radius: 5
+  M_Spike_Radius: 7
+  L_Spike_Radius: 10
   Shard_Count: 8
   Shard_Speed: 12
   Shard_Damage: 8
