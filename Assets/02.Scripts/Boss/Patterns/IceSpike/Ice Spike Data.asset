@@ -15,12 +15,12 @@ MonoBehaviour:
   patternId: 1001
   castTime: 1
   cooldown: 8
-  warningTime: 0.2
+  warningTime: 0.3
   damage: 15
   atk_Range: 10
   countThis: 1
   Spike_Set_Count: 3
-  Spike_interval: 0.05
+  Spike_interval: 0.1
   S_Spike_Radius: 5
   M_Spike_Radius: 7
   L_Spike_Radius: 10

@@ -13,6 +13,7 @@ public class TeleportPattern : BossPattern
     [SerializeField] private float maxDistance = 5f;         // 플레이어로부터 최대 거리
     [SerializeField] private int maxPickTries = 10;
     public Vector3 ? OverrideDestiantion {get; set;}
+    public float ? OverrideAppearDelay {get; set;}            // 이번 한 번만 나타난 뒤 여유 시간 변경
 
     [Header("연출")]
     [SerializeField] private GameObject teleportPrefab;
@@ -91,7 +92,14 @@ public class TeleportPattern : BossPattern
         GameObject teleportEffect = Instantiate(teleportPrefab,effectPos,Quaternion.identity);
         Destroy(teleportEffect,0.5f);
         SetVisible(true);
-        yield return new WaitForSeconds(appearDelay);
+
+        float delay = appearDelay;
+        if (OverrideAppearDelay.HasValue)
+        {
+            delay = OverrideAppearDelay.Value;
+            OverrideAppearDelay = null;
+        }
+        yield return new WaitForSeconds(delay);
     }
 
     // 사라진 도중 끊기면 다시 보이게

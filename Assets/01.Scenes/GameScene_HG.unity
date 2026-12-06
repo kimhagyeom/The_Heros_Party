@@ -876,6 +876,10 @@ MonoBehaviour:
   outerSpikeCount: 20
   ringSpikeScale: 0.7
   followTime: 0.3
+  popTime: 0.1
+  shake1: 0.3
+  shake2: 0.6
+  shakeTime: 0.2
 --- !u!1 &225559799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2701,6 +2705,14 @@ MonoBehaviour:
   keepDistance: 10
   stepAngle: 60
   moveTimeout: 2
+  popTime: 0.1
+  shakePowers:
+  - 0.2
+  - 0.35
+  - 0.55
+  shakeTime: 0.2
+  breakTime: 0.15
+  breakShake: 0.45
 --- !u!1 &748225366
 GameObject:
   m_ObjectHideFlags: 0

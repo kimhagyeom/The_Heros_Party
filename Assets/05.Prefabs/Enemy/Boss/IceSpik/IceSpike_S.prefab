@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DelayedVisual
   visual: {fileID: 8738629939805140528}
-  delay: 0.2
+  delay: 0
 --- !u!1001 &2187276698148601180
 PrefabInstance:
   m_ObjectHideFlags: 0
