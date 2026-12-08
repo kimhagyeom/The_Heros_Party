@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Player_Skill1040
+  m_Name: Player_Skill10001
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,13 +21,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -2930141380552140118, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - time: 0.3
-      value: {fileID: -1445758085, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - time: 0.5833333
-      value: {fileID: 1975191911, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - time: 0.8666667
-      value: {fileID: 1975191911, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
+      value: {fileID: -8544726387484405086, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - time: 0.11666667
+      value: {fileID: -1259544025, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - time: 0.28333333
+      value: {fileID: 2057094934, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - time: 0.41666666
+      value: {fileID: 1759192408, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -50,16 +50,16 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -2930141380552140118, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - {fileID: -1445758085, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - {fileID: 1975191911, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
-    - {fileID: 1975191911, guid: e5fc35c19d42de34cbbbc7f4525deb99, type: 3}
+    - {fileID: -8544726387484405086, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - {fileID: -1259544025, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - {fileID: 2057094934, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
+    - {fileID: 1759192408, guid: 5adc546ae78618c429988e90c4a73e60, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.8833333
+    m_StopTime: 0.43333334
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
