@@ -17,7 +17,7 @@ public class AfterimageEffect : MonoBehaviour
             CreateGhost();
     }
 
-    public GameObject CreateGhost()
+    public GameObject CreateGhost(SkillData skillData = null)
     {
         GameObject root = new GameObject("Afterimage");
         root.transform.position = transform.position;
@@ -46,7 +46,7 @@ public class AfterimageEffect : MonoBehaviour
             piece.transform.SetParent(root.transform, true);
         }
 
-        Destroy(root, 2f);
+        Destroy(root, skillData != null ? skillData.skillExtra.shadowAtkdelay : 0.3f);
         return root;
     }
 }

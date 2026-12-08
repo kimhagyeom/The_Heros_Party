@@ -5419,17 +5419,10 @@ MonoBehaviour:
   damageTextOffset: {x: 0, y: 8, z: 0}
   phases:
   - hpRatio: 1
-    patterns:
-    - {fileID: 745653514}
-    - {fileID: 212527754}
-    - {fileID: 1079522255}
-    - {fileID: 1190375459}
+    patterns: []
     entryPhasePattern: {fileID: 0}
-  - hpRatio: 0.4
-    patterns:
-    - {fileID: 745653514}
-    - {fileID: 1079522255}
-    - {fileID: 1190375459}
+  - hpRatio: 0.9
+    patterns: []
     entryPhasePattern: {fileID: 1922800657}
   idleTime: 1
   retryDelay: 0.2

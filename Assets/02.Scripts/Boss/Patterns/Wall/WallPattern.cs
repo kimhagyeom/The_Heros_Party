@@ -8,7 +8,7 @@ public class WallPattern : BossPattern
     [SerializeField] private int gap_Count = 2; //팔각형 중 2면만 뚫림 (랜덤)
 
     WallData D => (WallData)data;
-    private readonly float[] angles = { 0, 45, 90, 135, 180, 225, 270, 315 };
+    private readonly float[] angles = { 10, 55, 100, 145, 190, 235, 280, 325 }; // 각도 수정하며 테스트중
 
     protected override IEnumerator Execute(BossContext ctx)
     {

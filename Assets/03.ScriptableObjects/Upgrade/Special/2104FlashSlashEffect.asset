@@ -21,6 +21,6 @@ MonoBehaviour:
     isPull: 0
     returnWindow: 0
     repeatHitRate: 0
-    shadowAtkdelay: 1
+    shadowAtkdelay: 0.3
   moveType: 0
   moveDistance: 0

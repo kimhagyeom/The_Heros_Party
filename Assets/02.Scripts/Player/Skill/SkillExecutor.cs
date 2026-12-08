@@ -152,7 +152,7 @@ public class SkillExecutor : MonoBehaviour
         }
         if (data.skillExtra.shadowAtkdelay > 0f)
         {
-            afterimageEffect.CreateGhost();   // A 자리에 그림자
+            afterimageEffect.CreateGhost(data);   // A 자리에 그림자
             StartCoroutine(ShadowSlashRoutine(player, data, owner.position, owner.rotation, pathLength));
         }
         
