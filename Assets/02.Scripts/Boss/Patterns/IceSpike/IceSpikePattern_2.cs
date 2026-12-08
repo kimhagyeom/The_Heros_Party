@@ -14,6 +14,7 @@ public class IceSpikePattern_2 : BossPattern
     [SerializeField] private int outerSpikeCount = 14;   // 2타 원 둘레 가시 수
     [SerializeField] private float ringSpikeScale = 0.7f; // 둘레 가시 크기
     [SerializeField] private float followTime = 1f;       // 1타 원이 플레이어를 따라가며 차징하는 시간
+    [SerializeField] private float followRatio = 0.5f;    // 차징이 이 비율만큼 찰 때까지만 따라감
 
     [Header("연출")]
     [SerializeField] private float popTime = 0.1f;        // 가시가 튀어나오는 시간
@@ -28,11 +29,13 @@ public class IceSpikePattern_2 : BossPattern
         float outer = D.L_Spike_Radius;
         DamageInfo dmg = new DamageInfo { damage = D.damage };
 
-        // 1타 경고: 플레이어를 따라다니면서 차오름
+        // 1타 경고: 플레이어를 따라다니면서 차오름 (반 차오를때까지)
         float t = 0f;
         while (t < followTime)
         {
-            center = ctx.target.position;
+            if (t < followTime * followRatio)
+                center = ctx.target.position;
+
             ctx.telegraph.ShowCircleAt(center, inner);
             ctx.telegraph.SetProgress(t / followTime);
             t += Time.deltaTime;

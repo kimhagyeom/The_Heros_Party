@@ -117,7 +117,6 @@ public class IceSpikePattern : BossPattern
 
             yield return Charge(ctx.telegraph, D.warningTime);
 
-            yield return new WaitForSeconds(D.warningTime);
             GameObject spike = Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity)); // 패턴이 끊기면 같이 삭제
             spikes.Add(spike);
             DamageInfo dmg = new DamageInfo { damage = D.damage };

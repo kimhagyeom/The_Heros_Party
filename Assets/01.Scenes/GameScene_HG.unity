@@ -875,7 +875,8 @@ MonoBehaviour:
   innerSpikeCount: 10
   outerSpikeCount: 20
   ringSpikeScale: 0.7
-  followTime: 0.3
+  followTime: 1
+  followRatio: 0.5
   popTime: 0.1
   shake1: 0.3
   shake2: 0.6
@@ -2705,14 +2706,6 @@ MonoBehaviour:
   keepDistance: 10
   stepAngle: 60
   moveTimeout: 2
-  popTime: 0.1
-  shakePowers:
-  - 0.2
-  - 0.35
-  - 0.55
-  shakeTime: 0.2
-  breakTime: 0.15
-  breakShake: 0.45
 --- !u!1 &748225366
 GameObject:
   m_ObjectHideFlags: 0
@@ -4505,12 +4498,6 @@ MonoBehaviour:
   moveTime: 1
   chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
   orbScale: 1
-  fullRatio: 0.8
-  punchTime: 0.12
-  orbJitter: 0.05
-  fireShake: 0.2
-  shakeTime: 0.1
-  recoilDistance: 0.3
 --- !u!1 &1244742590
 GameObject:
   m_ObjectHideFlags: 0
