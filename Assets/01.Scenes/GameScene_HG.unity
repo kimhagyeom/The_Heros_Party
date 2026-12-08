@@ -3740,7 +3740,7 @@ MonoBehaviour:
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
   burnGroundPrefab: {fileID: 100003, guid: c64b07a53a6951f4fb6a64766ef8e6dc, type: 3}
   random_Atk_Radius: 8
-  lighting_duration: 0.5
+  lighting_duration: 0.2
   burnground_Damage: 3
   maxPickTries: 20
   teleport: {fileID: 860130273}

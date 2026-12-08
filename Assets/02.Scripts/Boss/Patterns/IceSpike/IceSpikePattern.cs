@@ -24,13 +24,6 @@ public class IceSpikePattern : BossPattern
     [SerializeField] private float stepAngle = 90f;    // 한 번 이동할 때 원을 따라 도는 각도
     [SerializeField] private float moveTimeout = 2f;   // 이 시간 안에 도착 못 하면 그 자리에서 공격
 
-    [Header("연출")]
-    [SerializeField] private float popTime = 0.1f;                                // 가시가 튀어나오는 시간
-    [SerializeField] private float[] shakePowers = { 0.2f, 0.35f, 0.55f };       // 소중대 카메라 흔들림 세기
-    [SerializeField] private float shakeTime = 0.2f;                              // 카메라 흔들림 시간
-    [SerializeField] private float breakTime = 0.15f;                             // 가시가 깨지는 시간
-    [SerializeField] private float breakShake = 0.45f;                            // 파편이 터질 때 흔들림 세기
-
     private NavMeshAgent agent;
 
     void Start()
@@ -124,10 +117,9 @@ public class IceSpikePattern : BossPattern
 
             yield return Charge(ctx.telegraph, D.warningTime);
 
+            yield return new WaitForSeconds(D.warningTime);
             GameObject spike = Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity)); // 패턴이 끊기면 같이 삭제
             spikes.Add(spike);
-            StartCoroutine(Pop(spike.transform, spike.transform.localScale, popTime));
-            Shake(shakePowers[i], shakeTime); // 소 → 중 → 대로 갈수록 세게
             DamageInfo dmg = new DamageInfo { damage = D.damage };
             aoeAttack.Execute(atkPos, hitbox , dmg, ctx.targetMask);
             if (i == radii.Length - 1)
@@ -142,35 +134,9 @@ public class IceSpikePattern : BossPattern
         }
         yield return new WaitForSeconds(spikeLifeTime); // 대형 가시가 나온 뒤 세 개가 같이 서 있는 시간
 
-        // 깨지는 순간 살짝 부풀었다가 사라짐
-        foreach (GameObject s in spikes)
-            if (s != null) StartCoroutine(Break(s.transform));
-        yield return new WaitForSeconds(breakTime);
-
         foreach (GameObject s in spikes)
             if (s != null) Destroy(s);
         SpawnShard(lastPos, ctx);
-        Shake(breakShake, shakeTime);
-    }
-
-    // 1배 1.2배 0으로 깨지듯 사라짐
-    IEnumerator Break(Transform spike)
-    {
-        Vector3 start = spike.localScale;
-        float t = 0f;
-        while (t < breakTime)
-        {
-            if (spike == null) yield break;
-
-            float k = t / breakTime;
-            float s = k < 0.4f
-                ? Mathf.Lerp(1f, 1.2f, k / 0.4f)// 앞 40% 부풀기
-                : Mathf.Lerp(1.2f, 0f, (k - 0.4f) / 0.6f);// 뒤 60% 사라지기
-            spike.localScale = start * s;
-
-            t += Time.deltaTime;
-            yield return null;
-        }
     }
 
     private void SpawnShard(Vector3 lastPos , BossContext ctx)
