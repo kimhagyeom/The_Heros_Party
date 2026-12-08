@@ -3007,8 +3007,14 @@ MonoBehaviour:
   teleportBlockMask:
     serializedVersion: 2
     m_Bits: 1
+  playerHitMask:
+    serializedVersion: 2
+    m_Bits: 0
   behindDistance: 3.5
   projectileSpawnOffset: 0.5
+  afterimageEffect: {fileID: 0}
+  skillController: {fileID: 0}
+  bonusDamage: 0
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3070,6 +3076,7 @@ MonoBehaviour:
   upgradeRangeRate: 1
   upgradeSpeedRate: 1
   hitDetectionWidth: 15
+  fevorCount: 0
   comboResetTime: 0.5
   comboFinishDelay: 0.7
   attackEffectPos: {fileID: 610451482}

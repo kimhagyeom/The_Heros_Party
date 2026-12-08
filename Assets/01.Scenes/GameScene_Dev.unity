@@ -1496,10 +1496,10 @@ RectTransform:
   - {fileID: 629157874}
   - {fileID: 966004188}
   - {fileID: 1136139276}
+  - {fileID: 503047448}
   - {fileID: 1274665683}
   - {fileID: 894317847}
   - {fileID: 617300047}
-  - {fileID: 503047448}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1762,7 +1762,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 12.5, y: -0.000030517578}
+  m_AnchoredPosition: {x: 12.5, y: 0}
   m_SizeDelta: {x: -225, y: -400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &503047449
@@ -4583,7 +4583,7 @@ MonoBehaviour:
   - {fileID: 2109985179}
   player: {fileID: 756309399}
   choiceCount: 3
-  upgradePanel: {fileID: 0}
+  upgradePanel: {fileID: 503047447}
 --- !u!4 &1136004120
 Transform:
   m_ObjectHideFlags: 0
@@ -5799,7 +5799,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1190375459}
+    - {fileID: 212527754}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -5814,7 +5814,7 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 1079522255}
+  - {fileID: 745653514}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
