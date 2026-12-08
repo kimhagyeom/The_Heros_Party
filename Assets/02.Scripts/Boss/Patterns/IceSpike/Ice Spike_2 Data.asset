@@ -15,7 +15,7 @@ MonoBehaviour:
   patternId: 1002
   castTime: 1
   cooldown: 8
-  warningTime: 0.5
+  warningTime: 0.65
   damage: 15
   atk_Range: 20
   countThis: 1

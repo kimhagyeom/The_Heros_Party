@@ -115,7 +115,8 @@ public class IceSpikePattern : BossPattern
             var hitbox = new HitboxInfo { shape = HitboxShape.Sector, atk_Type = AttackType.Aoe,atk_Range = 10f, radius = r, angle = 360f };//atk_Range 수정 필요
             ctx.telegraph.Show(hitbox, atkPos);
 
-            yield return new WaitForSeconds(D.warningTime);
+            yield return Charge(ctx.telegraph, D.warningTime);
+
             GameObject spike = Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity)); // 패턴이 끊기면 같이 삭제
             spikes.Add(spike);
             DamageInfo dmg = new DamageInfo { damage = D.damage };

@@ -74,6 +74,45 @@ public abstract class BossPattern : MonoBehaviour
         while (pattern.IsRunning) yield return null;
     }
 
+    protected IEnumerator Charge(AttackTelegraph telegraph, float time)
+    {
+        float t = 0f;
+        while (t < time)
+        {
+            telegraph.SetProgress(t / time);
+            t += Time.deltaTime;
+            yield return null;
+        }
+        telegraph.SetProgress(1f);
+    }
+
+    //연출
+    protected IEnumerator Pop(Transform target, Vector3 endScale, float time)
+    {
+        float t = 0f;
+        while (t < time)
+        {
+            if (target == null) yield break;
+
+            float k = t / time;
+            float s = k < 0.5f
+                ? Mathf.Lerp(0f, 1.3f, k * 2f)
+                : Mathf.Lerp(1.3f, 1f, (k - 0.5f) * 2f);
+            target.localScale = endScale * s;
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+        if (target != null) target.localScale = endScale;
+    }
+
+    // 카메라 흔들기
+    protected void Shake(float power, float time)
+    {
+        if (WitchGardenDemo.CameraFollow.Instance != null)
+            WitchGardenDemo.CameraFollow.Instance.ShakeCamera(power, time);
+    }
+
     IEnumerator Wrapper(BossContext ctx)
     {
         yield return Execute(ctx);

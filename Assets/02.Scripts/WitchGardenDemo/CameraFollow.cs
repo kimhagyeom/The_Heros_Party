@@ -13,7 +13,9 @@ namespace WitchGardenDemo
         [SerializeField] private float amplitude = 0.5f;      // 흔들림 세기
         [SerializeField] private float shakeDuration = 0.2f;  // 지속시간 (amplitudeDuration 이름 변경)
         [SerializeField] private float frequency = 25f;       // 흔들림 빈도
-        private float shakeTimer;        
+        private float shakeTimer;
+        private float shakePower;        // 흔들림 세기
+        private float shakeLength;       //  흔들림 시간
         private Vector3 followPosition = Vector3.zero;
         private Vector3 shakeOffset;
         private void Start()
@@ -39,22 +41,29 @@ namespace WitchGardenDemo
             {
                 shakeTimer -= Time.deltaTime;
 
-                float ratio = Mathf.Clamp01(shakeTimer / shakeDuration);
+                float ratio = Mathf.Clamp01(shakeTimer / shakeLength);
 
                 float t = Time.time * frequency;
                 float x = Mathf.PerlinNoise(t, 0f) * 2f - 1f;
                 float y = Mathf.PerlinNoise(t, 100f) * 2f - 1f;
 
-                shakeOffset = (transform.right * x + transform.up * y) * amplitude * ratio;
+                shakeOffset = (transform.right * x + transform.up * y) * shakePower * ratio;
             }
 
             transform.position = followPosition + shakeOffset;
         }
-        public void ShakeCamera()//float intensity, float duration
+        // 기본 세기·시간으로 흔들기
+        public void ShakeCamera()
         {
-            //amplitude = intensity;
-            //shakeDuration = duration;
-            shakeTimer = shakeDuration;
+            ShakeCamera(amplitude, shakeDuration);
+        }
+
+        // 세기랑 시간을 정해서 흔들기
+        public void ShakeCamera(float intensity, float duration)
+        {
+            shakePower = intensity;
+            shakeLength = duration;
+            shakeTimer = duration;
         }
     }
 }

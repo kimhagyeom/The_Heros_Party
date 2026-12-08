@@ -152,8 +152,8 @@ public class AttackTelegraph : MonoBehaviour
         DrawSector(radius, 360f);
     }
 
-    // Icespike2: 바깥 원과 안쪽 원 테두리
-    public void ShowRingAt(Vector3 worldPos, float inner, float outer)
+    // Icespike2: 바깥 원과 안쪽 원 테두리 + 안쪽에서 바깥으로 차오르는 채우기 (t: 0~1)
+    public void ShowRingAt(Vector3 worldPos, float inner, float outer, float t = 0f)
     {
         transform.SetPositionAndRotation(worldPos + Vector3.up * 0.02f, Quaternion.identity);
 
@@ -167,8 +167,48 @@ public class AttackTelegraph : MonoBehaviour
             outline.SetPosition(SectorSegments + 1 + i, dir * inner);
         }
 
-        inlineFilter.transform.localScale = Vector3.zero;// 다른 경고처럼 테두리만 표시
+        float fillOuter = Mathf.Lerp(inner, outer, Mathf.Clamp01(t));
+        BuildRingMesh(inner, fillOuter, outer);
+        inlineFilter.transform.localScale = Vector3.one;
         gameObject.SetActive(true);
+    }
+
+    // 안쪽 원 ~ fillOuter 사이를 채우는 도넛 메시
+    private void BuildRingMesh(float inner, float fillOuter, float uvSize)
+    {
+        if (mesh == null)
+        {
+            mesh = new Mesh();
+            inlineFilter.mesh = mesh;
+        }
+
+        // 둘레마다 안쪽 점, 바깥 점을 한 쌍씩 넣음
+        List<Vector3> vertices = new List<Vector3>();
+        for (int i = 0; i <= SectorSegments; i++)
+        {
+            Vector3 dir = Quaternion.Euler(0f, 360f * i / SectorSegments, 0f) * Vector3.forward;
+            vertices.Add(dir * inner);
+            vertices.Add(dir * fillOuter);
+        }
+
+        // 이웃한 두 쌍을 사각형(삼각형 2개)으로 이음
+        List<int> triangles = new List<int>();
+        for (int i = 0; i < SectorSegments; i++)
+        {
+            int a = i * 2;
+            int b = a + 1;
+            int c = a + 2;
+            int d = a + 3;
+
+            triangles.Add(a); triangles.Add(b); triangles.Add(d);
+            triangles.Add(a); triangles.Add(d); triangles.Add(c);
+        }
+
+        mesh.Clear();
+        mesh.SetVertices(vertices);
+        mesh.SetUVs(0, GetUVs(vertices, Kind.Circle, uvSize));
+        mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateBounds();
     }
 
     public void SetProgress(float t)

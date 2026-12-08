@@ -32,24 +32,15 @@ public class MagicMissilePattern : BossPattern
     {
         //이동: 플레이어 반대 방향으로 튕겨 나감 (뒤에 벽이 있으면 제자리)
         Vector3 away = -GetDirToTarget(ctx);
+        bool canMove = false;
         if (agent != null)
         {
             Vector3 start = agent.transform.position;
-            bool canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
-
-            float moved = 0f;
-            float t = 0f;
-            while (canMove && t < moveTime)
-            {
-                t += Time.deltaTime;
-                float k = Mathf.Clamp01(t / moveTime);
-                float goal = moveDistance * (1f - Mathf.Pow(1f - k, 3f));// 처음 빠르고 끝에서 감속
-                agent.Move(away * (goal - moved));
-                moved = goal;
-                yield return null;
-            }
+            canMove = !NavMesh.Raycast(start, start + away * moveDistance, out _, NavMesh.AllAreas);
         }
-        //차징: 제자리에서 계속 조준, 미사일 자리에 구체가 하나씩 생김
+        float moved = 0f;
+
+        //차징: 뒤로 빠지면서 바로 시작, 계속 조준, 미사일 자리에 구체가 하나씩 생김
         Vector3 dir = GetDirToTarget(ctx);
         int count = D.Missile_Count;
         GameObject[] orbs = new GameObject[count];
@@ -57,6 +48,15 @@ public class MagicMissilePattern : BossPattern
         float charge = 0f;
         while (charge < D.warningTime)
         {
+            // 앞쪽 moveTime 동안 뒤로 이동 (처음 빠르고 끝에서 감속)
+            if (canMove && moved < moveDistance)
+            {
+                float k = Mathf.Clamp01(charge / moveTime);
+                float goal = moveDistance * (1f - Mathf.Pow(1f - k, 3f));
+                agent.Move(away * (goal - moved));
+                moved = goal;
+            }
+
             float progress = charge / D.warningTime;
             dir = GetDirToTarget(ctx);
             ctx.telegraph.ShowBoxAt(transform.position, Quaternion.LookRotation(dir), telegraphWidth, D.Missile_Range);
