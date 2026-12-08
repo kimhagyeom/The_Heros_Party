@@ -20,11 +20,16 @@ public class SkillExecutor : MonoBehaviour
     private PlayerAttack playerAttack;
     public int bonusDamage = 0; // 스킬에 의한 추가 피해량
 
+    [SerializeField] private BuffData fevorData;
+    private BuffController buffController;
+    private bool fevorPending;
+
     void Awake()
     {
         dpmTracker = GetComponent<DPMTracker>();
         characterController = GetComponent<CharacterController>();
         playerAttack = GetComponent<PlayerAttack>();
+        buffController = GetComponent<BuffController>();
         shadowOrigin = new GameObject("ShadowOrigin").transform;
     }
 
@@ -95,6 +100,10 @@ public class SkillExecutor : MonoBehaviour
 
     public void Execute(PlayerController player, SkillData data, Enemy target)
     {
+        bonusDamage = buffController != null ? buffController.GetStack(fevorData) : 0;
+        fevorPending = bonusDamage > 0;
+        Debug.Log($"[열의] 읽은 스택={bonusDamage}, data={fevorData}");
+
         if(data.move_Type == MoveType.Move)
         {
             StartCoroutine(MoveRoutine(player, data));
@@ -317,6 +326,11 @@ public class SkillExecutor : MonoBehaviour
             knockbackDistance = 0f,
         };
         target.TakeDamage(damageInfo);
+        if (fevorPending)
+        {
+            buffController.ConsumeAll(fevorData);
+            fevorPending = false;
+        }
 
         if (dpmTracker != null)
             dpmTracker.RecordDamage(damage);

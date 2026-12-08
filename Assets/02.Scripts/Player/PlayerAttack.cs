@@ -21,16 +21,17 @@ public class PlayerAttack : MonoBehaviour
     private float lastAttackTime = -999f; // 마지막 공격 시간
     public float hitDetectionWidth = 15f;
     private int comboIndex = 0;
-    public int fevorCount = 0; // 현재 무기 연계 단계
     [SerializeField] private float comboResetTime = 0.5f;   // 스윙이 끝난 뒤 이 시간 안에 눌러야 다음 타로 이어짐
     [SerializeField] private float comboFinishDelay = 0.2f; // 마지막 타 후딜 (0이면 없음)
     [SerializeField] private Transform attackEffectPos; // 공격 이펙트 위치
     [SerializeField] private GameObject attackEffectPrefab; // 공격 이펙트 프리팹
+    [SerializeField] private BuffData fevorData;
     private float lastSwingEndTime = -999f;                 // 마지막 스윙이 끝난 시각
     private bool attackBuffered = false;                    // 스윙 중에 눌린 공격 입력
 
 
     public PlayerController playerController; // 플레이어 컨트롤러 참조
+    private BuffController buffController; // 버프 컨트롤러 참조
     public DPMTracker dpmTracker; // DPM 트래커 참조
     private Animator animator;
 
@@ -43,6 +44,7 @@ public class PlayerAttack : MonoBehaviour
     void Awake()
     {
         InitWeapons(mainWeaponOriginal, subWeaponOriginal);
+        buffController = GetComponent<BuffController>();
     }
 
     void Start()
@@ -105,7 +107,7 @@ public class PlayerAttack : MonoBehaviour
         upgradeRangeRate  = 1f;
         upgradeSpeedRate  = 1f;
         comboIndex = 0;
-        fevorCount = 0;
+        buffController?.ClearAll();
     }
     public WeaponData FindWeapon(int weaponId)
     {
@@ -195,11 +197,8 @@ public class PlayerAttack : MonoBehaviour
         }
         if (currentWeaponData.hasFevor && hit.Count > 0)
         {
-            if(fevorCount < 20) 
-                fevorCount++;    
-            Debug.Log($"연계 단계 증가: {fevorCount}");   
+            buffController.IncreaseStack(fevorData);   // 20 제한은 BuffUI에서 처리
         }
-        // 마지막 타면 후딜 (이 동안은 isAtk 유지 → 입력은 버퍼에만 쌓임)
         bool isLastStep = step == currentWeaponData.combo_Step.Length - 1;
         if (isLastStep && comboFinishDelay > 0f)
             yield return new WaitForSeconds(comboFinishDelay);

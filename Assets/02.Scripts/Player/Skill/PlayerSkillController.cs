@@ -353,8 +353,6 @@ public class PlayerSkillController : MonoBehaviour
         }
         IsCancelable = false;                   // 선딜 끝: 이제부터 취소 불가
 
-        skillExecutor.bonusDamage = playerAtk.fevorCount > 0 ? playerAtk.fevorCount : 0; // 스킬에 의한 추가 피해량
-        playerAtk.fevorCount = 0; //스킬 시전 후 연계 초기화
         // 판정: 범위 꽉 찬 상태로 유지
         SetPhase(SkillPhase.Active, data);
         if (hasTelegraph) shownTelegraph.SetProgress(1f);
