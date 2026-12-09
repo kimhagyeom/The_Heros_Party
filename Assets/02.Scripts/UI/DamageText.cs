@@ -1,15 +1,17 @@
 using UnityEngine;
 using TMPro;
+using System.Text;
 
 public class DamageText : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 1.5f; // À§·Î ¿Ã¶ó°¡´Â ¼Óµµ
-    [SerializeField] private float lifeTime = 0.8f;  // »ç¶óÁö±â±îÁö °É¸®´Â ½Ã°£
+    [SerializeField] private float moveSpeed = 1.5f; // ï¿½ï¿½ï¿½ï¿½ ï¿½Ã¶ó°¡´ï¿½ ï¿½Óµï¿½
+    [SerializeField] private float lifeTime = 0.8f;  // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½É¸ï¿½ï¿½ï¿½ ï¿½Ã°ï¿½
 
     private TextMeshPro text;
     private Color startColor;
     private float timer;
     private Camera cam;
+    private static readonly StringBuilder sb = new StringBuilder();
 
     void Awake()
     {
@@ -18,20 +20,30 @@ public class DamageText : MonoBehaviour
         cam = Camera.main;
     }
 
-    // »ý¼º Á÷ÈÄ Enemy°¡ È£ÃâÇØ¼­ ¼ýÀÚ¸¦ ³Ö¾îÁÜ
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Enemyï¿½ï¿½ È£ï¿½ï¿½ï¿½Ø¼ï¿½ ï¿½ï¿½ï¿½Ú¸ï¿½ ï¿½Ö¾ï¿½ï¿½ï¿½
     public void Setup(float damage)
     {
-        text.text = ((int)damage).ToString();
+        sb.Clear();
+
+        string num = ((int)damage).ToString(); // "123"
+
+        foreach (char c in num)
+        {
+            int digit = c - '0';   // '1' â†’ 1
+            sb.Append("<sprite index=").Append(digit).Append(" tint=1>");
+        }
+
+        text.text = sb.ToString();
     }
 
     void Update()
     {
         timer += Time.deltaTime;
 
-        // À§·Î ÀÌµ¿
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½
         transform.position += Vector3.up * moveSpeed * Time.deltaTime;
 
-        // Á¡Á¡ Åõ¸íÇÏ°Ô
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½
         float alpha = 1f - (timer / lifeTime);
         text.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
 
@@ -43,7 +55,7 @@ public class DamageText : MonoBehaviour
 
     void LateUpdate()
     {
-        // Ç×»ó Ä«¸Þ¶ó¸¦ ¹Ù¶óº¸°Ô ÇÔ
+        // ï¿½×»ï¿½ Ä«ï¿½Þ¶ï¿½ ï¿½Ù¶óº¸°ï¿½ ï¿½ï¿½
         if (cam != null)
         {
             transform.rotation = cam.transform.rotation;
