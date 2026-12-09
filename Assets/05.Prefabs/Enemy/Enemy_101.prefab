@@ -80,6 +80,8 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: a5485595eb04f2a428d700f7cb29f32e, type: 2}
   damageTextPrefab: {fileID: 3806835965005989872, guid: 9e19fe82c5757934eb565d8053f9833e, type: 3}
   damageTextOffset: {x: 0, y: 2, z: 0}
+  stackSpacing: 0.4
+  stackDelay: 0.15
 --- !u!114 &-7329974092497900245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,6 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df9c7a50d2f14901ad2be4770cd71c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  shieldHP: 0
 --- !u!114 &4099987681321387997
 MonoBehaviour:
   m_ObjectHideFlags: 0

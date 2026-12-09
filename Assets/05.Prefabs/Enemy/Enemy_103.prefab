@@ -80,6 +80,8 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: db15602ada3749448ba312352b8279c3, type: 2}
   damageTextPrefab: {fileID: 3806835965005989872, guid: 9e19fe82c5757934eb565d8053f9833e, type: 3}
   damageTextOffset: {x: 0, y: 2, z: 0}
+  stackSpacing: 0.8
+  stackDelay: 0.07
 --- !u!114 &-7329974092497900245
 MonoBehaviour:
   m_ObjectHideFlags: 0

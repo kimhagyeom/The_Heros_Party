@@ -11,6 +11,10 @@ public class Enemy : MonoBehaviour
     //[SerializeField] private HitFlash hitFlash;
     [SerializeField] private DamageText damageTextPrefab;
     [SerializeField] private Vector3 damageTextOffset = new Vector3(0, 2f, 0);
+    [SerializeField] private float stackSpacing = 0.8f; // 한 칸 높이
+    [SerializeField] private float stackDelay = 0.15f;
+    private int lastTextFrame = -1; // 마지막으로 숫자를 띄운 프레임 번호
+    private int stackCount = 0;     // 그 프레임에서 몇 번째 숫자인지
 
     public EnemyData Data => enemyData;
     public bool IsDead => health.IsDead;
@@ -36,8 +40,19 @@ public class Enemy : MonoBehaviour
     {
         if (damageTextPrefab == null) return;
 
-        DamageText dt = Instantiate(damageTextPrefab, transform.position + damageTextOffset, Quaternion.identity);
-        dt.Setup(damageInfo.damage);
+        if (Time.frameCount == lastTextFrame)
+        {
+            stackCount++;
+        }
+        else
+        {
+            stackCount = 0;
+            lastTextFrame = Time.frameCount;
+        }
+
+        Vector3 pos = transform.position + damageTextOffset + Vector3.up * (stackCount * stackSpacing);;
+        DamageText dt = Instantiate(damageTextPrefab, pos, Quaternion.identity);
+        dt.Setup(damageInfo.damage, damageInfo.damageType, stackCount * stackDelay);
     }
     public virtual void OnHit(DamageInfo info) //보스가 이 함수를 덮어쓰기
     {

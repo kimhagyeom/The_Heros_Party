@@ -12,6 +12,7 @@ public class DamageText : MonoBehaviour
     [SerializeField] private TMP_SpriteAsset burnedAsset;
 
     private TextMeshPro text;
+    private float delay;
     private Color startColor;
     private float timer;
     private Camera cam;
@@ -25,8 +26,11 @@ public class DamageText : MonoBehaviour
     }
 
     // ���� ���� Enemy�� ȣ���ؼ� ���ڸ� �־���
-    public void Setup(float damage, DamageType damageType = DamageType.Normal)
+    public void Setup(float damage, DamageType damageType = DamageType.Normal, float delay = 0f)
     {
+        this.delay = delay;
+        text.enabled = (delay <= 0f);
+
         sb.Clear();
         if (damageType == DamageType.Burned)
         {
@@ -51,6 +55,12 @@ public class DamageText : MonoBehaviour
 
     void Update()
     {
+        if (delay > 0f)
+        {
+            delay -= Time.deltaTime;
+            if (delay <= 0f) text.enabled = true;
+            return; // 기다리는 동안은 이동, 페이드 안 함
+        }
         timer += Time.deltaTime;
 
         // ���� �̵�
