@@ -10,6 +10,7 @@ public struct BurnGroundSettings
     public float lifeTime;
     public float damage;
     public LayerMask targetMask;
+    public DamageType damageType;
 }
 public class BurnGround : MonoBehaviour
 {
@@ -43,7 +44,11 @@ public class BurnGround : MonoBehaviour
             if(stayTime >= tickInterval)
             {
                 stayTime -= tickInterval;
-                hits[0].TakeDamage(new DamageInfo{ damage = settings.damage});
+                DamageInfo dmg_info = new DamageInfo{
+                    damage = settings.damage,
+                    damageType = settings.damageType
+                };
+                hits[0].TakeDamage(dmg_info);
             }
         }
         else stayTime = 0f;

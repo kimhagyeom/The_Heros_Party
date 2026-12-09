@@ -45,7 +45,10 @@ public class MeteorPattern : BossPattern
 
         
 
-        DamageInfo dmg = new DamageInfo { damage = D.damage };
+        DamageInfo dmg = new DamageInfo{
+                    damage = D.damage,
+                    damageType = DamageType.Burned
+                };
         ctx.telegraph.Hide();
         //yield return new WaitForSeconds(D.castTime);
         //Debug.Log(spawnPos);
@@ -58,7 +61,8 @@ public class MeteorPattern : BossPattern
             radius = D.impactRadius * 2f,
             lifeTime = D.Burn_Ground_Duration,
             damage = burnground_Damage,
-            targetMask = ctx.targetMask
+            targetMask = ctx.targetMask,
+            damageType = DamageType.Burned
         };
         BurnGround burnGround = Instantiate(burnGroundPrefab, targetPos, Quaternion.identity);
         burnGround.Init(bgSettings);

@@ -1,13 +1,13 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!21 &-2459598303814045441
+--- !u!21 &-7216823863374075688
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: damage_digits_white_sheet Material
+  m_Name: damage_digits_fire_sheet_with_icon Material
   m_Shader: {fileID: 4800000, guid: cf81c85f95fe47e1a27f6ae460cf182c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+        m_Texture: {fileID: 2800000, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -52,7 +52,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 84a92b25f83d49b9bc132d206b370281, type: 3}
-  m_Name: damage_digits_white_sheet
+  m_Name: fire_damage_image_asset
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_SpriteAsset
   m_Version: 1.1.0
   m_FaceInfo:
@@ -77,59 +77,64 @@ MonoBehaviour:
     m_StrikethroughOffset: 0
     m_StrikethroughThickness: 0
     m_TabWidth: 0
-  m_Material: {fileID: -2459598303814045441}
-  spriteSheet: {fileID: 2800000, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+  m_Material: {fileID: -7216823863374075688}
+  spriteSheet: {fileID: 2800000, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   m_SpriteCharacterTable:
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 0
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_0
+    m_Name: damage_digits_fire_sheet_with_icon_0
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 1
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_1
+    m_Name: damage_digits_fire_sheet_with_icon_1
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 2
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_2
+    m_Name: damage_digits_fire_sheet_with_icon_2
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 3
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_3
+    m_Name: damage_digits_fire_sheet_with_icon_3
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 4
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_4
+    m_Name: damage_digits_fire_sheet_with_icon_4
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 5
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_5
+    m_Name: damage_digits_fire_sheet_with_icon_5
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 6
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_6
+    m_Name: damage_digits_fire_sheet_with_icon_6
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 7
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_7
+    m_Name: damage_digits_fire_sheet_with_icon_7
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 8
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_8
+    m_Name: damage_digits_fire_sheet_with_icon_8
   - m_ElementType: 2
     m_Unicode: 65534
     m_GlyphIndex: 9
     m_Scale: 1
-    m_Name: damage_digits_white_sheet_9
+    m_Name: damage_digits_fire_sheet_with_icon_9
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 10
+    m_Scale: 1
+    m_Name: damage_digits_fire_sheet_with_icon_10
   m_GlyphTable:
   - m_Index: 0
     m_Metrics:
@@ -146,7 +151,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -4800730410992309692, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: -9080908591005698356, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 1
     m_Metrics:
       m_Width: 102
@@ -162,7 +167,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: 720983377, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: 1108213169, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 2
     m_Metrics:
       m_Width: 102
@@ -178,7 +183,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -1532839533, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: 1903752381, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 3
     m_Metrics:
       m_Width: 102
@@ -194,7 +199,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: 1874119513, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: -1923272813, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 4
     m_Metrics:
       m_Width: 102
@@ -210,7 +215,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -1212964381, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: -1437360824, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 5
     m_Metrics:
       m_Width: 102
@@ -226,7 +231,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: 601453082, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: 670864587, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 6
     m_Metrics:
       m_Width: 102
@@ -242,7 +247,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -1636642966, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: -976350412, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 7
     m_Metrics:
       m_Width: 102
@@ -258,7 +263,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: 1328348256, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: -1028307359, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 8
     m_Metrics:
       m_Width: 102
@@ -274,7 +279,7 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -1853166559, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: 181677928, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   - m_Index: 9
     m_Metrics:
       m_Width: 102
@@ -290,6 +295,22 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
-    sprite: {fileID: -537600231, guid: d3e82f02e9c58492ba3f38aaa554c13b, type: 3}
+    sprite: {fileID: 2141819618, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
+  - m_Index: 10
+    m_Metrics:
+      m_Width: 102
+      m_Height: 155
+      m_HorizontalBearingX: -51
+      m_HorizontalBearingY: 77.5
+      m_HorizontalAdvance: 102
+    m_GlyphRect:
+      m_X: 1020
+      m_Y: 0
+      m_Width: 102
+      m_Height: 155
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 1969720164, guid: e63c7cbfa8693430f999484d7b062490, type: 3}
   spriteInfoList: []
   fallbackSpriteAssets: []

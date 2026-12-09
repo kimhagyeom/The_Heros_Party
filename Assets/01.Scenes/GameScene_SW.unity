@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeteorPattern
   data: {fileID: 11400000, guid: bb43dbde06a3c41d2b3007d57d854768, type: 2}
   meteorPrefab: {fileID: 60762599081345009, guid: 9e89ee9a2adbb42afa8eb9d4f0b89868, type: 3}
-  burnGroundPrefab: {fileID: -348883060266005948, guid: ac91134b7727f4bf3b58fb1579a035ce, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: c64b07a53a6951f4fb6a64766ef8e6dc, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
   fallSpeed: 3
   burnground_Damage: 6
@@ -6243,8 +6243,8 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
-  - {fileID: 212527754}
+  - {fileID: 39959408}
+  - {fileID: 1079522255}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
   visualRange: 10

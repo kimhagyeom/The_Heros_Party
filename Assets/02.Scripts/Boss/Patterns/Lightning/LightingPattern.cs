@@ -143,7 +143,8 @@ public class LightingPattern : BossPattern
             radius = D.atk_Radius,
             lifeTime = D.Burn_Ground_Duration,
             damage = burnground_Damage,
-            targetMask = ctx.targetMask
+            targetMask = ctx.targetMask,
+            damageType = DamageType.Burned
         };
         BurnGround burnGround = Instantiate(burnGroundPrefab, targetPos, Quaternion.identity);
         burnGround.Init(bgSettings);

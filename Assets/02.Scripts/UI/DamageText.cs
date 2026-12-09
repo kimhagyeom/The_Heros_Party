@@ -2,10 +2,14 @@ using UnityEngine;
 using TMPro;
 using System.Text;
 
+public enum DamageType{ Normal, Burned }
+
 public class DamageText : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 1.5f; // ���� �ö󰡴� �ӵ�
     [SerializeField] private float lifeTime = 0.8f;  // ���������� �ɸ��� �ð�
+    [SerializeField] private TMP_SpriteAsset normalAsset;
+    [SerializeField] private TMP_SpriteAsset burnedAsset;
 
     private TextMeshPro text;
     private Color startColor;
@@ -21,9 +25,18 @@ public class DamageText : MonoBehaviour
     }
 
     // ���� ���� Enemy�� ȣ���ؼ� ���ڸ� �־���
-    public void Setup(float damage)
+    public void Setup(float damage, DamageType damageType = DamageType.Normal)
     {
         sb.Clear();
+        if (damageType == DamageType.Burned)
+        {
+            sb.Append("<sprite index=10 tint=1>");
+            text.spriteAsset = burnedAsset;
+        }
+        else 
+        {
+            text.spriteAsset = normalAsset;
+        }
 
         string num = ((int)damage).ToString(); // "123"
 

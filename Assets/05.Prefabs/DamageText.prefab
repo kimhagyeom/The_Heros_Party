@@ -196,3 +196,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageText
   moveSpeed: 1.5
   lifeTime: 0.8
+  normalAsset: {fileID: 11400000, guid: 8acd630db667947438dd2d90509455ba, type: 2}
+  burnedAsset: {fileID: 11400000, guid: 3200812bf100a47208feaea41a18b77f, type: 2}

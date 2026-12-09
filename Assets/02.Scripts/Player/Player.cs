@@ -40,7 +40,7 @@ public class Player : MonoBehaviour
     // 실제 HP 감소는 Health가 처리하고, 여기선 피격 후 반응만
     void OnHit(DamageInfo info)
     {
-        ShowDamageText(info.damage);
+        ShowDamageText(info);
         //cameraFollow.ShakeCamera();
         health.AddInvincible(Stats.hit_Invincible_Time);
         if (hitFlash != null) hitFlash.PlayBlink(Stats.hit_Invincible_Time);
@@ -58,12 +58,12 @@ public class Player : MonoBehaviour
         }
     }
 
-    void ShowDamageText(float amount)
+    void ShowDamageText(DamageInfo info)
     {
         if (damageTextPrefab == null) return;
 
         DamageText dt = Instantiate(damageTextPrefab, transform.position + damageTextOffset, Quaternion.identity);
-        dt.Setup(amount);
+        dt.Setup(info.damage,info.damageType);
     }
 
     void Die()
