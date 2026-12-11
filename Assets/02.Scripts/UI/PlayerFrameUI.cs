@@ -5,6 +5,8 @@ using TMPro;
 public class PlayerFrameUI : MonoBehaviour
 {
     [SerializeField] private PlayerController player;
+    [SerializeField] private Image hpbar;
+    [SerializeField] private Image staminabar;
     [SerializeField] private Slider hpSlider;
     [SerializeField] private Slider staminaSlider;
     [SerializeField] private TMP_Text nameText;
@@ -15,12 +17,14 @@ public class PlayerFrameUI : MonoBehaviour
     void Start()
     {
         health = player.GetComponent<Health>();
-        nameText.text = player.stats.Character_Name;
+        //nameText.text = player.stats.Character_Name;
     }
 
     void Update()
     {
-        hpSlider.value = health.Current / health.Max;
-        staminaSlider.value = player.stats.currentStamina / player.stats.maxStamina;
+        hpbar.fillAmount = health.Current / health.Max;
+        staminabar.fillAmount = player.stats.currentStamina / player.stats.maxStamina;
+        //hpSlider.value = health.Current / health.Max;
+        //staminaSlider.value = player.stats.currentStamina / player.stats.maxStamina;
     }
 }
