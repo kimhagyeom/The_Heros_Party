@@ -14,6 +14,7 @@ public class SkillExecutor : MonoBehaviour
     [SerializeField] private PlayerSkillController skillController;
 
     private Transform shadowOrigin;
+    private Transform aimOrigin;
 
     private DPMTracker dpmTracker;
     private CharacterController characterController;
@@ -31,6 +32,7 @@ public class SkillExecutor : MonoBehaviour
         playerAttack = GetComponent<PlayerAttack>();
         buffController = GetComponent<BuffController>();
         shadowOrigin = new GameObject("ShadowOrigin").transform;
+        aimOrigin = new GameObject("AimOrigin").transform;
     }
 
     //일섬: 커서 반경 안 + 사거리 안에 있는 적 중 커서에 가장 가까운 적, 없으면 null
@@ -138,7 +140,7 @@ public class SkillExecutor : MonoBehaviour
         Transform owner = player.transform;
         Vector3 toTarget = target.transform.position - owner.position;
         toTarget.y = 0f;
-        Vector3 dir = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : owner.forward;
+        Vector3 dir = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : player.AimDirection;
         player.FaceDirection(dir);
 
         float pathLength = Mathf.Max(GetPathLength(owner, target, data), 0.1f);
@@ -146,7 +148,9 @@ public class SkillExecutor : MonoBehaviour
         Vector3 destination = owner.position + dir * moveDistance;
 
         HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
-        foreach (IDamageable hit in HitDetector.CheckBox(owner, data.width, pathLength, enemyMask))
+        aimOrigin.SetPositionAndRotation(owner.position, Quaternion.LookRotation(dir)); 
+
+        foreach (IDamageable hit in HitDetector.CheckBox(aimOrigin, data.width, pathLength, enemyMask)) 
             hitTargets.Add(hit);
         if (target.TryGetComponent(out IDamageable targetDamageable))
             hitTargets.Add(targetDamageable); // 대상은 경로(최대 length) 밖이어도 항상 맞음
@@ -162,7 +166,7 @@ public class SkillExecutor : MonoBehaviour
         if (data.skillExtra.shadowAtkdelay > 0f)
         {
             afterimageEffect.CreateGhost(data);   // A 자리에 그림자
-            StartCoroutine(ShadowSlashRoutine(player, data, owner.position, owner.rotation, pathLength));
+            StartCoroutine(ShadowSlashRoutine(player, data, owner.position, Quaternion.LookRotation(dir), pathLength));
         }
         
         player.Teleport(destination);
@@ -190,7 +194,7 @@ public class SkillExecutor : MonoBehaviour
     // 이동 스킬: 이동만 하고 공격은 없음
     IEnumerator MoveRoutine(PlayerController player, SkillData data)
     {
-        Vector3 dir = player.transform.forward;
+        Vector3 dir = player.AimDirection;
         float moveDistance = GetDistanceBeforeWall(player.transform, dir, data.move_Distance);
         float elapsed = 0f;
         if (data.move_Time <= 0f)
@@ -210,6 +214,7 @@ public class SkillExecutor : MonoBehaviour
     // 단검 쇄도: 바라보는 방향 기준으로 확산각 안에 투사체를 고르게 퍼뜨려 발사
     void FireProjectiles(PlayerController player, SkillData data)
     {
+        Debug.Log($"AimDirection: {player.AimDirection}");
         if (data.projectilePrefab == null)
         {
             Debug.LogWarning($"{data.skill_Name}: projectilePrefab이 비어 있음");
@@ -221,7 +226,9 @@ public class SkillExecutor : MonoBehaviour
         float startAngle = count > 1 ? -data.spread_Angle / 2f : 0f;
         float stepAngle = count > 1 ? data.spread_Angle / (count - 1) : 0f;
         float height = characterController != null ? characterController.center.y : 1f;
-        Vector3 spawnPos = owner.position + Vector3.up * height + owner.forward * projectileSpawnOffset;
+
+        Quaternion aimRotation = Quaternion.LookRotation(player.AimDirection);
+        Vector3 spawnPos = owner.position + Vector3.up * height + player.AimDirection * projectileSpawnOffset;
         ProjectileSettings settings = new ProjectileSettings
         {
             speed = data.projectile_Speed,
@@ -237,7 +244,7 @@ public class SkillExecutor : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            Quaternion rotation = owner.rotation * Quaternion.Euler(0f, startAngle + stepAngle * i, 0f);
+            Quaternion rotation = aimRotation * Quaternion.Euler(0f, startAngle + stepAngle * i, 0f);
             GameObject obj = Instantiate(data.projectilePrefab, spawnPos, rotation);
 
             if (!obj.TryGetComponent(out Projectile projectile))
@@ -297,7 +304,8 @@ public class SkillExecutor : MonoBehaviour
 
         do
         {
-            foreach (IDamageable target in HitDetector.CheckSector(player.transform, data.range, data.angle, enemyMask))
+            aimOrigin.SetPositionAndRotation(player.transform.position, Quaternion.LookRotation(player.AimDirection));   // ← 추가
+            foreach (IDamageable target in HitDetector.CheckSector(aimOrigin, data.range, data.angle, enemyMask))       // ← player.transform → aimOrigin
             {
                 if (!hitTargets.Add(target)) continue;
                 DealDamage(player, target, data);
@@ -338,5 +346,6 @@ public class SkillExecutor : MonoBehaviour
     void OnDestroy()
     {
         if (shadowOrigin != null) Destroy(shadowOrigin.gameObject);
+        if (aimOrigin != null) Destroy(aimOrigin.gameObject);
     }
 }

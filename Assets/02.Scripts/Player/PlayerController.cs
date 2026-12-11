@@ -34,6 +34,7 @@ public class PlayerController : MonoBehaviour
     private bool isBack = false;
     public float facingSign;
     private Vector3 lastMoveDir;
+     public Vector3 AimDirection { get; private set; } = Vector3.forward;
 
     private Coroutine regenRoutine;
     private Coroutine knockbackRoutine;
@@ -165,7 +166,8 @@ public class PlayerController : MonoBehaviour
         //direction.y = 0f;
         if(direction.sqrMagnitude <= 0.0001f) return;
 
-        transform.forward = direction.normalized;
+        AimDirection = direction.normalized;
+        
         if(spriteVisual != null)
         {
             spriteVisual.rotation = Quaternion.identity;
