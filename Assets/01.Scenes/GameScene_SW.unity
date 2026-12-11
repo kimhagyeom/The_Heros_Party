@@ -7095,6 +7095,12 @@ MonoBehaviour:
   player: {fileID: 756309399}
   hpbar: {fileID: 159321848}
   staminabar: {fileID: 1845633003}
+  hearts:
+  - {fileID: 4094018037072660654, guid: df95ffadc2652f64ebcf845d27f5c219, type: 3}
+  - {fileID: -2005771443, guid: df95ffadc2652f64ebcf845d27f5c219, type: 3}
+  - {fileID: -378235699, guid: df95ffadc2652f64ebcf845d27f5c219, type: 3}
+  - {fileID: 2000204607, guid: df95ffadc2652f64ebcf845d27f5c219, type: 3}
+  heartIcon: {fileID: 1802582341}
   hpSlider: {fileID: 0}
   staminaSlider: {fileID: 0}
   nameText: {fileID: 0}
