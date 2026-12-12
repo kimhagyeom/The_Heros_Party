@@ -168,6 +168,7 @@ MonoBehaviour:
   burnGroundPrefab: {fileID: 100003, guid: f0c0d465912f4ab5afc3a47dd9a21a72, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
   burnground_Damage: 6
+  landHeight: 3.5
   chargePrefab: {fileID: 710001, guid: cdf9e4b0715d43ad8394778b3841f46d, type: 3}
 --- !u!1001 &69374077
 PrefabInstance:
@@ -5800,7 +5801,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 39959408}
+    - {fileID: 1079522255}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -5815,8 +5816,8 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 39959408}
-  - {fileID: 39959408}
+  - {fileID: 1079522255}
+  - {fileID: 1079522255}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
   visualRange: 10
