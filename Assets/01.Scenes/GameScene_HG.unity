@@ -164,11 +164,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeteorPattern
   data: {fileID: 11400000, guid: bb43dbde06a3c41d2b3007d57d854768, type: 2}
-  meteorPrefab: {fileID: 60762599081345009, guid: 9e89ee9a2adbb42afa8eb9d4f0b89868, type: 3}
-  burnGroundPrefab: {fileID: -348883060266005948, guid: ac91134b7727f4bf3b58fb1579a035ce, type: 3}
+  meteorPrefab: {fileID: 710001, guid: 69bf76b1e96c473abff97dea3001cf39, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: f0c0d465912f4ab5afc3a47dd9a21a72, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
-  fallSpeed: 3
   burnground_Damage: 6
+  chargePrefab: {fileID: 710001, guid: cdf9e4b0715d43ad8394778b3841f46d, type: 3}
 --- !u!1001 &69374077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5800,7 +5800,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1079522255}
+    - {fileID: 39959408}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -5815,8 +5815,8 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
-  - {fileID: 212527754}
+  - {fileID: 39959408}
+  - {fileID: 39959408}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
   visualRange: 10

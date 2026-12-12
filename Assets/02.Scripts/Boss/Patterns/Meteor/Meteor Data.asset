@@ -18,6 +18,7 @@ MonoBehaviour:
   warningTime: 3
   damage: 30
   atk_Range: 0
+  countThis: 0
   meteorCount: 1
-  impactRadius: 4
+  impactRadius: 15
   Burn_Ground_Duration: 10
