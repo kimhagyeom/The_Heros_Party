@@ -1,16 +1,52 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 public class LobbyUI : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private Button continueButton;
+    [SerializeField] private CanvasGroup continueCanvasGroup;
+    [SerializeField] private TMP_Text continueProgressText;
+
+    [SerializeField] private string stageScene = "GameScene_Dev";
+    [SerializeField] private string baseCampScene = "BaseCamp";
+    [SerializeField] private Button newStartButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button QuitButton;
+
     void Start()
     {
+        RunSaveData data = RunSaveManager.Load();
+        bool hasSave = data != null;
         
+        continueButton.interactable = hasSave;
+        continueCanvasGroup.alpha = hasSave ? 1f : 0.4f;
+
+        if (hasSave)
+            continueProgressText.text = $"방 {data.dungeon.roomIndex + 1} · HP {data.player.hp:0}";
+        else
+            continueProgressText.text = "저장된 진행 없음";
+    }
+    public void ContinueGame()
+    {
+        SceneManager.LoadScene(stageScene);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void NewStartGame()
     {
-        
+        RunSaveManager.Delete();
+        SceneManager.LoadScene(baseCampScene);
+    }
+
+    public void SettingsGame()
+    {
+        Debug.Log("[Lobby] 설정 - 나중에");
+    }
+
+    public void QuitGame()
+    {
+        Debug.Log("[Lobby] 종료");   
+        Application.Quit();
     }
 }

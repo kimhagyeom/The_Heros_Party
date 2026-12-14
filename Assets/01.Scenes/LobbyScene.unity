@@ -355,7 +355,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 126704918}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 147247130}
+        m_TargetAssemblyTypeName: LobbyUI, Assembly-CSharp
+        m_MethodName: SettingsGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &126704918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -651,6 +663,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13a23f68bd565f94eb7b62f32bfccdff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyUI
+  continueButton: {fileID: 1040223770}
+  continueCanvasGroup: {fileID: 1040223773}
+  continueProgressText: {fileID: 1073293388}
+  stageScene: GameScene_SW
+  baseCampScene: BaseCamp
+  newStartButton: {fileID: 296175220}
+  settingsButton: {fileID: 126704917}
+  QuitButton: {fileID: 2129612340}
 --- !u!1 &296175217
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,7 +770,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 296175221}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 147247130}
+        m_TargetAssemblyTypeName: LobbyUI, Assembly-CSharp
+        m_MethodName: NewStartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &296175221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1416,6 +1448,7 @@ GameObject:
   - component: {fileID: 1040223771}
   - component: {fileID: 1040223770}
   - component: {fileID: 1040223769}
+  - component: {fileID: 1040223773}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -1503,7 +1536,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1040223771}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 147247130}
+        m_TargetAssemblyTypeName: LobbyUI, Assembly-CSharp
+        m_MethodName: ContinueGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1040223771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1542,6 +1587,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1040223767}
   m_CullTransparentMesh: 1
+--- !u!225 &1040223773
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040223767}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1073293386
 GameObject:
   m_ObjectHideFlags: 0
@@ -2392,7 +2449,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2129612341}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 147247130}
+        m_TargetAssemblyTypeName: LobbyUI, Assembly-CSharp
+        m_MethodName: QuitGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2129612341
 MonoBehaviour:
   m_ObjectHideFlags: 0
