@@ -803,7 +803,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShieldPattern
   data: {fileID: 11400000, guid: 2522a8da61836814f975dfffa4836365, type: 2}
   failPattern: {fileID: 39959408}
-  shieldPrefab: {fileID: 6944478496352457897, guid: 9fa6ed43beaf5445a85f9697e608cc7b, type: 3}
+  shieldStartPrefab: {fileID: 6944478496352457897, guid: 9fa6ed43beaf5445a85f9697e608cc7b, type: 3}
+  shieldStartLifeTime: 5
+  shieldOnPrefab: {fileID: 6944478496352457897, guid: 8fd35e2337254f8f89ee4ca9fa00e5f3, type: 3}
+  shieldOffPrefab: {fileID: 6944478496352457897, guid: 702026d2bc4d42b392154f896cde1ab1, type: 3}
+  shieldOffLifeTime: 1.5
   effectPosOffset: {x: 0, y: 4.8, z: -3}
 --- !u!4 &243894807
 Transform:
