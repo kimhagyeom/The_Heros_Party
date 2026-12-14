@@ -164,11 +164,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeteorPattern
   data: {fileID: 11400000, guid: bb43dbde06a3c41d2b3007d57d854768, type: 2}
-  meteorPrefab: {fileID: 60762599081345009, guid: 9e89ee9a2adbb42afa8eb9d4f0b89868, type: 3}
-  burnGroundPrefab: {fileID: -348883060266005948, guid: ac91134b7727f4bf3b58fb1579a035ce, type: 3}
+  meteorPrefab: {fileID: 710001, guid: 69bf76b1e96c473abff97dea3001cf39, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: f0c0d465912f4ab5afc3a47dd9a21a72, type: 3}
   spawnHight: {x: 0, y: 10, z: 0}
-  fallSpeed: 3
   burnground_Damage: 6
+  landHeight: 3.5
+  chargePrefab: {fileID: 710001, guid: cdf9e4b0715d43ad8394778b3841f46d, type: 3}
 --- !u!1001 &69374077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411,6 +412,10 @@ MonoBehaviour:
   damage: 5
   tickInterval: 1
   fogColor: {r: 0.45, g: 0.15, b: 0.7, a: 0.45}
+  smokePrefab: {fileID: 5811293000000000001, guid: 6e03b41780d94fe39251adf674973e54, type: 3}
+  smokeFillCount: 80
+  smokePerSecond: 15
+  smokeHeight: 1
 --- !u!23 &182269653
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -802,7 +807,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShieldPattern
   data: {fileID: 11400000, guid: 2522a8da61836814f975dfffa4836365, type: 2}
   failPattern: {fileID: 39959408}
-  shieldPrefab: {fileID: 6944478496352457897, guid: 9fa6ed43beaf5445a85f9697e608cc7b, type: 3}
+  shieldStartPrefab: {fileID: 6944478496352457897, guid: 9fa6ed43beaf5445a85f9697e608cc7b, type: 3}
+  shieldStartLifeTime: 50
+  shieldOnPrefab: {fileID: 6944478496352457897, guid: 8fd35e2337254f8f89ee4ca9fa00e5f3, type: 3}
+  shieldOffPrefab: {fileID: 6944478496352457897, guid: 702026d2bc4d42b392154f896cde1ab1, type: 3}
+  shieldOffLifeTime: 1.5
   effectPosOffset: {x: 0, y: 4.8, z: -3}
 --- !u!4 &243894807
 Transform:
@@ -1837,7 +1846,7 @@ GameObject:
   m_Component:
   - component: {fileID: 508076966}
   - component: {fileID: 508076967}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2700,6 +2709,7 @@ MonoBehaviour:
   afterimageEffect: {fileID: 756309403}
   skillController: {fileID: 756309396}
   bonusDamage: 0
+  fevorData: {fileID: 0}
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2761,11 +2771,11 @@ MonoBehaviour:
   upgradeRangeRate: 1
   upgradeSpeedRate: 1
   hitDetectionWidth: 15
-  fevorCount: 0
   comboResetTime: 0.5
   comboFinishDelay: 0.7
   attackEffectPos: {fileID: 610451482}
   attackEffectPrefab: {fileID: 8617922408459803972, guid: f195b9606b33faf4b84d68e31709140a, type: 3}
+  fevorData: {fileID: 0}
   playerController: {fileID: 756309399}
   dpmTracker: {fileID: 756309397}
   weaponPivot: {fileID: 1595809368}
@@ -3976,7 +3986,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightingPattern
   data: {fileID: 11400000, guid: b9cda16f623e54046babd52ba4a14565, type: 2}
   lightingPrefab: {fileID: 4069937728164613970, guid: 1bee10b961a764bbdb92eb46c7b7b472, type: 3}
-  burnGroundPrefab: {fileID: 100003, guid: c64b07a53a6951f4fb6a64766ef8e6dc, type: 3}
+  burnGroundPrefab: {fileID: 100003, guid: 40743442f4824371a00de90437081d54, type: 3}
   random_Atk_Radius: 8
   lighting_duration: 0.2
   burnground_Damage: 3
@@ -5799,7 +5809,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 212527754}
+    - {fileID: 1079522255}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -5814,11 +5824,13 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
-  - {fileID: 212527754}
+  - {fileID: 39959408}
+  - {fileID: 1079522255}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
   visualRange: 10
+  stunEffectPrefab: {fileID: 6944478496352457897, guid: ac27b03f807d47169e20c9de491ec012, type: 3}
+  stunEffectOffset: {x: 0, y: 8, z: 0}
 --- !u!114 &1506927872
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -31,8 +31,13 @@ public class BossController : Enemy
     [SerializeField] float visualRange;
     int shieldTriggerIndex; //발동한 보호막 트리거 수
     float pendingStunDuration; //패턴 종료 휴 기절
-    float pendingStunMultiplier = 1f;    
+    float pendingStunMultiplier = 1f;
     int attackCount;
+
+    // 기절 이펙트
+    [SerializeField] GameObject stunEffectPrefab;
+    [SerializeField] Vector3 stunEffectOffset = new Vector3(0f, 6f, 0f);
+    GameObject stunEffect;
 
     public void RequestStun(float duration, float multiplier)
     {
@@ -306,7 +311,9 @@ public class BossController : Enemy
     IEnumerator StunRoutine(float duration)
     {
         state = BossState.Stunned;
+        ShowStunEffect();
         yield return new WaitForSeconds(duration);
+        ClearStunEffect();
         stunRoutine = null;
         health.SetDamageMultiplier(1f);
         state = BossState.Idle;
@@ -317,8 +324,26 @@ public class BossController : Enemy
     {
         InterruptCurrent();
         if (stunRoutine != null) StopCoroutine(stunRoutine);
+        ClearStunEffect();
         health.SetDamageMultiplier(1f);
         state = BossState.Dead;
+    }
+
+    void ShowStunEffect()
+    {
+        ClearStunEffect(); // 기절 중 다시 기절하면 이전 것 정리
+        if (stunEffectPrefab == null) return;
+        stunEffect = Instantiate(stunEffectPrefab, transform);
+        stunEffect.transform.localPosition = stunEffectOffset;
+    }
+
+    void ClearStunEffect()
+    {
+        if (stunEffect != null)
+        {
+            Destroy(stunEffect);
+            stunEffect = null;
+        }
     }
 
     public override void OnHit(DamageInfo info) { } // 보스는 경직,넉백 없음
