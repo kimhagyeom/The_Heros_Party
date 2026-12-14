@@ -412,6 +412,10 @@ MonoBehaviour:
   damage: 5
   tickInterval: 1
   fogColor: {r: 0.45, g: 0.15, b: 0.7, a: 0.45}
+  smokePrefab: {fileID: 5811293000000000001, guid: 6e03b41780d94fe39251adf674973e54, type: 3}
+  smokeFillCount: 80
+  smokePerSecond: 15
+  smokeHeight: 1
 --- !u!23 &182269653
 MeshRenderer:
   m_ObjectHideFlags: 0

@@ -1,27 +1,33 @@
 ﻿using UnityEngine;
 
-// ?? ??????? ???????? ?????? ???. ??? ??? ???? ???? ???????? ????? ??
+// 2페이즈 기믹 감염 안개(독구름). 맵 가장자리 타원 고리에서 시작해 안쪽으로 퍼지고, 안개 안에 있으면 피해
 [RequireComponent(typeof(MeshFilter))]
 [RequireComponent(typeof(MeshRenderer))]
 public class InfectionFog : MonoBehaviour
 {
     private const int Segments = 64;
 
-    [Header("?? ??? ???")]
+    [Header("안개 범위 (타원)")]
     [SerializeField] private float radiusX = 30f;
     [SerializeField] private float radiusZ = 20f;
 
-    [Header("???")]
-    [SerializeField, Range(0f, 1f)] private float startInnerRatio = 0.9f; //???? ???
-    [SerializeField, Range(0f, 1f)] private float endInnerRatio = 0.7f; //?? ?????? ?? ???? ???
+    [Header("퍼짐")]
+    [SerializeField, Range(0f, 1f)] private float startInnerRatio = 0.9f; // 시작 안쪽 경계
+    [SerializeField, Range(0f, 1f)] private float endInnerRatio = 0.7f;   // 다 퍼졌을 때 안쪽 경계
     [SerializeField] private float spreadTime = 10f;
 
-    [Header("????")]
+    [Header("피해")]
     [SerializeField] private float damage = 5f;
-    [SerializeField] private float tickInterval = 1f; //???? ????
+    [SerializeField] private float tickInterval = 1f; // 피해 간격
 
-    [Header("???")]
-    [SerializeField] private Color fogColor = new Color(0.45f, 0.15f, 0.7f, 0.45f);
+    [Header("바닥 색")]
+    [SerializeField] private Color fogColor = new Color(0.3f, 0.7f, 0.2f, 0.25f);
+
+    [Header("독구름 연기")]
+    [SerializeField] private GameObject smokePrefab;
+    [SerializeField] private int smokeFillCount = 80;     // 안개 시작할 때 한 번에 깔 연기 수
+    [SerializeField] private float smokePerSecond = 25f;
+    [SerializeField] private float smokeHeight = 1f;
 
     private Mesh mesh;
     private MeshRenderer meshRenderer;
@@ -31,6 +37,9 @@ public class InfectionFog : MonoBehaviour
     private bool isActive;
     private float elapsed;
     private float stayTime;
+    private ParticleSystem[] smokes;
+    private float smokeTimer;
+    private float currentInnerRatio;
 
     void Awake()
     {
@@ -43,6 +52,12 @@ public class InfectionFog : MonoBehaviour
         }
         BuildMesh();
         meshRenderer.enabled = false;
+
+        if (smokePrefab != null)
+        {
+            GameObject smokeObject = Instantiate(smokePrefab, transform);
+            smokes = smokeObject.GetComponentsInChildren<ParticleSystem>();
+        }
     }
 
     public void Begin(Transform newTarget)
@@ -51,18 +66,23 @@ public class InfectionFog : MonoBehaviour
 
         if (!newTarget.TryGetComponent(out targetDamageable))
         {
-            Debug.LogWarning("InfectionFog: ??? IDamageable?? ????", this);
+            Debug.LogWarning("InfectionFog: 대상에 IDamageable이 없음", this);
             return;
         }
         target = newTarget;
         elapsed = 0f;
         stayTime = 0f;
+        smokeTimer = 0f;
         isActive = true;
+        currentInnerRatio = startInnerRatio;
         UpdateMesh(startInnerRatio);
         meshRenderer.enabled = true;
+        //시작할때 개수 깔기
+        for (int i = 0; i < smokeFillCount; i++) EmitSmoke();
     }
     public void End()
     {
+        // 연기는 새로 안 만들고, 남은 연기는 자연스럽게 사라지게 둠
         isActive = false;
         target = null;
         targetDamageable = null;
@@ -72,10 +92,14 @@ public class InfectionFog : MonoBehaviour
     {
         if (!isActive || target == null) return;
 
+        // 안쪽 경계를 시간에 따라 줄임 (안개가 안쪽으로 퍼짐)
         elapsed += Time.deltaTime;
         float t = spreadTime > 0f ? Mathf.Clamp01(elapsed / spreadTime) : 1f;
         float innerRatio = Mathf.Lerp(startInnerRatio, endInnerRatio, t);
         if (t < 1f || stayTime == 0f) UpdateMesh(innerRatio);
+        currentInnerRatio = innerRatio;
+
+        SpawnSmoke();
 
         if (IsInFog(target.position, innerRatio))
         {
@@ -91,6 +115,37 @@ public class InfectionFog : MonoBehaviour
             stayTime = 0f;
         }
     }
+
+    // 초당 smokePerSecond개씩 안개 영역 안 랜덤 위치에 연기 (A/B/C 중 랜덤)
+    void SpawnSmoke()
+    {
+        if (smokes == null || smokes.Length == 0 || smokePerSecond <= 0f) return;
+
+        smokeTimer += Time.deltaTime;
+        float interval = 1f / smokePerSecond;
+        while (smokeTimer >= interval)
+        {
+            smokeTimer -= interval;
+            EmitSmoke();
+        }
+    }
+    void EmitSmoke()
+    {
+        if (smokes == null || smokes.Length == 0) return;
+
+        ParticleSystem.EmitParams emit = new ParticleSystem.EmitParams();
+        emit.position = RandomPointInFog(currentInnerRatio);
+        emit.applyShapeToPosition = false;
+        smokes[Random.Range(0, smokes.Length)].Emit(emit, 1);
+    }
+    Vector3 RandomPointInFog(float innerRatio)
+    {
+        float angle = Random.Range(0f, Mathf.PI * 2f);
+        // 면적 기준으로 고르게 뿌리기 위해 제곱근 사용
+        float r = Mathf.Sqrt(Random.Range(innerRatio * innerRatio, 1f));
+        return transform.position + new Vector3(Mathf.Cos(angle) * radiusX * r, smokeHeight, Mathf.Sin(angle) * radiusZ * r);
+    }
+
     bool IsInFog(Vector3 position, float innerRatio)
     {
         Vector3 offset = position - transform.position;
@@ -98,6 +153,7 @@ public class InfectionFog : MonoBehaviour
         float z = offset.z / radiusZ;
         return x * x + z * z >= innerRatio * innerRatio;
     }
+    // 고리 메시 (안쪽/바깥쪽 정점 한 쌍씩)
     void BuildMesh()
     {
         mesh = new Mesh { name = "InfectionFogRing" };
