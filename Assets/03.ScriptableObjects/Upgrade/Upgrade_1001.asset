@@ -32,7 +32,7 @@ MonoBehaviour:
   target_Type: 0
   upgradeEffect: []
   target_ID: 1001
-  is_Enabled: 0
+  is_Enabled: 1
   display_Name: "\uACF5\uACA9\uB825 \uC99D\uAC00"
   display_Small_Name: "\uAC80"
   display_Description: "\uACF5\uACA9\uB825 \uC99D\uAC00 10%"

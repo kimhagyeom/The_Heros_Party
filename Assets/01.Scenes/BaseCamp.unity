@@ -353,7 +353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a1f14fc48343dd4c99aeec3cd5bba95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseCampPortal
-  mainScene: GameScene_HG
+  mainScene: GameScene_Dev
 --- !u!23 &155216745
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3015,6 +3015,7 @@ MonoBehaviour:
   afterimageEffect: {fileID: 0}
   skillController: {fileID: 0}
   bonusDamage: 0
+  fevorData: {fileID: 0}
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3076,11 +3077,11 @@ MonoBehaviour:
   upgradeRangeRate: 1
   upgradeSpeedRate: 1
   hitDetectionWidth: 15
-  fevorCount: 0
   comboResetTime: 0.5
   comboFinishDelay: 0.7
   attackEffectPos: {fileID: 610451482}
   attackEffectPrefab: {fileID: 8617922408459803972, guid: f195b9606b33faf4b84d68e31709140a, type: 3}
+  fevorData: {fileID: 0}
   playerController: {fileID: 756309399}
   dpmTracker: {fileID: 756309397}
   weaponPivot: {fileID: 1595809368}
