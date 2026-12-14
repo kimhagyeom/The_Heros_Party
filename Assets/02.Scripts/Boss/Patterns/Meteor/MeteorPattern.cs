@@ -53,7 +53,11 @@ public class MeteorPattern : BossPattern
         Destroy(meteor);
 
         // 3. 착탄: 데미지 + 불장판
-        DamageInfo dmg = new DamageInfo { damage = D.damage };
+        DamageInfo dmg = new DamageInfo 
+        {   
+            damage = D.damage,
+            damageType = DamageType.Burned 
+        };
         aoeAttack.Execute(targetPos, hitboxInfo, dmg, ctx.targetMask);
 
         BurnGroundSettings bgSettings = new BurnGroundSettings
@@ -61,7 +65,8 @@ public class MeteorPattern : BossPattern
             radius = D.impactRadius,
             lifeTime = D.Burn_Ground_Duration,
             damage = burnground_Damage,
-            targetMask = ctx.targetMask
+            targetMask = ctx.targetMask,
+            damageType = DamageType.Burned
         };
         BurnGround burnGround = Instantiate(burnGroundPrefab, targetPos, Quaternion.identity);
         burnGround.Init(bgSettings);
