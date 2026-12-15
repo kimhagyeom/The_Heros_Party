@@ -666,7 +666,7 @@ MonoBehaviour:
   continueButton: {fileID: 1040223770}
   continueCanvasGroup: {fileID: 1040223773}
   continueProgressText: {fileID: 1073293388}
-  stageScene: GameScene_Dev
+  stageScene: GameScene_HG
   baseCampScene: BaseCamp
   newStartButton: {fileID: 296175220}
   settingsButton: {fileID: 126704917}
