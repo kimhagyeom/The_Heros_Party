@@ -502,7 +502,7 @@ MonoBehaviour:
   spreadTime: 10
   damage: 5
   tickInterval: 1
-  fogColor: {r: 0.45, g: 0.15, b: 0.7, a: 0.45}
+  fogColor: {r: 0.45, g: 0.15, b: 0.7, a: 0}
   smokePrefab: {fileID: 5811293000000000001, guid: 6e03b41780d94fe39251adf674973e54, type: 3}
   smokeFillCount: 80
   smokePerSecond: 15
@@ -6432,8 +6432,8 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 39959408}
-  - {fileID: 1079522255}
+  - {fileID: 1190375459}
+  - {fileID: 1190375459}
   iceSpike2: {fileID: 212527754}
   farDistance: 12
   visualRange: 10
