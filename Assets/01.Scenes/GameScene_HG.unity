@@ -6417,7 +6417,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1079522255}
+    - {fileID: 1190375459}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -6435,10 +6435,11 @@ MonoBehaviour:
   - {fileID: 745653514}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
-  farDistance: 12
+  farDistance: 20
   visualRange: 10
   stunEffectPrefab: {fileID: 6944478496352457897, guid: ac27b03f807d47169e20c9de491ec012, type: 3}
   stunEffectOffset: {x: 0, y: 8, z: 0}
+  spriteVisual: {fileID: 0}
 --- !u!114 &1506927872
 MonoBehaviour:
   m_ObjectHideFlags: 0

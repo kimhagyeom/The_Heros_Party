@@ -39,6 +39,8 @@ public class BossController : Enemy
     [SerializeField] Vector3 stunEffectOffset = new Vector3(0f, 6f, 0f);
     GameObject stunEffect;
 
+    Transform spriteVisual;
+
     public void RequestStun(float duration, float multiplier)
     {
         pendingStunDuration = duration;
@@ -74,6 +76,12 @@ public class BossController : Enemy
     //     }
     // }
 
+    void Update()
+    {
+        if (!IsInBattle || state == BossState.Stunned) return;
+        FaceTarget();
+    }
+
     public override void Start()
     {
         base.Start();
@@ -82,6 +90,12 @@ public class BossController : Enemy
         health.OnDamaged += HandleDamaged;
         health.OnDied += HandleDied;
         animator = GetComponentInChildren<Animator>();
+
+        if (spriteVisual == null)
+        {
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) spriteVisual = sr.transform;
+        }
     }
 
     public void StartBattle() // 보스 방 입장 시 Room이 호출
@@ -344,6 +358,18 @@ public class BossController : Enemy
             Destroy(stunEffect);
             stunEffect = null;
         }
+    }
+
+    void FaceTarget()
+    {
+        if (spriteVisual == null || ctx.target == null) return;
+
+        float x = ctx.target.position.x - transform.position.x;
+        if (Mathf.Abs(x) < 0.01f) return;
+
+        Vector3 scale = spriteVisual.localScale;
+        scale.x = Mathf.Abs(scale.x) * (x > 0f ? 1f : -1f);
+        spriteVisual.localScale = scale;
     }
 
     public override void OnHit(DamageInfo info) { } // 보스는 경직,넉백 없음
