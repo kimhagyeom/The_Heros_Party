@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System;
 
 public class LobbyUI : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button QuitButton;
 
+    [SerializeField] private AudioClip buttonSFX;
     void Start()
     {
         RunSaveData data = RunSaveManager.Load();
@@ -28,6 +30,16 @@ public class LobbyUI : MonoBehaviour
         else
             continueProgressText.text = "저장된 진행 없음";
     }
+    void Awake()
+    {
+        newStartButton.onClick.AddListener(OnClickStart);
+    }
+    public void OnClickStart()
+    {
+        SoundManager.Instance.PlaySFX(buttonSFX);
+    }
+
+    
     public void ContinueGame()
     {
         SceneManager.LoadScene(stageScene);
