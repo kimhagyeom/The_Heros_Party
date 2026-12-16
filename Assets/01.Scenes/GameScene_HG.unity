@@ -3291,7 +3291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2676b3d2ab89e54eb69d548c1e6a65c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
-  boss: {fileID: 0}
+  boss: {fileID: 1506927870}
   root: {fileID: 1672681871}
   hpSlider: {fileID: 1672681870}
   nameText: {fileID: 1672681869}
