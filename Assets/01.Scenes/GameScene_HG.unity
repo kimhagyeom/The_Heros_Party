@@ -2905,7 +2905,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 50
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1368680578014025037, guid: 1608e80993c8db8439b0af6b57c52166, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3472,7 +3472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   damageTextPrefab: {fileID: 3806835965005989872, guid: 9e19fe82c5757934eb565d8053f9833e, type: 3}
-  damageTextOffset: {x: 0, y: 2, z: 0}
+  damageTextOffset: {x: 0, y: 3, z: 0}
   hitFlash: {fileID: 638214803}
   cameraFollow: {fileID: 1170638676}
 --- !u!114 &756309393
@@ -4425,7 +4425,7 @@ Transform:
   m_GameObject: {fileID: 1025624074}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -4.35, z: 1.394}
+  m_LocalPosition: {x: 0, y: 5, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6552,7 +6552,7 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 745653514}
+  - {fileID: 39959408}
   - {fileID: 212527754}
   iceSpike2: {fileID: 212527754}
   farDistance: 20

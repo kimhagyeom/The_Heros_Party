@@ -22,7 +22,7 @@ MonoBehaviour:
   Missile_Count: 3
   Missile_Speed: 30
   Missile_Interval: 0.08
-  Missile_Range: 30
+  Missile_Range: 40
   Missile_Radius: 0.5
   Homing_Enabled: 0
   Homing_Strength: 0
