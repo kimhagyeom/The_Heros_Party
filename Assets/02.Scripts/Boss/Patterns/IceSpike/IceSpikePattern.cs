@@ -96,6 +96,7 @@ public class IceSpikePattern : BossPattern
         float[] radii = {D.S_Spike_Radius, D.M_Spike_Radius, D.L_Spike_Radius};
         List<GameObject> spikes = new List<GameObject>(); // 소·중·대를 대형이 끝날 때 같이 지움
         Vector3 lastPos = Vector3.zero;
+        bool lastInside = true;
 
         Vector3 targetPos = ctx.target.position;
         Vector3 dir = targetPos - transform.position;
@@ -117,13 +118,16 @@ public class IceSpikePattern : BossPattern
 
             yield return Charge(ctx.telegraph, D.warningTime);
 
-            GameObject spike = Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity)); // 패턴이 끊기면 같이 삭제
-            spikes.Add(spike);
+            // 벽 밖 가시는 안 세움 (경고, 데미지는 그대로)
+            bool inside = ArenaEffectMask.IsInside(atkPos, 1.5f);
+            if (inside)
+                spikes.Add(Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity))); // 패턴이 끊기면 같이 삭제
             DamageInfo dmg = new DamageInfo { damage = D.damage };
             aoeAttack.Execute(atkPos, hitbox , dmg, ctx.targetMask);
             if (i == radii.Length - 1)
             {
-                lastPos = spike.transform.position;
+                lastPos = atkPos;
+                lastInside = inside;
                 ctx.telegraph.Hide();
             }
             else
@@ -135,7 +139,7 @@ public class IceSpikePattern : BossPattern
 
         foreach (GameObject s in spikes)
             if (s != null) Destroy(s);
-        SpawnShard(lastPos, ctx);
+        if (lastInside) SpawnShard(lastPos, ctx); // 대형 가시가 벽 밖이면 파편도 안 쏨
     }
 
     private void SpawnShard(Vector3 lastPos , BossContext ctx)
