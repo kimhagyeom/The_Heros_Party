@@ -5352,7 +5352,7 @@ MonoBehaviour:
   missilePrefab: {fileID: -2279990811217238854, guid: d8928463bf5574b60a6478ee3cabd964, type: 3}
   sideOffset: 3
   infection: 0
-  telegraphWidth: 0.3
+  telegraphWidth: 0.5
   spawnHeight: 2
   moveDistance: 13
   moveTime: 1

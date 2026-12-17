@@ -24,8 +24,10 @@ public class AttackTelegraph : MonoBehaviour
     [SerializeField] private LineRenderer outline;
     [SerializeField] private MeshFilter inlineFilter;
     [SerializeField] private float lineWidth = 0.05f;
+    [SerializeField] private MeshFilter backgroundFilter;
 
     private Mesh mesh;
+    private Mesh backgroundMesh;
 
     public static AttackTelegraph Create(Transform parent, Color color, Material fillMaterial)
     {
@@ -167,21 +169,27 @@ public class AttackTelegraph : MonoBehaviour
             outline.SetPosition(SectorSegments + 1 + i, dir * inner);
         }
 
-        float fillOuter = Mathf.Lerp(inner, outer, Mathf.Clamp01(t));
-        BuildRingMesh(inner, fillOuter, outer);
-        inlineFilter.transform.localScale = Vector3.one;
-        gameObject.SetActive(true);
-    }
-
-    // 안쪽 원 ~ fillOuter 사이를 채우는 도넛 메시
-    private void BuildRingMesh(float inner, float fillOuter, float uvSize)
-    {
         if (mesh == null)
         {
             mesh = new Mesh();
             inlineFilter.mesh = mesh;
         }
+        float fillOuter = Mathf.Lerp(inner, outer, Mathf.Clamp01(t));
+        BuildRingMesh(mesh, inner, fillOuter, outer);
+        inlineFilter.transform.localScale = Vector3.one;
 
+        if (backgroundFilter != null)
+        {
+            if (backgroundMesh == null) backgroundMesh = new Mesh();
+            BuildRingMesh(backgroundMesh, inner, outer, outer);
+            backgroundFilter.sharedMesh = backgroundMesh;
+        }
+        gameObject.SetActive(true);
+    }
+
+    // 안쪽 원 ~ fillOuter 사이를 채우는 도넛 메시
+    private void BuildRingMesh(Mesh target, float inner, float fillOuter, float uvSize)
+    {
         // 둘레마다 안쪽 점, 바깥 점을 한 쌍씩 넣음
         List<Vector3> vertices = new List<Vector3>();
         for (int i = 0; i <= SectorSegments; i++)
@@ -204,11 +212,11 @@ public class AttackTelegraph : MonoBehaviour
             triangles.Add(a); triangles.Add(d); triangles.Add(c);
         }
 
-        mesh.Clear();
-        mesh.SetVertices(vertices);
-        mesh.SetUVs(0, GetUVs(vertices, Kind.Circle, uvSize));
-        mesh.SetTriangles(triangles, 0);
-        mesh.RecalculateBounds();
+        target.Clear();
+        target.SetVertices(vertices);
+        target.SetUVs(0, GetUVs(vertices, Kind.Circle, uvSize));
+        target.SetTriangles(triangles, 0);
+        target.RecalculateBounds();
     }
 
     public void SetProgress(float t)
@@ -248,6 +256,7 @@ public class AttackTelegraph : MonoBehaviour
 
         BuildMesh(vertices, GetUVs(vertices, kind, size));
         inlineFilter.transform.localScale = Vector3.zero;
+        if (backgroundFilter != null) backgroundFilter.sharedMesh = mesh;
 
         gameObject.SetActive(true);
     }
