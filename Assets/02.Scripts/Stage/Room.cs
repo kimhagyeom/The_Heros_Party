@@ -21,6 +21,7 @@ public class Room : MonoBehaviour
     public int roomIndex;
     [Header("도착 위치")]
     [SerializeField] private Transform arrivalPoint;
+    [SerializeField] private InteractableObject clearObj;
     [Header("클리어 조건")]
     [SerializeField] private RoomType roomType;
 
@@ -33,6 +34,12 @@ public class Room : MonoBehaviour
     public bool isCleared {get; private set;}
     public Vector3 ArrivalPosition => arrivalPoint != null ? arrivalPoint.position : transform.position;
     public event Action<Room> OnRoomCleared;
+
+    void Start()
+    {
+        if (clearObj != null)
+            clearObj.gameObject.SetActive(false);
+    }
     
     public void StartCombat()
     {
@@ -83,7 +90,9 @@ public class Room : MonoBehaviour
             return;
         }
 
-        UpgradeSelector.Instance.ShowUpgradeOptions();
+        //UpgradeSelector.Instance.ShowUpgradeOptions();
+        clearObj.gameObject.SetActive(true);
+
         if(roomExit == null) 
         {
             Debug.Log("RoomExit is null" + "게임 클리어!");

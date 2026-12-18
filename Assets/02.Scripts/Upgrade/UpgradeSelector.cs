@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class UpgradeSelector : Singleton<UpgradeSelector>
 {
@@ -9,10 +10,12 @@ public class UpgradeSelector : Singleton<UpgradeSelector>
     [SerializeField] private int choiceCount = 3;
     public GameObject upgradePanel;
 
+    private Action onComplete;
     // ── 창 열기 ──
-    public void ShowUpgradeOptions()
+    public void ShowUpgradeOptions(Action onComplete = null)
     {
         ShowCards(PickRandom(GetNormalCandidates(), choiceCount));
+        this.onComplete = onComplete;
     }
 
     void ShowSpecialOptions(int targetId)
@@ -32,6 +35,7 @@ public class UpgradeSelector : Singleton<UpgradeSelector>
             ShowSpecialOptions(upgradeData.target_ID);
             return;
         }
+        onComplete?.Invoke();
 
         ClosePanel();
     }
@@ -73,7 +77,7 @@ public class UpgradeSelector : Singleton<UpgradeSelector>
     {
         for (int i = candidates.Count - 1; i > 0; i--)
         {
-            int r = Random.Range(0, i + 1); // 0~i
+            int r = UnityEngine.Random.Range(0, i + 1); // 0~i
             UpgradeData temp = candidates[i];
             candidates[i] = candidates[r];
             candidates[r] = temp;
