@@ -33,7 +33,7 @@ MonoBehaviour:
   upgradeEffect:
   - {fileID: 11400000, guid: a818cdb992e9a3b4c933f673f17477a2, type: 2}
   target_ID: 10001
-  is_Enabled: 0
+  is_Enabled: 1
   display_Name: "\uC1C4\uB3C4"
   display_Small_Name: "\uD68C\uC804\uBCA0\uAE30"
   display_Description: "\uD68C\uC804 \uBCA0\uAE30 \uCDA9\uC804\uB7C9 +1\n\uC0AC\uC6A9

@@ -31,8 +31,15 @@ public class BossController : Enemy
     [SerializeField] float visualRange;
     int shieldTriggerIndex; //발동한 보호막 트리거 수
     float pendingStunDuration; //패턴 종료 휴 기절
-    float pendingStunMultiplier = 1f;    
+    float pendingStunMultiplier = 1f;
     int attackCount;
+
+    // 기절 이펙트
+    [SerializeField] GameObject stunEffectPrefab;
+    [SerializeField] Vector3 stunEffectOffset = new Vector3(0f, 6f, 0f);
+    GameObject stunEffect;
+
+    Transform spriteVisual;
 
     public void RequestStun(float duration, float multiplier)
     {
@@ -69,6 +76,12 @@ public class BossController : Enemy
     //     }
     // }
 
+    void Update()
+    {
+        if (!IsInBattle || state == BossState.Stunned) return;
+        FaceTarget();
+    }
+
     public override void Start()
     {
         base.Start();
@@ -77,6 +90,12 @@ public class BossController : Enemy
         health.OnDamaged += HandleDamaged;
         health.OnDied += HandleDied;
         animator = GetComponentInChildren<Animator>();
+
+        if (spriteVisual == null)
+        {
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) spriteVisual = sr.transform;
+        }
     }
 
     public void StartBattle() // 보스 방 입장 시 Room이 호출
@@ -306,7 +325,9 @@ public class BossController : Enemy
     IEnumerator StunRoutine(float duration)
     {
         state = BossState.Stunned;
+        ShowStunEffect();
         yield return new WaitForSeconds(duration);
+        ClearStunEffect();
         stunRoutine = null;
         health.SetDamageMultiplier(1f);
         state = BossState.Idle;
@@ -317,8 +338,38 @@ public class BossController : Enemy
     {
         InterruptCurrent();
         if (stunRoutine != null) StopCoroutine(stunRoutine);
+        ClearStunEffect();
         health.SetDamageMultiplier(1f);
         state = BossState.Dead;
+    }
+
+    void ShowStunEffect()
+    {
+        ClearStunEffect(); // 기절 중 다시 기절하면 이전 것 정리
+        if (stunEffectPrefab == null) return;
+        stunEffect = Instantiate(stunEffectPrefab, transform);
+        stunEffect.transform.localPosition = stunEffectOffset;
+    }
+
+    void ClearStunEffect()
+    {
+        if (stunEffect != null)
+        {
+            Destroy(stunEffect);
+            stunEffect = null;
+        }
+    }
+
+    void FaceTarget()
+    {
+        if (spriteVisual == null || ctx.target == null) return;
+
+        float x = ctx.target.position.x - transform.position.x;
+        if (Mathf.Abs(x) < 0.01f) return;
+
+        Vector3 scale = spriteVisual.localScale;
+        scale.x = Mathf.Abs(scale.x) * (x > 0f ? 1f : -1f);
+        spriteVisual.localScale = scale;
     }
 
     public override void OnHit(DamageInfo info) { } // 보스는 경직,넉백 없음

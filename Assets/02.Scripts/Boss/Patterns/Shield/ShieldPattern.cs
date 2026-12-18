@@ -4,7 +4,11 @@ using UnityEngine;
 public class ShieldPattern : BossPattern
 {
     [SerializeField] BossPattern failPattern;
-    [SerializeField] private GameObject shieldPrefab;
+    [SerializeField] private GameObject shieldStartPrefab; // 보호막 켜질 때 잠깐 이펙트
+    [SerializeField] private float shieldStartLifeTime = 1.5f;
+    [SerializeField] private GameObject shieldOnPrefab;      // 보호막 유지 중
+    [SerializeField] private GameObject shieldOffPrefab;   // 보호막 꺼질 때
+    [SerializeField] private float shieldOffLifeTime = 1.5f;
     [SerializeField] private Vector3 effectPosOffset = new Vector3(0f, 4.8f, -3f);
     ShieldData D => (ShieldData)data;
     Health health;
@@ -17,8 +21,14 @@ public class ShieldPattern : BossPattern
 
         // 보호막 켜기
         health.SetShield(D.activation_Count);
-        
-        shieldEffect = Instantiate(shieldPrefab, transform);
+        // 켜지는 이펙트 한 번 재생 후 삭제
+        if (shieldStartPrefab != null)
+        {
+            GameObject startEffect = Instantiate(shieldStartPrefab, transform);
+            startEffect.transform.localPosition = effectPosOffset;
+            Destroy(startEffect, shieldStartLifeTime);
+        }
+        shieldEffect = Instantiate(shieldOnPrefab, transform);
         shieldEffect.transform.localPosition = effectPosOffset;
 
         // 제한시간 동안 기다리기 (깨지면 바로 빠져나옴)
@@ -69,6 +79,14 @@ public class ShieldPattern : BossPattern
         {
             Destroy(shieldEffect);
             shieldEffect = null;
+
+            // 꺼지는 이펙트 한 번 재생 후 삭제
+            if (shieldOffPrefab != null)
+            {
+                GameObject offEffect = Instantiate(shieldOffPrefab, transform);
+                offEffect.transform.localPosition = effectPosOffset;
+                Destroy(offEffect, shieldOffLifeTime);
+            }
         }
     }
 }

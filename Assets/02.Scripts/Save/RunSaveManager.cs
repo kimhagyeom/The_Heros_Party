@@ -17,9 +17,9 @@ public class RunSaveManager : Singleton<RunSaveManager>
     [SerializeField] private int defaultSubWeaponId = 1002;
     [SerializeField] private int[] defaultSkillIds = { 10001, 10002, 0, 10003 };
 
-    string SavePath => Path.Combine(Application.persistentDataPath, "run_save.json");
+    static string SavePath => Path.Combine(Application.persistentDataPath, "run_save.json");
 
-    public bool HasSave() => File.Exists(SavePath);
+    static public bool HasSave() => File.Exists(SavePath);
 
     // ── 게임 시작 시 호출: 이어하기 or 새 런 ──
     public void StartRun()
@@ -104,13 +104,13 @@ public class RunSaveManager : Singleton<RunSaveManager>
 
         return true;
     }
-    public RunSaveData Load()
+    public static RunSaveData Load()
     {
         if(!HasSave()) return null;
         return JsonUtility.FromJson<RunSaveData>(File.ReadAllText(SavePath));
     }
 
-    public void Delete()
+    public static void Delete()
     {
         if(HasSave()) File.Delete(SavePath);
     }
