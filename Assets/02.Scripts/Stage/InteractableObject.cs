@@ -19,6 +19,7 @@ public abstract class InteractableObject : MonoBehaviour
     }
     private void Update()
     {
+        if (PausedPanel.IsPaused) return;
         if(!isPlayerInRange) return;
         if(isOneTime && isUsed) return;
         if (Keyboard.current.fKey.wasPressedThisFrame)

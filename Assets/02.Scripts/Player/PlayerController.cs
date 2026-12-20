@@ -91,6 +91,7 @@ public class PlayerController : MonoBehaviour
     
     void Update()
     {
+        if (PausedPanel.IsPaused) return;
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
         if (moveDirection.sqrMagnitude > 0.0001f)
             lastMoveDir = moveDirection.normalized;
