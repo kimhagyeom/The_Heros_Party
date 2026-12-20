@@ -9,6 +9,7 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private CanvasGroup continueCanvasGroup;
     [SerializeField] private TMP_Text continueProgressText;
+    [SerializeField] private GameObject settingPanel;
 
     [SerializeField] private string stageScene = "GameScene_Dev";
     [SerializeField] private string baseCampScene = "BaseCamp";
@@ -53,7 +54,7 @@ public class LobbyUI : MonoBehaviour
 
     public void SettingsGame()
     {
-        Debug.Log("[Lobby] 설정 - 나중에");
+        settingPanel.SetActive(true);
     }
 
     public void QuitGame()
