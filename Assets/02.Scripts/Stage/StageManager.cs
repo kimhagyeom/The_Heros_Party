@@ -36,7 +36,7 @@ public class StageManager : Singleton<StageManager>
     }
 
     // RoomExit(출구)에서 호출. nextRoom이 null이면 던전 끝
-    public void RequestMoveTo(Room nextRoom)
+    public void RequestMoveTo(Room nextRoom, Transform arrivalPoint = null)
     {
         if (isTransitioning) return;
 
@@ -50,10 +50,11 @@ public class StageManager : Singleton<StageManager>
         roomIndex = nextRoom.roomIndex;
         RunSaveManager.Instance.Save();   // 출구 지나서 저장
 
-        StartCoroutine(EnterRoomRoutine(nextRoom, isFirstRoom: false));
+        StartCoroutine(EnterRoomRoutine(nextRoom, isFirstRoom: false, arrivalPoint));
     }
 
-    private IEnumerator EnterRoomRoutine(Room nextRoom, bool isFirstRoom)
+    // arrivalPoint가 있으면 그 위치로, 없으면 방의 기본 도착 위치로 이동
+    private IEnumerator EnterRoomRoutine(Room nextRoom, bool isFirstRoom, Transform arrivalPoint = null)
     {
         isTransitioning = true;
 
@@ -70,7 +71,8 @@ public class StageManager : Singleton<StageManager>
             yield return ScreenFader.Instance.FadeOut();
 
         CurrentRoom = nextRoom;
-        player.Teleport(nextRoom.ArrivalPosition);
+        Vector3 arrivePos = arrivalPoint != null ? arrivalPoint.position : nextRoom.ArrivalPosition;
+        player.Teleport(arrivePos);
         yield return null; // 텔레포트 위치가 반영된 다음 프레임부터 진행
 
         if (ScreenFader.Instance != null)

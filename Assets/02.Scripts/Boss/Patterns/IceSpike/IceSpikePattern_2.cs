@@ -89,7 +89,9 @@ public class IceSpikePattern_2 : BossPattern
         {
             Vector3 dir = Quaternion.Euler(0f, 360f / count * i, 0f) * Vector3.forward;
             Quaternion tilt = Quaternion.Euler(0f, 0f, Random.Range(-12f, 12f));
-            GameObject spike = Instantiate(iceSpikePrefab, center + dir * radius, tilt);
+            Vector3 pos = center + dir * radius;
+            if (!ArenaEffectMask.IsInside(pos, 1.5f)) continue; // 벽 밖 가시는 안 세움
+            GameObject spike = Instantiate(iceSpikePrefab, pos, tilt);
 
             float size = ringSpikeScale * Random.Range(0.85f, 1.15f);
             StartCoroutine(Pop(spike.transform, Vector3.one * size, popTime));
