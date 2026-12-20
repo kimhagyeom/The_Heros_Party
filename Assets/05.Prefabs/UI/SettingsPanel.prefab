@@ -196,7 +196,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3066400015601616122}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -3701312518101776211}
+        m_TargetAssemblyTypeName: UIPanel, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &779037364735363202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,6 +1492,7 @@ GameObject:
   m_Component:
   - component: {fileID: 323420684651669567}
   - component: {fileID: -3701312518101776211}
+  - component: {fileID: -4969108061936190974}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -1525,6 +1538,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aa1c000085bd3f41b557bec30333f07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPanel
+--- !u!114 &-4969108061936190974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4847010109869018691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7de721c97913c8e4ab004a34460980da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsUI
+  masterSlider: {fileID: 9129310322055675562}
+  bgmSlider: {fileID: 1293738290853058615}
+  sfxSlider: {fileID: 5174711938224543447}
+  masterValueText: {fileID: 75366530883445164}
+  bgmValueText: {fileID: 991153929816786130}
+  sfxValueText: {fileID: 230421343920803923}
 --- !u!1 &4865056802224268557
 GameObject:
   m_ObjectHideFlags: 0
