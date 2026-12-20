@@ -337,6 +337,7 @@ MonoBehaviour:
   outline: {fileID: 9068708857857867136}
   inlineFilter: {fileID: 6914848372341499614}
   lineWidth: 0.05
+  backgroundFilter: {fileID: 0}
 --- !u!1 &7945684124793190055
 GameObject:
   m_ObjectHideFlags: 0
