@@ -69,6 +69,8 @@ public class Player : MonoBehaviour
     void Die()
     {
         Debug.Log("Player has died!");
+        GetComponent<PlayerController>().enabled = false;
+        GetComponent<PlayerAttack>().enabled = false;
         GameManager.Instance.GameOver();
     }
     public void ResetPlayer() //리셋 시 stageManaver 가 호출 

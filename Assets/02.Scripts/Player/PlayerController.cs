@@ -93,6 +93,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (PausedPanel.IsPaused) return;
+        if (health.Current <= 0) return;
 
         dashSlot.fillAmount = stats.currentStamina / stats.maxStamina;
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);

@@ -15,6 +15,7 @@ public class PausedPanel : MonoBehaviour
     [SerializeField] Button quitButton;
 
     [SerializeField] GameObject settingPanel;
+    public static void Lock() => IsPaused = true;
     void Awake()
     {
         IsPaused = false;         
@@ -30,11 +31,13 @@ public class PausedPanel : MonoBehaviour
         else if (!IsPaused)                   // 3순위: 아무것도 안 열려 있을 때만 일시정지
             PauseGame();
     }
+
     public void PauseGame()
     {
+        if (IsPaused) return;                 // 사망·클리어 화면, 재개 지연 중에는 무시
         Time.timeScale = 0f;
-        IsPaused = true;
         visualPanel.SetActive(true);
+        IsPaused = true;
     }
     public void ContinuePlayGame()
     {
