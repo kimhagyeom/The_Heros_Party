@@ -67,6 +67,7 @@ public class PlayerAttack : MonoBehaviour
     }
     void Update()
     {
+        if (PausedPanel.IsPaused) return;
         FindEnemy();
         if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
         {

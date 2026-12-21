@@ -86,6 +86,11 @@ public class Health : MonoBehaviour, IDamageable
             OnDied?.Invoke();
         }
     }
+    public void Heal(float amount)
+    {
+        if (isDead) return;
+        currentHealth = Mathf.Clamp(currentHealth + amount,currentHealth,maxHealth);
+    }
     public void SetShield(float amount)
     {
         shieldHP = amount;

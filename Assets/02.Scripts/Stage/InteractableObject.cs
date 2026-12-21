@@ -6,7 +6,7 @@ public abstract class InteractableObject : MonoBehaviour
     [SerializeField] private PromptUI promptUI;
     [SerializeField] private string promptText; 
     [SerializeField] private bool isOneTime;
-
+    protected Health playerHealth;
     private bool isPlayerInRange = false;
     private bool isUsed = false;
 
@@ -19,6 +19,7 @@ public abstract class InteractableObject : MonoBehaviour
     }
     private void Update()
     {
+        if (PausedPanel.IsPaused) return;
         if(!isPlayerInRange) return;
         if(isOneTime && isUsed) return;
         if (Keyboard.current.fKey.wasPressedThisFrame)
@@ -32,6 +33,7 @@ public abstract class InteractableObject : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
+        playerHealth = other.GetComponentInParent<Health>();
         
         if(isOneTime && isUsed) return; 
         ShowPrompt();
@@ -41,6 +43,8 @@ public abstract class InteractableObject : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         if(!other.CompareTag("Player")) return;
+
+        playerHealth = null;
 
         HidePrompt();
     }

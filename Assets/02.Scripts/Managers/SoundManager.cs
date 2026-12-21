@@ -15,6 +15,10 @@ public class SoundManager : MonoBehaviour
     [SerializeField, Range(0f,1f)] private float bgmVolume = 0.7f;
     [SerializeField] private float fadeTime = 0.4f;
 
+    public float MasterVolume => AudioListener.volume;
+    public float BGMVolume => bgmVolume;
+    public float SFXVolume => sfxSource.volume;
+
     AudioClip targetClip;
     Coroutine fadeRoutine;
 
@@ -27,6 +31,10 @@ public class SoundManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        
+        AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        bgmVolume = PlayerPrefs.GetFloat("BGMVolume", 0.7f);
+        sfxSource.volume = PlayerPrefs.GetFloat("SFXVolume", 1f);
 
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
@@ -53,10 +61,16 @@ public class SoundManager : MonoBehaviour
 
         bgmSource.Stop();
         bgmSource.clip = next;
-        if(next == null) yield break;
+        if(next == null)
+        {
+            fadeRoutine = null; 
+            yield break;
+        }
 
         bgmSource.Play();
         yield return Fade(0f, bgmVolume);
+        bgmSource.volume = bgmVolume;
+        fadeRoutine = null; 
     }
     private void StartFade(AudioClip next)
     {
@@ -83,5 +97,21 @@ public class SoundManager : MonoBehaviour
         if(sfx == null) return;
         sfxSource.pitch = Random.Range(0.95f, 1.05f);
         sfxSource.PlayOneShot(sfx, volume);
+    }
+    public void SetMasterVolume(float amount)
+    {
+        AudioListener.volume = amount;
+        PlayerPrefs.SetFloat("MasterVolume", amount);
+    }
+    public void SetBGMVolume(float amount)
+    {
+        bgmVolume = amount;
+        PlayerPrefs.SetFloat("BGMVolume", amount);
+        if (fadeRoutine == null) bgmSource.volume = amount;
+    }
+    public void SetSFXVolume(float amount)
+    {
+        sfxSource.volume = amount;
+        PlayerPrefs.SetFloat("SFXVolume", amount);
     }
 }
