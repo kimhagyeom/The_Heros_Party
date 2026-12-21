@@ -30,6 +30,8 @@ public class MagicMissilePattern : BossPattern
 
     protected override IEnumerator Execute(BossContext ctx)
     {
+        ctx.sendAnim(AnimHash.MagicMissile);
+
         //이동: 플레이어 반대 방향으로 튕겨 나감 (뒤에 벽이 있으면 제자리)
         Vector3 away = -GetDirToTarget(ctx);
         bool canMove = false;

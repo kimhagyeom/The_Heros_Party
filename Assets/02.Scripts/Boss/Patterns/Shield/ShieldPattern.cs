@@ -18,6 +18,7 @@ public class ShieldPattern : BossPattern
     protected override IEnumerator Execute(BossContext ctx)
     {
         health = ctx.bossHealth;
+        ctx.sendAnim(AnimHash.Shield);
 
         // 보호막 켜기
         health.SetShield(D.activation_Count);

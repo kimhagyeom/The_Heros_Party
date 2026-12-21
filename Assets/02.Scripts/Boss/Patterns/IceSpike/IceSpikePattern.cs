@@ -36,7 +36,9 @@ public class IceSpikePattern : BossPattern
         // 이동하고 공격을 Spike_Set_Count번 반복 (이동할 때마다 플레이어 위치 다시 계산)
         for (int set = 0; set < D.Spike_Set_Count; set++)
         {
+            ctx.sendAnim(AnimHash.Idle);
             yield return MoveAroundPlayer(ctx);
+            ctx.sendAnim(AnimHash.IceSpike);
             yield return CastSpikes(ctx);
         }
     }

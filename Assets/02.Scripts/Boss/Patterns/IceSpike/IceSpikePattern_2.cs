@@ -29,6 +29,7 @@ public class IceSpikePattern_2 : BossPattern
         float outer = D.L_Spike_Radius;
         DamageInfo dmg = new DamageInfo { damage = D.damage };
 
+        ctx.sendAnim(AnimHash.IceSpike2);
         // 1타 경고: 플레이어를 따라다니면서 차오름 (반 차오를때까지)
         float t = 0f;
         while (t < followTime)
@@ -57,6 +58,7 @@ public class IceSpikePattern_2 : BossPattern
         }
 
         // 1타: 작은 원 (나타나자마자)
+        ctx.sendAnim(AnimHash.IceSpike2Hit);
         ctx.telegraph.Hide();
         SpawnRing(center, inner, innerSpikeCount);
         HitArea(center, 0f, inner, dmg, ctx);

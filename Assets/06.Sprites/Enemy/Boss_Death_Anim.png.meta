@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 91f6b9049dab4010a93ba99b9dab8dbc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7389879136039929361
+    second: Boss_Death_Anim_0
+  - first:
+      213: 3977653272249012591
+    second: Boss_Death_Anim_1
+  - first:
+      213: -7168325356901726164
+    second: Boss_Death_Anim_2
+  - first:
+      213: 7493251476853555455
+    second: Boss_Death_Anim_3
+  - first:
+      213: 8654117633238187778
+    second: Boss_Death_Anim_4
+  - first:
+      213: -249906811180667964
+    second: Boss_Death_Anim_5
+  - first:
+      213: 1305053522612976082
+    second: Boss_Death_Anim_6
+  - first:
+      213: 1144234915731349378
+    second: Boss_Death_Anim_7
+  - first:
+      213: -7920592756729533804
+    second: Boss_Death_Anim_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 8192
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 112
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_Death_Anim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e13e06e2e584e7895785fec518a330d
+      internalID: 7389879136039929361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_1
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e92e652df445b3babdff955ca12c62
+      internalID: 3977653272249012591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_2
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0d48105747420fa3681573d5ea9ccc
+      internalID: -7168325356901726164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_3
+      rect:
+        serializedVersion: 2
+        x: 2583
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65787abc95e496f83c526e920179ee6
+      internalID: 7493251476853555455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_4
+      rect:
+        serializedVersion: 2
+        x: 3444
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b75f02ae1542558e3287e00ca64e49
+      internalID: 8654117633238187778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_5
+      rect:
+        serializedVersion: 2
+        x: 4305
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8543787406f4fa7b8eb328bad01f539
+      internalID: -249906811180667964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_6
+      rect:
+        serializedVersion: 2
+        x: 5166
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8c36a7f9a440bba4d3f21477c89b97
+      internalID: 1305053522612976082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_7
+      rect:
+        serializedVersion: 2
+        x: 6027
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e9a35daa32442e8e8b303619c8514d
+      internalID: 1144234915731349378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Death_Anim_8
+      rect:
+        serializedVersion: 2
+        x: 6888
+        y: 0
+        width: 861
+        height: 649
+      alignment: 9
+      pivot: {x: 0.5, y: 0.517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467cb675dca744c78545e9b3b8d4c784
+      internalID: -7920592756729533804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_Death_Anim_0: 7389879136039929361
+      Boss_Death_Anim_1: 3977653272249012591
+      Boss_Death_Anim_2: -7168325356901726164
+      Boss_Death_Anim_3: 7493251476853555455
+      Boss_Death_Anim_4: 8654117633238187778
+      Boss_Death_Anim_5: -249906811180667964
+      Boss_Death_Anim_6: 1305053522612976082
+      Boss_Death_Anim_7: 1144234915731349378
+      Boss_Death_Anim_8: -7920592756729533804
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

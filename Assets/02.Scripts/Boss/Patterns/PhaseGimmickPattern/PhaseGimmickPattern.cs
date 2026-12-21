@@ -49,8 +49,12 @@ public class PhaseGimmickPattern : BossPattern
         if (wall != null) wall.Stop();
         if (teleport != null) teleport.Stop();
     }
-    void OnDestroy()
+    public void EndFog()
     {
         if (fog != null) fog.End();
+    }
+    void OnDestroy()
+    {
+        EndFog();
     }
 }

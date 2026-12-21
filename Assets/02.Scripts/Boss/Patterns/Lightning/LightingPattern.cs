@@ -35,6 +35,7 @@ public class LightingPattern : BossPattern
             }
         }
 
+        ctx.sendAnim(AnimHash.Lightning);
         for (int set = 0; set < D.set_Count; set++)
         {
             yield return StrikeSet(ctx);

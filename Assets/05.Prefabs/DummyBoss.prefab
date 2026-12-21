@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1968692952225400931}
   - component: {fileID: 5740618037848894720}
   - component: {fileID: 3704348826715938175}
+  - component: {fileID: 8781085613859829129}
   m_Layer: 0
   m_Name: DummyBoss
   m_TagString: Untagged
@@ -82,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6260333407007463833, guid: 7db718953b00ea74191bf520843c4e65, type: 3}
+  m_Sprite: {fileID: 1482872051211820430, guid: 0ef521663d2a4db6ac1c1f4da60184ef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 5.3, y: 5.51}
+  m_Size: {x: 7.6875, y: 5.794643}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -104,3 +105,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10bc2161e3f55764cb988e54987e0f64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WitchGardenDemo.Billboard
+--- !u!95 &8781085613859829129
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6410262285854372742}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a780c99764b743aab77f80f9229976f3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 1
+  m_WriteDefaultValuesOnDisable: 0

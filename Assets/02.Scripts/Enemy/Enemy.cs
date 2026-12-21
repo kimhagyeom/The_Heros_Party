@@ -68,7 +68,7 @@ public class Enemy : MonoBehaviour
         if(enemyData.can_Knockback)
             movement.KnockBack(info);
     }
-    void Die()
+    protected virtual void Die()
     {
         EnemyRegistry.Instance.Unregister(this);
         Destroy(gameObject);

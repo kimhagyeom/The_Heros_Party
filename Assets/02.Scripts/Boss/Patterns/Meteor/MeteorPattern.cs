@@ -21,11 +21,13 @@ public class MeteorPattern : BossPattern
         Vector3 spawnPos = targetPos + spawnHight;
 
         // 1. 차징
+        ctx.sendAnim(AnimHash.Meteor);
         GameObject charge = null;
         if (chargePrefab != null)
             charge = Track(Instantiate(chargePrefab, spawnPos, Quaternion.identity));
         yield return new WaitForSeconds(D.castTime);
         if (charge != null) Destroy(charge);
+        ctx.sendAnim(AnimHash.MeteorDrop);
 
         // 2. 같은 자리 바닥에 경고
         HitboxInfo hitboxInfo = new HitboxInfo

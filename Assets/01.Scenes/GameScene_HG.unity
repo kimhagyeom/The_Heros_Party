@@ -4468,7 +4468,7 @@ MonoBehaviour:
   maxPickTries: 10
   teleportPrefab: {fileID: 501571056799249353, guid: 53855069b632b4f828bbc1e0a710f479, type: 3}
   bossModel: {fileID: 907124998}
-  effectPosOffset: {x: 0, y: 5, z: 0}
+  effectPosOffset: {x: 0, y: 5, z: -1}
   vanishTime: 0.3
   appearDelay: 0.4
 --- !u!1 &864590726
@@ -7059,7 +7059,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 39959408}
+    - {fileID: 1079522255}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -7074,13 +7074,15 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 39959408}
-  - {fileID: 39959408}
+  - {fileID: 1079522255}
+  - {fileID: 1079522255}
   iceSpike2: {fileID: 212527754}
   farDistance: 20
   visualRange: 10
   stunEffectPrefab: {fileID: 6944478496352457897, guid: ac27b03f807d47169e20c9de491ec012, type: 3}
   stunEffectOffset: {x: 0, y: 8, z: 0}
+  recoverTime: 0.7
+  deathTime: 3
 --- !u!114 &1506927872
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -39,6 +39,11 @@ public class BossController : Enemy
     [SerializeField] Vector3 stunEffectOffset = new Vector3(0f, 6f, 0f);
     GameObject stunEffect;
 
+    [Header("애니메이션")]
+    [SerializeField] float recoverTime = 0.7f; // 기절 끝나기 전 일어나는 시간
+    [SerializeField] float deathTime = 3f;     // 죽은 뒤 사라질 때까지 시간
+    int lastTrigger = AnimHash.Idle;           // 마지막으로 보낸 트리거
+
     Transform spriteVisual;
 
     public void RequestStun(float duration, float multiplier)
@@ -126,6 +131,7 @@ public class BossController : Enemy
             bossHealth = health,
             queuePattern = QueuePattern,
             requestStun = RequestStun,
+            sendAnim = SendAnim,
             //boss = transform,
         };
         phaseIndex = 0;
@@ -226,6 +232,7 @@ public class BossController : Enemy
         //state = BossState.Chase;   // 쉬는 동안 추적
         //ResumeMoving();
         state = BossState.Idle;
+        SendAnim(AnimHash.Idle);
         if (ended != null && ended.CountThis) attackCount++;        
         float delay = idleTime;
         if (attackCount >= 3)          // 3번 공격 → 대기 상태
@@ -282,6 +289,7 @@ public class BossController : Enemy
         if (state == BossState.Stunned) return; // 기절 끝나면 pendingPattern부터 실행됨
         InterruptCurrent();
         state = BossState.Idle;
+        SendAnim(AnimHash.Idle);
         PickNext();
     }
     void HandleDamaged(DamageInfo info)
@@ -326,7 +334,12 @@ public class BossController : Enemy
     {
         state = BossState.Stunned;
         ShowStunEffect();
-        yield return new WaitForSeconds(duration);
+        SetStunAnim(true);
+        yield return new WaitForSeconds(Mathf.Max(0f, duration - recoverTime));
+
+        // 기절 시간 안에서 일어남 (전체 기절 시간은 그대로)
+        SetStunAnim(false);
+        yield return new WaitForSeconds(Mathf.Min(duration, recoverTime));
         ClearStunEffect();
         stunRoutine = null;
         health.SetDamageMultiplier(1f);
@@ -341,6 +354,30 @@ public class BossController : Enemy
         ClearStunEffect();
         health.SetDamageMultiplier(1f);
         state = BossState.Dead;
+        if (gimmickPattern != null) gimmickPattern.EndFog(); // 쓰러지는 동안 안개 피해가 없게
+        SetStunAnim(false);
+        SendAnim(AnimHash.Death);
+    }
+
+    protected override void Die()
+    {
+        EnemyRegistry.Instance.Unregister(this);
+        Destroy(gameObject, deathTime);
+    }
+
+    void SendAnim(int trigger)
+    {
+        if (animator == null) return;
+        animator.ResetTrigger(lastTrigger);
+        animator.SetTrigger(trigger);
+        lastTrigger = trigger;
+    }
+
+    void SetStunAnim(bool isStunned)
+    {
+        if (animator == null) return;
+        animator.ResetTrigger(lastTrigger);
+        animator.SetBool(AnimHash.IsStunned, isStunned);
     }
 
     void ShowStunEffect()
