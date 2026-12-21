@@ -12,6 +12,7 @@ public class SkillExecutor : MonoBehaviour
     [SerializeField] private float projectileSpawnOffset = 0.5f; // 단검 쇄도: 몸 앞 몇 m에서 투사체 생성
     [SerializeField] private AfterimageEffect afterimageEffect;
     [SerializeField] private PlayerSkillController skillController;
+    [SerializeField] private Transform skillEffectPos;
 
     private Transform shadowOrigin;
     private Transform aimOrigin;
@@ -102,6 +103,8 @@ public class SkillExecutor : MonoBehaviour
 
     public void Execute(PlayerController player, SkillData data, Enemy target)
     {
+        SpawnSkillEffect(player, data);
+
         bonusDamage = buffController != null ? buffController.GetStack(fevorData) : 0;
         fevorPending = bonusDamage > 0;
         Debug.Log($"[열의] 읽은 스택={bonusDamage}, data={fevorData}");
@@ -131,8 +134,16 @@ public class SkillExecutor : MonoBehaviour
 
         Debug.Log($"{data.skill_Name}: {data.atk_Type}/{data.hitbox_Shape} 스킬은 아직 구현 안 됨");
     }
-    
-    
+
+    void SpawnSkillEffect(PlayerController player, SkillData data)
+    {
+        if (data.effectPrefab == null || skillEffectPos == null) return;
+
+        GameObject fx = Instantiate(data.effectPrefab, skillEffectPos.position, data.effectPrefab.transform.rotation);
+
+        if (player.facingSign < 0f && fx.TryGetComponent(out ParticleSystemRenderer r))
+            r.flip = new Vector3(1f, 0f, 0f);
+    }
 
     // 일섬?: 대상까지의 경로에 있는 적과 대상을 한 번에 베고 대상의 뒤로 순간이동
     void TargetSlash(PlayerController player, SkillData data, Enemy target, float rate = 1f)

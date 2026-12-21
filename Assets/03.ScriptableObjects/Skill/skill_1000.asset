@@ -45,4 +45,4 @@ MonoBehaviour:
     repeatHitRate: 0
     shadowAtkdelay: 0
   projectilePrefab: {fileID: 0}
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 8617922408459803972, guid: aa11cfcb78c580840948c14398695852, type: 3}
