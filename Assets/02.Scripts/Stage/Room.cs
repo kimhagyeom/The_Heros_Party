@@ -27,6 +27,8 @@ public class Room : MonoBehaviour
 
     [SerializeField] private SpawnEntry[] spawnEntries;
     [SerializeField] private RoomExit roomExit;
+    [SerializeField] private RoomExit[] sideExits; //클리어하면 힐 맵 문도 같이 열림
+
 
     [SerializeField] private BossController boss;
 
@@ -91,7 +93,11 @@ public class Room : MonoBehaviour
         }
 
         //UpgradeSelector.Instance.ShowUpgradeOptions();
-        clearObj.gameObject.SetActive(true);
+        foreach (RoomExit exit in sideExits)
+            exit.DisableFog();
+
+        if(clearObj != null) 
+            clearObj.gameObject.SetActive(true);
 
         if(roomExit == null) 
         {
@@ -107,6 +113,8 @@ public class Room : MonoBehaviour
     {
         isCleared = false;
         if (roomExit != null) roomExit.EnableFog();
+        foreach(RoomExit exit in sideExits)
+            exit.EnableFog();
     }
     private void OnDrawGizmos()
     {

@@ -371,5 +371,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackTelegraph
   outline: {fileID: 5325423801683816574}
   inlineFilter: {fileID: 3353575510826090713}
-  lineWidth: 0.05
+  lineWidth: 0.1
   backgroundFilter: {fileID: 4710000000000000003}
