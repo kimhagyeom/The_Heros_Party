@@ -2,7 +2,7 @@ using System.Collections;
 using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using System;
 using Unity.VisualScripting;
 
@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float attackMoveSpeedRate = 0.1f; //기본 공격 중 이동 속도
     [SerializeField] private Transform dashEffectPos;
     [SerializeField] private GameObject dashEffectPrefab;
+    [SerializeField] private Image dashSlot;
     public Collider hitbox;
     public int HurtboxLayer => hitbox.gameObject.layer;
 
@@ -92,6 +93,8 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (PausedPanel.IsPaused) return;
+
+        dashSlot.fillAmount = stats.currentStamina / stats.maxStamina;
         Vector3 moveDirection = new Vector3(moveInput.x, 0f, moveInput.y);
         if (moveDirection.sqrMagnitude > 0.0001f)
             lastMoveDir = moveDirection.normalized;
