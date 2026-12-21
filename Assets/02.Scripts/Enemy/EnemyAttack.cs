@@ -2,6 +2,7 @@
 
 public class EnemyAttack : MonoBehaviour
 {
+    [SerializeField] private Transform shootTransform;
     private LayerMask targetMask;
     private MeleeAttack meleeAttack = new MeleeAttack();
     private ProjectileAttack projectileAttack = new ProjectileAttack();
@@ -22,7 +23,11 @@ public class EnemyAttack : MonoBehaviour
                 SpawnEffect(d, targetPos);
                 break;
             case AttackType.Projectile:
-                projectileAttack.ShootProjectile(transform, d, targetMask);
+                if(shootTransform == null)
+                {
+                    shootTransform = transform;
+                }
+                projectileAttack.ShootProjectile(shootTransform, d, targetMask);
                 break;
         }
     }
