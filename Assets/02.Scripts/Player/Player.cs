@@ -68,13 +68,41 @@ public class Player : MonoBehaviour
 
     void Die()
     {
+        if (IsDead && !controller.enabled) return;   // 감염도 + HP로 두 번 불려도 한 번만
         Debug.Log("Player has died!");
-        GetComponent<PlayerController>().enabled = false;
-        GetComponent<PlayerAttack>().enabled = false;
+        DisableControl();
         GameManager.Instance.GameOver();
     }
+    // 조작 끄기: 사망, 보스 클리어 포탈에서 사용
+        public void DisableControl()
+    {
+        controller.enabled = false;
+        controller.StopAllCoroutines();
+
+        if (TryGetComponent(out PlayerAttack attack))
+        {
+            attack.enabled = false;
+            attack.StopAllCoroutines();
+        }
+        if (TryGetComponent(out PlayerSkillController skill))
+        {
+            skill.enabled = false;
+            skill.StopAllCoroutines();
+        }
+        if (TryGetComponent(out SkillExecutor executor))
+            executor.StopAllCoroutines();   // 회전베기 판정, 이동 스킬, 잔영 공격
+    }
+    // 조작 다시 켜기: 리셋할 때
+    public void EnableControl()
+    {
+        controller.enabled = true;
+        if (TryGetComponent(out PlayerAttack attack)) attack.enabled = true;
+        if (TryGetComponent(out PlayerSkillController skill)) skill.enabled = true;
+    }
+
     public void ResetPlayer() //리셋 시 stageManaver 가 호출 
     {
+        EnableControl();
         controller.ResetState();
 
         if (TryGetComponent(out PlayerSkillController skill)) skill.ResetSkills();

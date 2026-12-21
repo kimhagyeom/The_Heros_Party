@@ -50,7 +50,7 @@ public class PlayerFrameUI : MonoBehaviour
         ChangeHeartImage(hpbar.fillAmount);
 
         hpText.text = $"{health.Current} / {health.Max}";
-        staminaText.text = $"{Mathf.CeilToInt(player.stats.currentStamina)} / {Mathf.CeilToInt(player.stats.maxStamina)}";
+        //staminaText.text = $"{Mathf.CeilToInt(player.stats.currentStamina)} / {Mathf.CeilToInt(player.stats.maxStamina)}";
         //hpSlider.value = health.Current / health.Max;
         //staminaSlider.value = player.stats.currentStamina / player.stats.maxStamina;
     }
