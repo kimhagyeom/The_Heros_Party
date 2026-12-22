@@ -8132,7 +8132,7 @@ MonoBehaviour:
   farDistance: 20
   visualRange: 10
   stunEffectPrefab: {fileID: 6944478496352457897, guid: ac27b03f807d47169e20c9de491ec012, type: 3}
-  stunEffectOffset: {x: 0, y: 8, z: 0}
+  stunEffectOffset: {x: -1.6, y: 6, z: 0}
   recoverTime: 0.7
   deathTime: 3
 --- !u!114 &1506927872

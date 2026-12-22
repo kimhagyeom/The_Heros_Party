@@ -36,8 +36,8 @@ public class BossController : Enemy
 
     // 기절 이펙트
     [SerializeField] GameObject stunEffectPrefab;
-    [SerializeField] Vector3 stunEffectOffset = new Vector3(0f, 6f, 0f);
     GameObject stunEffect;
+    Transform stunPoint; // 머리를 따라다니는 점 (Boss_Stun, Boss_Recover 클립에서 움직임)
 
     [Header("애니메이션")]
     [SerializeField] float recoverTime = 0.7f; // 기절 끝나기 전 일어나는 시간
@@ -101,6 +101,7 @@ public class BossController : Enemy
             SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
             if (sr != null) spriteVisual = sr.transform;
         }
+        if (spriteVisual != null) stunPoint = spriteVisual.Find("StunPoint");
     }
 
     public void StartBattle() // 보스 방 입장 시 Room이 호출
@@ -383,9 +384,9 @@ public class BossController : Enemy
     void ShowStunEffect()
     {
         ClearStunEffect(); // 기절 중 다시 기절하면 이전 것 정리
-        if (stunEffectPrefab == null) return;
-        stunEffect = Instantiate(stunEffectPrefab, transform);
-        stunEffect.transform.localPosition = stunEffectOffset;
+        if (stunEffectPrefab == null || stunPoint == null) return;
+        stunEffect = Instantiate(stunEffectPrefab, stunPoint);
+        stunEffect.transform.localPosition = Vector3.zero;
     }
 
     void ClearStunEffect()
