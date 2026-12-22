@@ -65,7 +65,8 @@ public class Room : MonoBehaviour
                 }
                 SpawnManager.Instance.StartSpawning(spawnEntries, transform, ClearRoom);
                 break;
-            case RoomType.Interact : // TODO : RewardChest 후 처리
+            case RoomType.Interact: // 힐, 강화 방은 전투가 없어서 바로 클리어
+                ClearRoom();
                 break;
             //bossroom
             case RoomType.Boss:
