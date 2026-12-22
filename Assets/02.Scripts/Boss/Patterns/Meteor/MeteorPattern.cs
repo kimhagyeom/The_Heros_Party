@@ -47,7 +47,7 @@ public class MeteorPattern : BossPattern
         {
             float k = t / D.warningTime;
             ctx.telegraph.SetProgress(k);
-            meteor.transform.position = Vector3.Lerp(spawnPos, targetPos + Vector3.up * landHeight, k);
+            meteor.transform.position = Vector3.Lerp(spawnPos, targetPos + Vector3.up * landHeight, k*k);
             t += Time.deltaTime;
             yield return null;
         }

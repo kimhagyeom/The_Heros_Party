@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Meteor Data
   m_EditorClassIdentifier: Assembly-CSharp::MeteorData
   patternId: 1008
-  castTime: 3
+  castTime: 2.5
   cooldown: 2
-  warningTime: 3
+  warningTime: 2
   damage: 30
   atk_Range: 0
   countThis: 0

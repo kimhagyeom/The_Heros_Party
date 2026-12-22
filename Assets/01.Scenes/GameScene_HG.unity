@@ -8111,7 +8111,7 @@ MonoBehaviour:
   phases:
   - hpRatio: 1
     patterns:
-    - {fileID: 1079522255}
+    - {fileID: 39959408}
     entryPhasePattern: {fileID: 0}
   - hpRatio: 0.9
     patterns:
@@ -8126,8 +8126,8 @@ MonoBehaviour:
   telegraph: {fileID: 117335641}
   gimmickPattern: {fileID: 1922800657}
   openingPatterns:
-  - {fileID: 1079522255}
-  - {fileID: 1079522255}
+  - {fileID: 39959408}
+  - {fileID: 39959408}
   iceSpike2: {fileID: 212527754}
   farDistance: 20
   visualRange: 10
