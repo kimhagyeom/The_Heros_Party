@@ -1333,6 +1333,10 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1941100880}
+    - target: {fileID: 5546768946702535206, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
+      propertyPath: signType
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6516314391571935728, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
       propertyPath: m_Name
       value: RoomExit
@@ -6405,6 +6409,10 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 564601330}
+    - target: {fileID: 5546768946702535206, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
+      propertyPath: signType
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6516314391571935728, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
       propertyPath: m_Name
       value: RoomExit_Map4_Upgrade
@@ -10290,6 +10298,10 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1941100880}
+    - target: {fileID: 5546768946702535206, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
+      propertyPath: signType
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6516314391571935728, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
       propertyPath: m_Name
       value: RoomExit
@@ -13262,6 +13274,10 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1550437904}
+    - target: {fileID: 5546768946702535206, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
+      propertyPath: signType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6516314391571935728, guid: 87e533aae1e7b6641b95984de1b9f68e, type: 3}
       propertyPath: m_Name
       value: RoomExit_Map4_Heal

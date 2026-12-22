@@ -13,6 +13,9 @@ public class RockBarrier : MonoBehaviour
 
     private Vector3[] startPositions;
 
+    //바위가 전부 내려가는 데 걸리는 시간
+    public float OpenTime => shakeTime + sinkInterval * rocks.Length + sinkTime;
+
     private void Awake()
     {
         startPositions = new Vector3[rocks.Length];
