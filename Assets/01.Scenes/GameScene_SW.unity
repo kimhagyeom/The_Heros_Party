@@ -1902,7 +1902,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6ccd2a7444f1f4498265832211ecc90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSlotUI
-  cooldownOverlay: {fileID: 1955733418}
+  cooldownOverlay: {fileID: 1764773674}
+  shadowImage: {fileID: 1955733418}
+  emptySprite: {fileID: 0}
   swordGroup: {fileID: 350948871}
   swordContainer: {fileID: 350948872}
   swordPrefab: {fileID: 7411187060069361116, guid: db7b73241f066d5449947bbdbe07876a, type: 3}
@@ -3709,6 +3711,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSlotUI
   cooldownOverlay: {fileID: 159496641}
+  shadowImage: {fileID: 583993658}
+  emptySprite: {fileID: 0}
   swordGroup: {fileID: 229902393}
   swordContainer: {fileID: 229902394}
   swordPrefab: {fileID: 7411187060069361116, guid: db7b73241f066d5449947bbdbe07876a, type: 3}
@@ -7260,7 +7264,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6ccd2a7444f1f4498265832211ecc90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSlotUI
-  cooldownOverlay: {fileID: 1713497687}
+  cooldownOverlay: {fileID: 2112726826}
+  shadowImage: {fileID: 1713497687}
+  emptySprite: {fileID: 0}
   swordGroup: {fileID: 894317845}
   swordContainer: {fileID: 894317847}
   swordPrefab: {fileID: 7411187060069361116, guid: db7b73241f066d5449947bbdbe07876a, type: 3}

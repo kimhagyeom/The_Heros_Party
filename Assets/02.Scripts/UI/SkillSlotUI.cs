@@ -6,6 +6,8 @@ public class SkillSlotUI : MonoBehaviour
 {
     [Header("스킬 아이콘")]
     [SerializeField] private Image cooldownOverlay;      // Image Type: Filled
+    [SerializeField] private Image shadowImage;          // 뒤에 깔린 어두운 아이콘 (Shadow)
+    [SerializeField] private Sprite emptySprite;         // 빈 슬롯 그림
 
     [Header("스택 표시 (2스택 이상)")]
     [SerializeField] private GameObject swordGroup;      // 칼들을 묶는 부모 (켜고 끄기용)
@@ -18,6 +20,7 @@ public class SkillSlotUI : MonoBehaviour
     public void Bind(SkillSlot slot)
     {
         this.slot = slot;
+        RefreshIcon();
         RebuildSwords();
     }
 
@@ -84,6 +87,14 @@ public class SkillSlotUI : MonoBehaviour
         {
             swordIcons.Add(Instantiate(swordPrefab, swordContainer));
         }
+    }
+    void RefreshIcon()
+    {
+        Sprite icon = (slot == null || slot.IsEmpty) ? emptySprite : slot.data.icon;
+
+        cooldownOverlay.sprite = icon;
+        if (shadowImage != null) shadowImage.sprite = icon;
+        Debug.Log($"[HUD] {gameObject.name} ← {(slot == null || slot.IsEmpty ? "비어 있음" : slot.data.skill_Name)}");
     }
 
     // 0(방금 사용) → 1(충전 완료)
