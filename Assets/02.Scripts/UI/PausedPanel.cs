@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -14,15 +15,29 @@ public class PausedPanel : MonoBehaviour
     [SerializeField] Button quitButton;
 
     [SerializeField] GameObject settingPanel;
+    public static void Lock() => IsPaused = true;
     void Awake()
     {
         IsPaused = false;         
     }
+    void Update()
+    {
+        if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+
+        if (settingPanel.activeSelf)          // 1순위: 설정이 열려 있으면 설정만 닫기
+            settingPanel.SetActive(false);
+        else if (visualPanel.activeSelf)      // 2순위: 일시정지 중이면 풀기
+            ContinuePlayGame();
+        else if (!IsPaused)                   // 3순위: 아무것도 안 열려 있을 때만 일시정지
+            PauseGame();
+    }
+
     public void PauseGame()
     {
+        if (IsPaused) return;                 // 사망·클리어 화면, 재개 지연 중에는 무시
         Time.timeScale = 0f;
-        IsPaused = true;
         visualPanel.SetActive(true);
+        IsPaused = true;
     }
     public void ContinuePlayGame()
     {

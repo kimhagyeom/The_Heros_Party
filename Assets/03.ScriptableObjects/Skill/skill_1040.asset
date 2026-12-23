@@ -17,6 +17,7 @@ MonoBehaviour:
   base_Skill_ID: 0
   atk_Type: 1
   has_Target: 0
+  icon: {fileID: 6725872750084572053, guid: e7f0de9f6c929e143b57a45b6faae39d, type: 3}
   dmg_Rate: 1.5
   cooldown: 0
   max_Stacks: 1
@@ -36,5 +37,13 @@ MonoBehaviour:
   projectile_Speed: 30
   projectile_Count: 1
   spread_Angle: 15
+  skillExtra:
+    hit_Count: 1
+    otherCooldownReduce: 0
+    clearProjectiles: 0
+    isPull: 0
+    returnWindow: 0
+    repeatHitRate: 0
+    shadowAtkdelay: 0
   projectilePrefab: {fileID: 2797148887561098527, guid: 040f35af0c1704642b74ea1dfb986790, type: 3}
   effectPrefab: {fileID: 0}

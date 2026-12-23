@@ -17,6 +17,7 @@ MonoBehaviour:
   base_Skill_ID: 0
   atk_Type: 0
   has_Target: 1
+  icon: {fileID: 8042295099143337529, guid: 5629c3902af880149970fb2dff1f7293, type: 3}
   dmg_Rate: 3
   cooldown: 3
   max_Stacks: 1

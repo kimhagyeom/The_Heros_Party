@@ -23,7 +23,7 @@ public class Room : MonoBehaviour
     [SerializeField] private Transform arrivalPoint;
     [SerializeField] private InteractableObject clearObj;
     [Header("클리어 조건")]
-    [SerializeField] private RoomType roomType;
+    [SerializeField] public RoomType roomType;
 
     [SerializeField] private SpawnEntry[] spawnEntries;
     [SerializeField] private RoomExit roomExit;
@@ -31,6 +31,7 @@ public class Room : MonoBehaviour
 
 
     [SerializeField] private BossController boss;
+    [SerializeField] private DialogueData bossDialogue;
 
 
     public bool isCleared {get; private set;}
@@ -74,8 +75,13 @@ public class Room : MonoBehaviour
                 {
                     Debug.LogWarning("Boss가 비어있음", this); return;
                 }
-                boss.GetComponent<Health>().OnDied += ClearRoom; // 보스 죽으면 방 클리어
-                boss.StartBattle();
+
+                boss.GetComponent<Health>().OnDied += ClearRoom;
+
+                if (bossDialogue != null)
+                    DialogueManager.Instance.PlayDialogue(bossDialogue, boss.StartBattle);
+                else
+                    boss.StartBattle();   // 대사가 없으면 바로 전투
                 break;
         }
     }

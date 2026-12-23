@@ -21,6 +21,7 @@ public class SkillData : ScriptableObject
     public int base_Skill_ID;          // 강화 스킬일 때 원본 스킬 ID (없으면 0)
     public AttackType atk_Type;        // Melee / Projectile / Aoe
     public bool has_Target;            // 타겟 지정 여부 (일섬)
+    public Sprite icon;
 
     [Header("피해 / 쿨타임")]
     public float dmg_Rate;             // 기본 공격력 × 배율

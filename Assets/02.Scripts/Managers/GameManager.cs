@@ -8,6 +8,8 @@ public class GameManager : Singleton<GameManager>
 {
     public GameState CurrentState { get; private set; } = GameState.Ready;
     public event Action<GameState> OnGameStateChanged;
+    public event Action OnGameOver;
+    public event Action OnStageClear;
 
     [SerializeField] private string baseCampScene = "BaseCamp";
     [SerializeField] private float returnDelay = 1f; // 사망 연출 보여주는 시간
@@ -31,18 +33,23 @@ public class GameManager : Singleton<GameManager>
         SetState(GameState.Cleared);
         RunSaveManager.Delete();
 
+        OnStageClear?.Invoke();
+
         // 보스 죽는 모습 보여주고 베이스캠프로
-        Invoke(nameof(GoToBaseCamp), returnDelay);
+        //Invoke(nameof(GoToBaseCamp), returnDelay);
     }
 
     public void GameOver()
     {
+        Debug.Log($"[Attack] IsPaused = {PausedPanel.IsPaused}");
         if (CurrentState != GameState.Playing) return;
         SetState(GameState.GameOver);
         RunSaveManager.Delete();
 
+        OnGameOver?.Invoke();
+
         // 바로 넘어가면 어색해서 조금 기다렸다가 베이스캠프로
-        Invoke(nameof(GoToBaseCamp), returnDelay);
+        //Invoke(nameof(GoToBaseCamp), returnDelay);
     }
 
     private void GoToBaseCamp()
