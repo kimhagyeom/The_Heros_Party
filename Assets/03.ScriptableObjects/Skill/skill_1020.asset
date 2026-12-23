@@ -46,3 +46,4 @@ MonoBehaviour:
     shadowAtkdelay: 0
   projectilePrefab: {fileID: 0}
   effectPrefab: {fileID: 0}
+  slashLinePrefab: {fileID: 7359016842203917586, guid: b72d90e4165c4c3f8ea05d1f63b7a924, type: 3}

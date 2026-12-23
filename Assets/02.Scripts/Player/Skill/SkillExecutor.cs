@@ -179,9 +179,21 @@ public class SkillExecutor : MonoBehaviour
             afterimageEffect.CreateGhost(data);   // A 자리에 그림자
             StartCoroutine(ShadowSlashRoutine(player, data, owner.position, Quaternion.LookRotation(dir), pathLength));
         }
-        
+
+        ShowSlashLine(data, dir * moveDistance);
         player.Teleport(destination);
     }
+
+    // 일섬 선 표시
+    void ShowSlashLine(SkillData data, Vector3 move)
+    {
+        if (data.slashLinePrefab == null) return;
+
+        Vector3 start = characterController.bounds.center;
+        SlashLine slashLine = Instantiate(data.slashLinePrefab);
+        slashLine.Show(start, start + move);
+    }
+
     IEnumerator ShadowSlashRoutine(PlayerController player, SkillData data,
                                Vector3 startPos, Quaternion startRot, float pathLength)
     {
