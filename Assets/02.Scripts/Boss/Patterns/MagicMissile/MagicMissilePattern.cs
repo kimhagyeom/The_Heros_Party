@@ -21,6 +21,9 @@ public class MagicMissilePattern : BossPattern
     [SerializeField] private GameObject chargeOrbPrefab;    // 미사일 자리에 하나씩 생기는 구체
     [SerializeField] private float orbScale = 1f;           // 다 찼을 때 구체 크기
 
+    [Header("마무리")]
+    [SerializeField] private float endDelay = 0.3f;        //애니메이션 마지막 delay 주기
+
     private NavMeshAgent agent;
 
     void Start()
@@ -109,6 +112,7 @@ public class MagicMissilePattern : BossPattern
             if (i < count - 1)
                 yield return new WaitForSeconds(D.Missile_Interval);
         }
+        yield return new WaitForSeconds(endDelay);
     }
 
     // i번째 미사일이 나가는 자리 (0: 가운데, 1: 왼쪽, 2: 오른쪽)
