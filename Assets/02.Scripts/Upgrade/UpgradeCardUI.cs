@@ -1,7 +1,16 @@
 using UnityEngine;
+using UnityEngine.UI; 
+
 
 public class UpgradeCardUI : MonoBehaviour
 {
+    [Header("아이콘")]
+    [SerializeField] private Image iconImage;
+    [SerializeField] private Sprite normalAttackIcon;
+    [SerializeField] private Sprite specialAttackIcon;
+
+    [SerializeField] private PlayerSkillController skillController;
+    
     public UpgradeData upgradeData;
     public TMPro.TextMeshProUGUI titleText;
     public TMPro.TextMeshProUGUI descriptionText;
@@ -19,6 +28,7 @@ public class UpgradeCardUI : MonoBehaviour
         descriptionText.text = data.display_Description;
         smallNameText.text = data.display_Small_Name;
         amountText.text = GetProgressText(data);
+        iconImage.sprite = GetIcon(data);
     }
     // 이 카드 고르면 몇 번째인지
     private string GetProgressText(UpgradeData data)
@@ -80,5 +90,18 @@ public class UpgradeCardUI : MonoBehaviour
             description += $"Base Attack +{status.increase_BaseAtk}\n";
 
         return description;
+    }
+
+    Sprite GetIcon(UpgradeData data)
+    {
+        if (data.icon != null) return data.icon;          // 1. 강화에 직접 넣은 그림
+
+        if (data.target_Type == UpgradeTargetType.Skill)  // 2. 스킬 강화면 스킬 아이콘
+        {
+            SkillData skill = skillController.FindSkill(data.target_ID);
+            if (skill != null && skill.icon != null) return skill.icon;
+        }
+        return normalAttackIcon;                          // 3. 그래도 없으면 기본 그림
+
     }
 }

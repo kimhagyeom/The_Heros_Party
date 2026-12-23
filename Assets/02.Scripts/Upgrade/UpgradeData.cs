@@ -49,5 +49,6 @@ public class UpgradeData : ScriptableObject
     public string display_Name;
     public string display_Small_Name;
     [TextArea] public string display_Description;
+    public Sprite icon; 
 
 }
