@@ -87,7 +87,7 @@ public class PlayerSkillController : MonoBehaviour
             action.performed += OnSkillPerformed;
     }
 
-    void OnDisable()
+    void OnDestroy()
     {
         if (skillActions == null) return;
 

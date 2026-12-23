@@ -59,7 +59,7 @@ public class PlayerAttack : MonoBehaviour
         playerController.InputActions.Player.WeaponSwitch.performed += OnWeaponSwitchPerformed;
     }
 
-    void OnDisable()
+    void OnDestroy()
     {
         playerController.InputActions.Player.Atk.performed -= OnAttackPerformed;
         playerController.InputActions.Player.DPMReset.performed -= OnResetPerformed;

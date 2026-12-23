@@ -30,8 +30,8 @@ public class DialoguePanel : MonoBehaviour
         if (characterIcon != null)
             characterName.text = dialogueData.dialogueLine[index].characterName;
         dialogueLines.text = dialogueData.dialogueLine[index].dialogueLines;
-        if(characterIcon.sprite != null)
-            characterIcon.sprite = dialogueData.dialogueLine[index].characterSprite;
+       // if(characterIcon.sprite != null)
+       //     characterIcon.sprite = dialogueData.dialogueLine[index].characterSprite;
     }
 
     private void Next()
