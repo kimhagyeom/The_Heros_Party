@@ -15,11 +15,14 @@ EditorBuildSettings:
     path: Assets/01.Scenes/GameScene_HG.unity
     guid: 742ffc175382f91449c9f2236773e76c
   - enabled: 1
-    path: Assets/01.Scenes/GameScene_Dev.unity
+    path: Assets/01.Scenes/GameScene_Dev1221.unity
     guid: c6599e264d34a1b49b9bfc73bdbc401e
   - enabled: 1
     path: Assets/01.Scenes/GameScene_SW.unity
     guid: 71d99fd29338a441cb4f1182b58eb93a
+  - enabled: 1
+    path: Assets/01.Scenes/GameScene_Dev1223.unity
+    guid: d89313523c76fbf49bdac15fe5f1fbfa
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -773,7 +773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a1f14fc48343dd4c99aeec3cd5bba95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseCampPortal
-  mainScene: GameScene_SW
+  mainScene: GameScene_Dev1223
 --- !u!23 &155216745
 MeshRenderer:
   m_ObjectHideFlags: 0
