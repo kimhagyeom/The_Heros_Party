@@ -1,0 +1,531 @@
+fileFormatVersion: 2
+guid: 60de41052e88d864cb9b744d9c1d67a6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 130
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player_Death_Anim_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2550
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498cb5118389446896eaf2772c154ae3
+      internalID: 730415200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_1
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 2550
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad776d9cccd46a6a33956ce0f3b4ee2
+      internalID: 730416209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_2
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 2550
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 380aa18997e74337b956e1c99be728a3
+      internalID: 730417218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2040
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deef8e315c55477d8b977c9956c124ac
+      internalID: 730418227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_4
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 2040
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b183278042d544acaccb2bccc26b2c40
+      internalID: 730419236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_5
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 2040
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38c2d86fb0a246f5b2b2477af96aadc2
+      internalID: 730420245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1530
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093fe3ae68b8429bb7fd84a1c6c53270
+      internalID: 730421254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_7
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1530
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6889b8535144cc1904ec10933836b5e
+      internalID: 730422263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_8
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 1530
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa87ebb0cc24fd4ab3127a593e41fa8
+      internalID: 730423272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1020
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd3d927b8c24ce2ba0c49820268f7c8
+      internalID: 730424281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_10
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1020
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e05a5b1b62a84efa9646c4ed497f4794
+      internalID: 730425290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_11
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 1020
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e71b4da8016441468ec52ecafbf97038
+      internalID: 730426299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be8f18cc7ed94c4b99359ed234803c67
+      internalID: 730427308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_13
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 510
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 299c4f1034324cb18bb5b2dbf82d77be
+      internalID: 730428317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_14
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 510
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b420ff0252249e3970ef3f50b947759
+      internalID: 730429326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef6fd382f144b75ae4d39de9ab95bc2
+      internalID: 730430335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_16
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 0
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cc123370f1f488c882847664b410fc2
+      internalID: 730431344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Death_Anim_17
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 0
+        width: 635
+        height: 510
+      alignment: 9
+      pivot: {x: 0.458, y: 0.535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712d0186bbdd4b2197ec2cb6f961fa22
+      internalID: 730432353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a0f689a2b1854c3c8071d79574091056
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player_Death_Anim_0: 730415200
+      Player_Death_Anim_1: 730416209
+      Player_Death_Anim_2: 730417218
+      Player_Death_Anim_3: 730418227
+      Player_Death_Anim_4: 730419236
+      Player_Death_Anim_5: 730420245
+      Player_Death_Anim_6: 730421254
+      Player_Death_Anim_7: 730422263
+      Player_Death_Anim_8: 730423272
+      Player_Death_Anim_9: 730424281
+      Player_Death_Anim_10: 730425290
+      Player_Death_Anim_11: 730426299
+      Player_Death_Anim_12: 730427308
+      Player_Death_Anim_13: 730428317
+      Player_Death_Anim_14: 730429326
+      Player_Death_Anim_15: 730430335
+      Player_Death_Anim_16: 730431344
+      Player_Death_Anim_17: 730432353
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

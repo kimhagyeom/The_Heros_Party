@@ -44,6 +44,13 @@ public class HitFlash : MonoBehaviour
     {
         Restart(TintRoutine());
     }
+    // 깜빡임을 멈추고 원래 색으로 (사망 시)
+    public void Stop()
+    {
+        if (currentRoutine != null) StopCoroutine(currentRoutine);
+        currentRoutine = null;
+        sr.color = originColor;
+    }
     void Restart(IEnumerator newRoutine)
     {
         if(currentRoutine != null) StopCoroutine(currentRoutine);

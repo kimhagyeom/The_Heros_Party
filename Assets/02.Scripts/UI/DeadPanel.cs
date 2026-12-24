@@ -26,7 +26,7 @@ public class DeadPanel : MonoBehaviour
     }
     IEnumerator ShowRoutine()
     {       
-        yield return new WaitForSecondsRealtime(1f);   // 죽는 모습 1초
+        yield return new WaitForSecondsRealtime(3f);   // 죽는 모습 1초
         visualPanel.SetActive(true);
         Time.timeScale = 0f;
     }

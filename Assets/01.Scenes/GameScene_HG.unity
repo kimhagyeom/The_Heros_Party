@@ -8441,6 +8441,7 @@ MonoBehaviour:
   moveTime: 1
   chargeOrbPrefab: {fileID: 8270100694208298315, guid: b445b15f2a224b4d80a1ea997ddb8749, type: 3}
   orbScale: 1
+  endDelay: 0.3
 --- !u!1 &1215760762
 GameObject:
   m_ObjectHideFlags: 0

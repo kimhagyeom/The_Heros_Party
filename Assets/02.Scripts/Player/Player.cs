@@ -71,6 +71,8 @@ public class Player : MonoBehaviour
         if (IsDead && !controller.enabled) return;   // 감염도 + HP로 두 번 불려도 한 번만
         Debug.Log("Player has died!");
         DisableControl();
+        if (hitFlash != null) hitFlash.Stop();
+        controller.PlayDeath();
         GameManager.Instance.GameOver();
     }
     // 조작 끄기: 사망, 보스 클리어 포탈에서 사용

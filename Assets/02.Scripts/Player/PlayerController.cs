@@ -310,7 +310,20 @@ public class PlayerController : MonoBehaviour
         stats.Init();
 
         if (animator != null)
+        {
             animator.SetBool(AnimHash.IsMoving, false);
+            animator.updateMode = AnimatorUpdateMode.Normal;
+            animator.ResetTrigger(AnimHash.Death);
+            animator.SetTrigger(AnimHash.Idle);
+        }
+    }
+    public void PlayDeath()
+    {
+        if (animator == null) return;
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        animator.ResetTrigger(AnimHash.Dash);
+        animator.ResetTrigger(AnimHash.Idle);
+        animator.SetTrigger(AnimHash.Death);
     }
     IEnumerator Increase_Infection(float amount) // 정신감염도 상승
     {
