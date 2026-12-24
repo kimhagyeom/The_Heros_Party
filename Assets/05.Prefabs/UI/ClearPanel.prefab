@@ -358,6 +358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4951659584927690642}
+  - component: {fileID: 5830274916603847125}
   m_Layer: 5
   m_Name: Visual
   m_TagString: Untagged
@@ -365,6 +366,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!225 &5830274916603847125
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075022100339218763}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!224 &4951659584927690642
 RectTransform:
   m_ObjectHideFlags: 0
@@ -514,6 +527,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4270fecdec530494e9f165860eb6482a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClearPanel
+  visualPanel: {fileID: 2075022100339218763}
+  visualGroup: {fileID: 5830274916603847125}
+  buttonGroup: {fileID: 4417093852768130594}
+  showDelay: 2.5
+  fadeTime: 1.5
+  buttonFadeTime: 0.5
 --- !u!1 &3874842518256223959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,6 +1312,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7879332435870160990}
   - component: {fileID: 3175957725343644870}
+  - component: {fileID: 4417093852768130594}
   m_Layer: 5
   m_Name: ButtonGroup
   m_TagString: Untagged
@@ -1300,6 +1320,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!225 &4417093852768130594
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177708802188414153}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!224 &7879332435870160990
 RectTransform:
   m_ObjectHideFlags: 0

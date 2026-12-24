@@ -357,6 +357,7 @@ public class BossController : Enemy
         state = BossState.Dead;
         if (gimmickPattern != null) gimmickPattern.EndFog(); // 쓰러지는 동안 안개 피해가 없게
         SetStunAnim(false);
+        if (animator != null) animator.updateMode = AnimatorUpdateMode.UnscaledTime;
         SendAnim(AnimHash.Death);
     }
 

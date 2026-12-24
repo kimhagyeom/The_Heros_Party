@@ -358,6 +358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4951659584927690642}
+  - component: {fileID: 6402817395518264073}
   m_Layer: 5
   m_Name: Visual
   m_TagString: Untagged
@@ -389,6 +390,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &6402817395518264073
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075022100339218763}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2745413681229281708
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,6 +527,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeadPanel
   visualPanel: {fileID: 2075022100339218763}
+  visualGroup: {fileID: 6402817395518264073}
+  buttonGroup: {fileID: 2951746083362917458}
+  showDelay: 2.7
+  fadeTime: 1.5
+  buttonFadeTime: 0.5
 --- !u!1 &3874842518256223959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1218,6 +1236,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7879332435870160990}
   - component: {fileID: 3175957725343644870}
+  - component: {fileID: 2951746083362917458}
   m_Layer: 5
   m_Name: ButtonGroup
   m_TagString: Untagged
@@ -1246,6 +1265,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -600}
   m_SizeDelta: {x: 560, y: 52}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!225 &2951746083362917458
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177708802188414153}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &3175957725343644870
 MonoBehaviour:
   m_ObjectHideFlags: 0
