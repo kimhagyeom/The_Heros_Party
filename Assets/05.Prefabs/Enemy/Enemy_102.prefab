@@ -114,6 +114,7 @@ MonoBehaviour:
   damageTextOffset: {x: 0, y: 2, z: 0}
   stackSpacing: 0.4
   stackDelay: 0.15
+  markerOffset: {x: 0, y: 3.5, z: 0}
 --- !u!114 &-7329974092497900245
 MonoBehaviour:
   m_ObjectHideFlags: 0
