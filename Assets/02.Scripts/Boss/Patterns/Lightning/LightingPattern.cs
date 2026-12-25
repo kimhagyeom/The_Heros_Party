@@ -111,6 +111,7 @@ public class LightingPattern : BossPattern
 
     IEnumerator LightingAttack(Vector3 targetPos, BossContext ctx)
     {
+        SoundManager.Instance.PlaySFX(data.patternSound);
         HitboxInfo hitboxInfo = new HitboxInfo
         {
              shape = HitboxShape.Sector,

@@ -63,6 +63,7 @@ public class IceSpikePattern_2 : BossPattern
         SpawnRing(center, inner, innerSpikeCount);
         HitArea(center, 0f, inner, dmg, ctx);
         Shake(shake1, shakeTime);
+        SoundManager.Instance.PlaySFX(data.patternSound);
 
         yield return new WaitForSeconds(D.Spike_interval);
 
@@ -80,6 +81,7 @@ public class IceSpikePattern_2 : BossPattern
         SpawnRing(center, outer, outerSpikeCount);
         HitArea(center, inner, outer, dmg, ctx);
         Shake(shake2, shakeTime);
+        SoundManager.Instance.PlaySFX(data.patternSound);
 
         yield return new WaitForSeconds(spikeLifeTime);
     }

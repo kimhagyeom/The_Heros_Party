@@ -9,6 +9,7 @@ public class MeteorPattern : BossPattern
     [SerializeField] private float burnground_Damage;
     [SerializeField] private float landHeight = 3.5f;   // 바닥에 닿았을 때 공 중심 높이 (공 반지름, 땅에 안 묻히게)
     readonly private AoeAttack aoeAttack = new AoeAttack();
+    [SerializeField] private AudioClip chargingSound;
 
     [Header("차징")]
     [SerializeField] private GameObject chargePrefab;
@@ -28,6 +29,7 @@ public class MeteorPattern : BossPattern
         yield return new WaitForSeconds(D.castTime);
         if (charge != null) Destroy(charge);
         ctx.sendAnim(AnimHash.MeteorDrop);
+        SoundManager.Instance.PlaySFX(chargingSound);
 
         // 2. 같은 자리 바닥에 경고
         HitboxInfo hitboxInfo = new HitboxInfo
@@ -61,6 +63,7 @@ public class MeteorPattern : BossPattern
             damageType = DamageType.Burned 
         };
         aoeAttack.Execute(targetPos, hitboxInfo, dmg, ctx.targetMask);
+        SoundManager.Instance.PlaySFX(data.patternSound);
 
         BurnGroundSettings bgSettings = new BurnGroundSettings
         {

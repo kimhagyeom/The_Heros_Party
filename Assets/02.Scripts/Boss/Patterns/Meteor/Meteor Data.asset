@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 30
   atk_Range: 0
   countThis: 0
+  patternSound: {fileID: 8300000, guid: 2ada91f626de62741a6b5a918b458636, type: 3}
   meteorCount: 1
   impactRadius: 15
   Burn_Ground_Duration: 10

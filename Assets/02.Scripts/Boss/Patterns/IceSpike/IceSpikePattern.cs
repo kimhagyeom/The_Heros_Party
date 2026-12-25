@@ -126,6 +126,7 @@ public class IceSpikePattern : BossPattern
                 spikes.Add(Track(Instantiate(iceSpikePrefabs[i] , atkPos, Quaternion.identity))); // 패턴이 끊기면 같이 삭제
             DamageInfo dmg = new DamageInfo { damage = D.damage };
             aoeAttack.Execute(atkPos, hitbox , dmg, ctx.targetMask);
+            SoundManager.Instance.PlaySFX(data.patternSound);
             if (i == radii.Length - 1)
             {
                 lastPos = atkPos;

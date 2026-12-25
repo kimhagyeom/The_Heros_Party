@@ -11,6 +11,7 @@ public class PushPattern : BossPattern
         if (!ctx.target.TryGetComponent(out PlayerController player)) yield break;
 
         ctx.sendAnim(AnimHash.Push);
+        SoundManager.Instance.PlaySFX(data.patternSound);
         yield return new WaitForSeconds(D.warningTime);
 
         // 보스(기준점) → 플레이어 방향 = 가장 가까운 외곽 쪽

@@ -49,6 +49,7 @@ MonoBehaviour:
   tickInterval: 0.5
   fireFx: {fileID: 710003}
   areaVisual: {fileID: 200002}
+  burnSound: {fileID: 8300000, guid: 6fdd7d165a4c67344acbe5be5a2db357, type: 3}
 --- !u!1 &200001
 GameObject:
   m_ObjectHideFlags: 0

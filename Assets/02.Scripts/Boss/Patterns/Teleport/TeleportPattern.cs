@@ -90,6 +90,7 @@ public class TeleportPattern : BossPattern
         // 5. 나타나기 + 짧은 여유
         Vector3 effectPos = teleportPos + effectPosOffset; // 바닥에 붙지 않게 살짝 띄움
         GameObject teleportEffect = Instantiate(teleportPrefab,effectPos,Quaternion.identity);
+        SoundManager.Instance.PlaySFX(data.patternSound);
         Destroy(teleportEffect,0.5f);
         SetVisible(true);
 

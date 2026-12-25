@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 15
   atk_Range: 10
   countThis: 1
+  patternSound: {fileID: 8300000, guid: 2ada91f626de62741a6b5a918b458636, type: 3}
   Spike_Set_Count: 3
   Spike_interval: 0.1
   S_Spike_Radius: 5

@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 10
   atk_Range: 0
   countThis: 1
+  patternSound: {fileID: 8300000, guid: 2ada91f626de62741a6b5a918b458636, type: 3}
   lighting_Count: 24
   set_Count: 4
   target_Strike_Count: 1

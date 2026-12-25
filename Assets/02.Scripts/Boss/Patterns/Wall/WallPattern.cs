@@ -18,6 +18,7 @@ public class WallPattern : BossPattern
             if (i < D.Wall_Count - 1)
                 yield return new WaitForSeconds(D.Wall_Interval);
         }
+        SoundManager.Instance.PlaySFX(data.patternSound);
         // 마지막 벽이 사라질 때까지 대기
         yield return new WaitForSeconds(D.Wall_Move_Speed > 0f ? D.Wall_Move_Distance / D.Wall_Move_Speed : 0f);
     }

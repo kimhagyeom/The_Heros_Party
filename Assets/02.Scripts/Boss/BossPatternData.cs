@@ -11,6 +11,7 @@ public class BossPatternData : ScriptableObject
     public int damage;
     public float atk_Range;
     public bool countThis; // 공격 횟수 세기
+    public AudioClip patternSound;
 }
 
 

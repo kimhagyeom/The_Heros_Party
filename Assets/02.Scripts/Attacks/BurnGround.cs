@@ -21,6 +21,7 @@ public class BurnGround : MonoBehaviour
     [Header("Visual")]
     [SerializeField] private ParticleSystem fireFx;   // 불꽃 파티클 (루트)
     [SerializeField] private Transform areaVisual;
+    [SerializeField] private AudioClip burnSound;
     private BurnGroundSettings settings;
     private float elapsed;
     private float stayTime = 0f;
@@ -49,6 +50,7 @@ public class BurnGround : MonoBehaviour
                     damageType = settings.damageType
                 };
                 hits[0].TakeDamage(dmg_info);
+                SoundManager.Instance.PlaySFX(burnSound);
             }
         }
         else stayTime = 0f;

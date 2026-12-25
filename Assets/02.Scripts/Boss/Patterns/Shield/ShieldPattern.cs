@@ -19,6 +19,7 @@ public class ShieldPattern : BossPattern
     {
         health = ctx.bossHealth;
         ctx.sendAnim(AnimHash.Shield);
+        SoundManager.Instance.PlaySFX(data.patternSound);
 
         // 보호막 켜기
         health.SetShield(D.activation_Count);

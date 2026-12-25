@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 10
   atk_Range: 15
   countThis: 1
+  patternSound: {fileID: 8300000, guid: 9637f35ad7ff1fb4b8950b2ca94d96a5, type: 3}
   Missile_Count: 3
   Missile_Speed: 35
   Missile_Interval: 0.08

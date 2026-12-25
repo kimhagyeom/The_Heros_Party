@@ -18,6 +18,8 @@ MonoBehaviour:
   warningTime: 0
   damage: 0
   atk_Range: 0
+  countThis: 0
+  patternSound: {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
   trigger_HP1: 0.4
   trigger_HP2: 0.2
   activation_Count: 100

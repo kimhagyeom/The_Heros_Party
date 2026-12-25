@@ -18,6 +18,8 @@ MonoBehaviour:
   warningTime: 4
   damage: 0
   atk_Range: 0
+  countThis: 0
+  patternSound: {fileID: 8300000, guid: 9637f35ad7ff1fb4b8950b2ca94d96a5, type: 3}
   Wall_Count: 5
   Wall_Move_Speed: 4
   Wall_Move_Distance: 30

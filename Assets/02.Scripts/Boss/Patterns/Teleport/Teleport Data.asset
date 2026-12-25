@@ -17,6 +17,9 @@ MonoBehaviour:
   cooldown: 0
   warningTime: 0
   damage: 0
+  atk_Range: 0
+  countThis: 0
+  patternSound: {fileID: 8300000, guid: 2ada91f626de62741a6b5a918b458636, type: 3}
   triggerDistance: 8
   minDistance: 3
   maxDistance: 5

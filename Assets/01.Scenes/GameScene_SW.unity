@@ -169,6 +169,7 @@ MonoBehaviour:
   spawnHight: {x: 0, y: 10, z: 0}
   burnground_Damage: 6
   landHeight: 3.5
+  chargingSound: {fileID: 8300000, guid: b58f501d36ed180469e19a4da3d1e2d5, type: 3}
   chargePrefab: {fileID: 710001, guid: cdf9e4b0715d43ad8394778b3841f46d, type: 3}
 --- !u!1 &54361728
 GameObject:

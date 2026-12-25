@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class BossPattern : MonoBehaviour
@@ -116,7 +117,7 @@ public abstract class BossPattern : MonoBehaviour
     IEnumerator Wrapper(BossContext ctx)
     {
         yield return Execute(ctx);
-
+    
         routine = null;
         tracked.Clear();          // 정상 종료: 지우지 않고 목록만 비움
         IsRunning = false;
