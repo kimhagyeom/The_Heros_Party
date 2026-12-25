@@ -41,6 +41,10 @@ public class PlayerAttack : MonoBehaviour
     private bool isAtk = false;
     public bool IsAttacking => isAtk;
 
+    [Header("Sound Clip")]
+    [SerializeField] private AudioClip[] Player_Attack;
+    
+
     void Awake()
     {
         InitWeapons(mainWeaponOriginal, subWeaponOriginal);
@@ -182,7 +186,6 @@ public class PlayerAttack : MonoBehaviour
         {
             if (playerController.IsDashing)
             {
-                // 추후 대시 애니메이션 추가
                 CancelAttack();
                 break;
             }
@@ -305,6 +308,8 @@ public class PlayerAttack : MonoBehaviour
     {
         if (animator == null) return;
         int stateHash = Animator.StringToHash($"Player_Attack{step + 1}");
+        // PlayAttackAnimation 안, SpawnSwingEffect(step) 옆
+        SoundManager.Instance.PlaySFX(Player_Attack[step]);
         // 공격 이펙트
         SpawnSwingEffect(step);
         if (animator.HasState(0, stateHash))

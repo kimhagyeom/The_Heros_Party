@@ -25,6 +25,10 @@ public class SkillExecutor : MonoBehaviour
     [SerializeField] private BuffData fevorData;
     private BuffController buffController;
     private bool fevorPending;
+    [Header("Sound Clips")]
+    [SerializeField] private AudioClip spin_Attack;
+    [SerializeField] private AudioClip flash_Attack;
+    [SerializeField] private AudioClip throw_Attack;
 
     void Awake()
     {
@@ -148,6 +152,7 @@ public class SkillExecutor : MonoBehaviour
     // 일섬?: 대상까지의 경로에 있는 적과 대상을 한 번에 베고 대상의 뒤로 순간이동
     void TargetSlash(PlayerController player, SkillData data, Enemy target, float rate = 1f)
     {
+        SoundManager.Instance.PlaySFX(flash_Attack);
         Transform owner = player.transform;
         Vector3 toTarget = target.transform.position - owner.position;
         toTarget.y = 0f;
@@ -197,6 +202,7 @@ public class SkillExecutor : MonoBehaviour
     IEnumerator ShadowSlashRoutine(PlayerController player, SkillData data,
                                Vector3 startPos, Quaternion startRot, float pathLength)
     {
+        SoundManager.Instance.PlaySFX(flash_Attack);
         yield return new WaitForSeconds(data.skillExtra.shadowAtkdelay);
 
         // A 자리, 그때 방향으로 기준점 옮기기
@@ -237,6 +243,7 @@ public class SkillExecutor : MonoBehaviour
     // 단검 쇄도: 바라보는 방향 기준으로 확산각 안에 투사체를 고르게 퍼뜨려 발사
     void FireProjectiles(PlayerController player, SkillData data)
     {
+        SoundManager.Instance.PlaySFX(throw_Attack);
         Debug.Log($"AimDirection: {player.AimDirection}");
         if (data.projectilePrefab == null)
         {
@@ -305,6 +312,7 @@ public class SkillExecutor : MonoBehaviour
     IEnumerator MeleeSectorRoutine(PlayerController player, SkillData data)
     {
         HashSet<IDamageable> hitTargets = new HashSet<IDamageable>();
+        SoundManager.Instance.PlaySFX(spin_Attack);
         float elapsed = 0f;
         if (data.skillExtra.clearProjectiles)
         {

@@ -41,6 +41,8 @@ public class PlayerController : MonoBehaviour
     private Coroutine knockbackRoutine;
 
     float stunUntil;
+    [Header("Sound Clip")]
+    [SerializeField] private AudioClip Player_Dash;
 
     // 플레이어 행동 상태 / 공격이나 스킬을 시작할 수 있는지 판단할 때 IsBusy 하나만 보면 되도록 모아둠/
     // 새 행동(스킬 등)이 생기면 IsBusy에 추가!!
@@ -205,6 +207,7 @@ public class PlayerController : MonoBehaviour
         stats.currentStamina = Mathf.Clamp(stats.currentStamina, 0, stats.maxStamina);
 
         animator.SetTrigger(AnimHash.Dash);
+        SoundManager.Instance.PlaySFX(Player_Dash);
         // 대시 이펙트
         Instantiate(dashEffectPrefab, dashEffectPos.position, Quaternion.identity);
         StartCoroutine(DashRoutine());

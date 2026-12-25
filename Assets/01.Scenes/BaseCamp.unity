@@ -773,7 +773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a1f14fc48343dd4c99aeec3cd5bba95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseCampPortal
-  mainScene: GameScene_HG
+  mainScene: GameScene_SW
 --- !u!23 &155216745
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4940,6 +4940,10 @@ MonoBehaviour:
   playerController: {fileID: 756309399}
   dpmTracker: {fileID: 756309397}
   weaponPivot: {fileID: 1595809368}
+  Player_Attack:
+  - {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
+  - {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
+  - {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
 --- !u!114 &756309399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4983,6 +4987,7 @@ MonoBehaviour:
     currentInfection: 0
   isDash: 0
   facingSign: 0
+  Player_Dash: {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
 --- !u!143 &756309400
 CharacterController:
   m_ObjectHideFlags: 0
