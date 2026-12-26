@@ -13,11 +13,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Vector3 damageTextOffset = new Vector3(0, 2f, 0);
     [SerializeField] private float stackSpacing = 0.8f; // 한 칸 높이
     [SerializeField] private float stackDelay = 0.15f;
+    [SerializeField] private Vector3 markerOffset; // 타겟 마커 위치 조절 (적마다 다르게)
     private int lastTextFrame = -1; // 마지막으로 숫자를 띄운 프레임 번호
     private int stackCount = 0;     // 그 프레임에서 몇 번째 숫자인지
 
     public EnemyData Data => enemyData;
     public bool IsDead => health.IsDead;
+    public Vector3 MarkerOffset => markerOffset;
 
     void Awake()
     {

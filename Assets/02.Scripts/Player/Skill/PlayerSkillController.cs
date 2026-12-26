@@ -44,6 +44,7 @@ public class PlayerSkillController : MonoBehaviour
     [SerializeField] private Material telegraphMaterial;
     [Header("대상 지정")]
     [SerializeField] private float hoverRadius = 1.2f; // 커서에서 이 반경 안에 있는 적만 대상으로 잡음
+    [SerializeField] private float targetRadius = 0.6f; // 커서로 적을 잡는 굵기
 
     private PlayerController playerController;
     private PlayerAttack playerAtk;
@@ -206,6 +207,17 @@ public class PlayerSkillController : MonoBehaviour
             }
         }
     }
+    // 커서가 가리키는 적
+    public Enemy FindCursorTarget() => skillExecutor.FindBestEnemy(playerController, targetRadius);
+    // 대상 지정 스킬(일섬)을 장착했는지?
+    public bool HasTargetSkill()
+    {
+        foreach (SkillSlot slot in slots)
+        {
+            if (!slot.IsEmpty && slot.data.has_Target) return true;
+        }
+        return false;
+    }
 
     public bool TryUseSkill(int index)
     {
@@ -234,7 +246,7 @@ public class PlayerSkillController : MonoBehaviour
         {
             //target = skillExecutor.FindTargetInRange(playerController, slot.data, hoverRadius);
             //감지 범위 미설정 추후 수정 예정
-            target = skillExecutor.FindBestEnemy(playerController, 0.6f);
+            target = FindCursorTarget();
             if (target == null)
             {
                 Debug.Log($"[{slot.data.skill_Name}] 커서 근처 사거리 안에 대상 없음");
