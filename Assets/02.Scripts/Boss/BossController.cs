@@ -45,6 +45,7 @@ public class BossController : Enemy
     int lastTrigger = AnimHash.Idle;           // 마지막으로 보낸 트리거
 
     Transform spriteVisual;
+    [SerializeField] private DialogueData bossDialogue;
 
     public void RequestStun(float duration, float multiplier)
     {
@@ -364,7 +365,8 @@ public class BossController : Enemy
     protected override void Die()
     {
         EnemyRegistry.Instance.Unregister(this);
-        Destroy(gameObject, deathTime);
+        //Destroy(gameObject, deathTime);
+
     }
 
     void SendAnim(int trigger)

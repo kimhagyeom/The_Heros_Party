@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 934421c846d2df54b830ff59cb729614, type: 3}
+  m_Name: BossDialogue_Outro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueLine:
+  - characterName: "\uC544\uB974\uB9C8"
+    dialogueLines: "\u201C\uB9AC\uC5D8! \uC815\uC2E0\uC774 \uB4E4\uC5B4?\u201D"
+    characterSprite: {fileID: 21300000, guid: db0ac04d71bbda443b57c532004d1130, type: 3}
+    cameraKey: 2
+  - characterName: "\uB9AC\uC5D8"
+    dialogueLines: "\u201C\uC73C\uC73C\u2026 \uC544\uB974\uB9C8\u2026 \uC5B8\uB2C8?\u201D"
+    characterSprite: {fileID: 21300000, guid: 93ee709b87193d64199bddc53d5973fd, type: 3}
+    cameraKey: 1
+  - characterName: "\uC544\uB974\uB9C8"
+    dialogueLines: "\u201C\uB2E4\uD589\uC774\uC57C\u2026! \uC774\uC81C \uC815\uC2E0
+      \uCC28\uB9B0 \uAC70\uC57C?\u201D"
+    characterSprite: {fileID: 21300000, guid: d971d5156acd21648abae500f4200130, type: 3}
+    cameraKey: 1
+  - characterName: "\uC544\uB974\uB9C8"
+    dialogueLines: "\u201C\uB3C4\uB300\uCCB4 \uC6A9\uC0AC\uD589\uC5D0\uC11C \uBB34\uC2A8
+      \uC77C\uC774 \uC788\uC5C8\uB358 \uAC70\uC57C?\u201D"
+    characterSprite: {fileID: 21300000, guid: f693a6761a099d841842078cb4cc5c2a, type: 3}
+    cameraKey: 2
+  - characterName: "\uB9AC\uC5D8"
+    dialogueLines: "\u201C\uC774\uC57C\uAE30\uAC00 \uAE38\uC5B4\u2026 \uC77C\uB2E8
+      \uB3CC\uC544\uAC00\uC11C \uC774\uC57C\uAE30\uD560\uAE4C\u2026?\u201D "
+    characterSprite: {fileID: 21300000, guid: 93ee709b87193d64199bddc53d5973fd, type: 3}
+    cameraKey: 1

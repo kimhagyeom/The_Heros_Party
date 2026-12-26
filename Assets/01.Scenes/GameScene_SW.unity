@@ -2426,6 +2426,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &314581352
 Transform:
   m_ObjectHideFlags: 0
@@ -4143,6 +4144,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &564601331
 Transform:
   m_ObjectHideFlags: 0
@@ -5488,7 +5490,7 @@ MonoBehaviour:
   fevorData: {fileID: 11400000, guid: 97962d6c986247b4b9d3caaccfd53340, type: 2}
   spin_Attack: {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
   flash_Attack: {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
-  throw_Attack: {fileID: 8300000, guid: 9fa993a7a33f56a4fa5805045474257f, type: 3}
+  throw_Attack: {fileID: 8300000, guid: 29d3d703ee3a9e44a85899cb4e08d7a9, type: 3}
 --- !u!114 &756309396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5515,6 +5517,7 @@ MonoBehaviour:
   telegraphLingerTime: 0
   telegraphMaterial: {fileID: 0}
   hoverRadius: 1.2
+  targetRadius: 0.6
 --- !u!114 &756309397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5730,6 +5733,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &772306097
 Transform:
   m_ObjectHideFlags: 0
@@ -5844,6 +5848,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!1001 &805081554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9509,6 +9514,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   dialoguePanel: {fileID: 1248363829145655402}
   player: {fileID: 756309392}
+  cameraPoints:
+  - key: 2
+    point: {fileID: 756309401}
+  - key: 1
+    point: {fileID: 1506927869}
 --- !u!4 &1293124838
 Transform:
   m_ObjectHideFlags: 0
@@ -9979,6 +9989,7 @@ MonoBehaviour:
   - {fileID: 9000000003}
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &1374857832
 Transform:
   m_ObjectHideFlags: 0
@@ -11025,6 +11036,7 @@ MonoBehaviour:
   damageTextOffset: {x: 0, y: 8, z: 0}
   stackSpacing: 0.8
   stackDelay: 0.15
+  markerOffset: {x: 0, y: 0, z: 0}
   phases:
   - hpRatio: 1
     patterns:
@@ -11051,6 +11063,7 @@ MonoBehaviour:
   stunEffectPrefab: {fileID: 6944478496352457897, guid: ac27b03f807d47169e20c9de491ec012, type: 3}
   recoverTime: 0.7
   deathTime: 3
+  bossDialogue: {fileID: 0}
 --- !u!114 &1506927872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11568,6 +11581,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &1550437906
 Transform:
   m_ObjectHideFlags: 0
@@ -14322,6 +14336,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 1506927870}
   bossDialogue: {fileID: 11400000, guid: e2d95ac0352d74584bdbfea4ef61d220, type: 2}
+  bossOutroDialogue: {fileID: 11400000, guid: b3b3672e35f235746b6801bfe702d4c7, type: 2}
 --- !u!4 &1941100882
 Transform:
   m_ObjectHideFlags: 0
@@ -14868,6 +14883,7 @@ MonoBehaviour:
   sideExits: []
   boss: {fileID: 0}
   bossDialogue: {fileID: 0}
+  bossOutroDialogue: {fileID: 0}
 --- !u!4 &2077626096
 Transform:
   m_ObjectHideFlags: 0
@@ -15812,9 +15828,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialoguePanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5478154323176466923, guid: 9f92d8f20a3b04a4fbaf22bb58e7f4a0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5478154323176466923, guid: 9f92d8f20a3b04a4fbaf22bb58e7f4a0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5478154323176466923, guid: 9f92d8f20a3b04a4fbaf22bb58e7f4a0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -522.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5478154323176466923, guid: 9f92d8f20a3b04a4fbaf22bb58e7f4a0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6055934918742588441, guid: 9f92d8f20a3b04a4fbaf22bb58e7f4a0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
