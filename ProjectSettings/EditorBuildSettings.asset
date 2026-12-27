@@ -12,15 +12,18 @@ EditorBuildSettings:
     path: Assets/01.Scenes/BaseCamp.unity
     guid: 756f4ccb1cc9cb849a0cab7fe072dd56
   - enabled: 1
+    path: Assets/01.Scenes/DemoScene.unity
+    guid: 40d9e4a57138d15439e2ab6cc4aa1ab1
+  - enabled: 0
     path: Assets/01.Scenes/GameScene_HG.unity
     guid: 742ffc175382f91449c9f2236773e76c
-  - enabled: 1
+  - enabled: 0
     path: Assets/01.Scenes/GameScene_Dev1221.unity
     guid: c6599e264d34a1b49b9bfc73bdbc401e
-  - enabled: 1
+  - enabled: 0
     path: Assets/01.Scenes/GameScene_SW.unity
     guid: ac122391b21805e4681465b42aa6f848
-  - enabled: 1
+  - enabled: 0
     path: Assets/01.Scenes/GameScene_Dev1223.unity
     guid: d89313523c76fbf49bdac15fe5f1fbfa
   m_configObjects:

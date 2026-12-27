@@ -13,6 +13,7 @@ public class Room : MonoBehaviour
     [Header("도착 위치")]
     [SerializeField] private Transform arrivalPoint;
     [SerializeField] private InteractableObject clearObj;
+    [SerializeField] private InteractableObject[] extraClearObjs; //구슬이 더 나오는 방 (강화 맵)
     [Header("클리어 조건")]
     [SerializeField] public RoomType roomType;
 
@@ -40,6 +41,9 @@ public class Room : MonoBehaviour
     {
         if (clearObj != null)
             clearObj.gameObject.SetActive(false);
+
+        foreach (InteractableObject obj in extraClearObjs)
+            obj.gameObject.SetActive(false);
     }
     
     public void StartCombat()
@@ -115,6 +119,9 @@ public class Room : MonoBehaviour
 
         if(clearObj != null) 
             clearObj.gameObject.SetActive(true);
+
+        foreach (InteractableObject obj in extraClearObjs)
+            obj.gameObject.SetActive(true);
 
         if(roomExit == null) 
         {

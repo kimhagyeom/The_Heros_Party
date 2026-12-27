@@ -356,7 +356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a1f14fc48343dd4c99aeec3cd5bba95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseCampPortal
-  mainScene: GameScene_HG
+  mainScene: DemoScene
 --- !u!1 &126673330
 GameObject:
   m_ObjectHideFlags: 0
@@ -1922,6 +1922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Equipment
   promptUI: {fileID: 0}
   promptText: Press!
+  useMarker: 0
   isOneTime: 0
 --- !u!1 &349490258
 GameObject:
@@ -3766,7 +3767,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 756309391}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f8a33cef61c94608b4dc31e1c971434, type: 3}
   m_Name: 
@@ -12965,6 +12966,10 @@ PrefabInstance:
     - target: {fileID: 8212396656200072739, guid: 9eeaa69d7554d8d4ba72c1da137dabc7, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297452235015702468, guid: 9eeaa69d7554d8d4ba72c1da137dabc7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -921
       objectReference: {fileID: 0}
     - target: {fileID: 8526169449478043470, guid: 9eeaa69d7554d8d4ba72c1da137dabc7, type: 3}
       propertyPath: m_RaycastTarget
