@@ -2376,6 +2376,7 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   roomExit: {fileID: 233970467}
   sideExits: []
   boss: {fileID: 0}
@@ -5845,6 +5846,7 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   roomExit: {fileID: 1659382890}
   sideExits: []
   boss: {fileID: 0}
@@ -5960,6 +5962,23 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
     position: {x: 7, y: 7, z: 0}
     delay: 0
+    wave: 0
+  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    position: {x: 7, y: 7, z: 0}
+    delay: 0
+    wave: 0
+  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    position: {x: 7, y: 7, z: 0}
+    delay: 0
+    wave: 1
+  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    position: {x: 7, y: 7, z: 0}
+    delay: 0
+    wave: 1
+  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    position: {x: 7, y: 7, z: 0}
+    delay: 0
+    wave: 1
   roomExit: {fileID: 2037634487}
   sideExits: []
   boss: {fileID: 0}
@@ -8371,12 +8390,15 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: 8c0df37a8868241c9a45464123bb8d05, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   - enemyPrefab: {fileID: 1994828562325376701, guid: 4e7541c36a652402cb33c32800a46f61, type: 3}
     position: {x: 4, y: 0, z: 0}
     delay: 0
+    wave: 0
   - enemyPrefab: {fileID: 1994828562325376701, guid: eab29f1397bd748f2a696c09222e5e39, type: 3}
     position: {x: 8, y: 0, z: 0}
     delay: 0
+    wave: 0
 --- !u!4 &1064642841
 Transform:
   m_ObjectHideFlags: 0
@@ -10596,12 +10618,15 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   - enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   roomExit: {fileID: 1100118388}
   sideExits:
   - {fileID: 9000000003}
@@ -15173,6 +15198,7 @@ MonoBehaviour:
   - enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
     position: {x: 0, y: 0, z: 0}
     delay: 0
+    wave: 0
   roomExit: {fileID: 69374079}
   sideExits: []
   boss: {fileID: 0}

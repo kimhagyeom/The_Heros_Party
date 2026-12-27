@@ -8,6 +8,8 @@ public class SpawnEntry
     public Vector3 position;
     [Tooltip("이전 스폰 이후 이 적이 스폰되기까지 대기 시간(초)")]
     public float delay;
+    [Tooltip("몇 번째 웨이브에 나올지 (0부터)")]
+    public int wave;
 }
 public enum RoomType
 {
