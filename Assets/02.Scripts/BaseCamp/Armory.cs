@@ -25,7 +25,7 @@ public class Armory : MonoBehaviour
     {
         if (!isPlayerNear) return;
 
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.fKey.wasPressedThisFrame)
         {
             roomExit.DisableFog();
             bool isOpen = equipPanel.activeSelf;

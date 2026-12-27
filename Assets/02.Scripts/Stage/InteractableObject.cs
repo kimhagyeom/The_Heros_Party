@@ -4,29 +4,31 @@ using UnityEngine.InputSystem;
 public abstract class InteractableObject : MonoBehaviour
 {
     [SerializeField] private PromptUI promptUI;
-    [SerializeField] private string promptText; 
+    [SerializeField] private string promptText;
     [SerializeField] private bool isOneTime;
     protected Health playerHealth;
     private bool isPlayerInRange = false;
     private bool isUsed = false;
+    private bool hasInteracted = false;   // 한 번이라도 눌렀는지
 
     void Start()
     {
-        if(promptUI != null)
-        {
-            HidePrompt();
-        }
+        ShowPrompt();   // 처음엔 공통으로 떠 있음
     }
+
     private void Update()
     {
         if (PausedPanel.IsPaused) return;
-        if(!isPlayerInRange) return;
-        if(isOneTime && isUsed) return;
+        if (!isPlayerInRange) return;
+        if (isOneTime && isUsed) return;
+
         if (Keyboard.current.fKey.wasPressedThisFrame)
         {
-            if(isOneTime) isUsed = true;
             Interact();
-            HidePrompt();
+            hasInteracted = true;
+            HidePrompt();               // 누르면 일단 무조건 사라짐
+
+            if (isOneTime) isUsed = true;   // 일회용은 다시는 안 뜨게
         }
     }
 
@@ -34,35 +36,34 @@ public abstract class InteractableObject : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         playerHealth = other.GetComponentInParent<Health>();
-        
-        if(isOneTime && isUsed) return; 
-        ShowPrompt();
-        Debug.Log("ontirggerenter");
+        isPlayerInRange = true;
+
+        // 한 번 누른 뒤에는 가까이 오면 다시 보이기 (일회용으로 이미 쓴 건 제외)
+        if (hasInteracted && !(isOneTime && isUsed))
+            ShowPrompt();
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if(!other.CompareTag("Player")) return;
-
+        if (!other.CompareTag("Player")) return;
         playerHealth = null;
+        isPlayerInRange = false;
 
-        HidePrompt();
+        // 한 번 누른 뒤에는 멀어지면 사라지기
+        if (hasInteracted)
+            HidePrompt();
     }
 
     private void ShowPrompt()
     {
-        // 문구 넣고 켜기
-        promptUI.promptText.text = promptText;
-        isPlayerInRange = true;
-        promptUI.gameObject.SetActive(isPlayerInRange);
-        Debug.Log("showshowho");
+        if (promptUI == null) return;
+        promptUI.gameObject.SetActive(true);
     }
 
     private void HidePrompt()
     {
-        // 끄기
-        isPlayerInRange = false;
-        promptUI.gameObject.SetActive(isPlayerInRange);
+        if (promptUI == null) return;
+        promptUI.gameObject.SetActive(false);
     }
 
     protected abstract void Interact();
