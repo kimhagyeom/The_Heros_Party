@@ -17,7 +17,7 @@ MonoBehaviour:
   base_Skill_ID: 0
   atk_Type: 0
   has_Target: 0
-  icon: {fileID: 1353180748540979296, guid: 1418a5484c796dc45ba7ea6b840510fc, type: 3}
+  icon: {fileID: 21300000, guid: 1401238cf9b56b94b87ad118f313b513, type: 3}
   dmg_Rate: 10
   cooldown: 3
   max_Stacks: 3
@@ -47,3 +47,4 @@ MonoBehaviour:
     shadowAtkdelay: 0
   projectilePrefab: {fileID: 0}
   effectPrefab: {fileID: 8617922408459803972, guid: aa11cfcb78c580840948c14398695852, type: 3}
+  slashLinePrefab: {fileID: 0}

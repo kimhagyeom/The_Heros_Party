@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 public class Armory : MonoBehaviour
 {
     [SerializeField] private GameObject equipPanel;
+    [SerializeField] private RoomExit roomExit;
+     
+    
 
     private bool isPlayerNear = false;
 
@@ -24,6 +27,7 @@ public class Armory : MonoBehaviour
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
+            roomExit.DisableFog();
             bool isOpen = equipPanel.activeSelf;
             equipPanel.SetActive(!isOpen);
         }
