@@ -4,16 +4,16 @@ using UnityEngine.InputSystem;
 public abstract class InteractableObject : MonoBehaviour
 {
     [SerializeField] private PromptUI promptUI;
-    [SerializeField] private string promptText;
+    [SerializeField] private string promptText; //F 옆에 뜨는 문구
+    [SerializeField] private bool useMarker;    //멀리 있을 때 마커 표시
     [SerializeField] private bool isOneTime;
     protected Health playerHealth;
     private bool isPlayerInRange = false;
     private bool isUsed = false;
-    private bool hasInteracted = false;   // 한 번이라도 눌렀는지
 
     void Start()
     {
-        ShowPrompt();   // 처음엔 공통으로 떠 있음
+        UpdatePrompt();
     }
 
     private void Update()
@@ -25,10 +25,8 @@ public abstract class InteractableObject : MonoBehaviour
         if (Keyboard.current.fKey.wasPressedThisFrame)
         {
             Interact();
-            hasInteracted = true;
-            HidePrompt();               // 누르면 일단 무조건 사라짐
-
-            if (isOneTime) isUsed = true;   // 일회용은 다시는 안 뜨게
+            isUsed = true;
+            if (promptUI != null) promptUI.Hide(); // 누르면 일단 무조건 사라짐
         }
     }
 
@@ -37,10 +35,7 @@ public abstract class InteractableObject : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         playerHealth = other.GetComponentInParent<Health>();
         isPlayerInRange = true;
-
-        // 한 번 누른 뒤에는 가까이 오면 다시 보이기 (일회용으로 이미 쓴 건 제외)
-        if (hasInteracted && !(isOneTime && isUsed))
-            ShowPrompt();
+        UpdatePrompt();
     }
 
     private void OnTriggerExit(Collider other)
@@ -48,22 +43,18 @@ public abstract class InteractableObject : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         playerHealth = null;
         isPlayerInRange = false;
-
-        // 한 번 누른 뒤에는 멀어지면 사라지기
-        if (hasInteracted)
-            HidePrompt();
+        UpdatePrompt();
     }
 
-    private void ShowPrompt()
+    // 가까우면 F와 문구, 멀면 마커 (일회용으로 이미 쓴 건 숨김)
+    private void UpdatePrompt()
     {
         if (promptUI == null) return;
-        promptUI.gameObject.SetActive(true);
-    }
 
-    private void HidePrompt()
-    {
-        if (promptUI == null) return;
-        promptUI.gameObject.SetActive(false);
+        if (isOneTime && isUsed) promptUI.Hide();
+        else if (isPlayerInRange) promptUI.ShowKey(promptText);
+        else if (useMarker) promptUI.ShowMarker();
+        else promptUI.Hide();
     }
 
     protected abstract void Interact();

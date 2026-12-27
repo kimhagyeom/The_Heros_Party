@@ -130,8 +130,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2137d90adb3b1434d8092fb23205fd50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClearObject
-  promptUI: {fileID: 0}
-  promptText: Press!
+  promptUI: {fileID: 4204312703068956239}
+  promptText: "\uAC15\uD654 \uC120\uD0DD"
+  useMarker: 0
   isOneTime: 1
 --- !u!136 &-6600818060483146094
 CapsuleCollider:
@@ -213,6 +214,18 @@ PrefabInstance:
       value: 12.5
       objectReference: {fileID: 0}
     - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -246,7 +259,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.24
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -265,6 +278,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
+--- !u!114 &4204312703068956239 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2586063878811247753, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}
+  m_PrefabInstance: {fileID: 1854132045858800326}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa0bc7da65ace74394146534b7d1f04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PromptUI
 --- !u!224 &5440569269345840513 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5925606440073359175, guid: e9097cc24f7d7ac4c842a4a8bead50b9, type: 3}

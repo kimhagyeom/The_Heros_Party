@@ -2764,7 +2764,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealFountain
   promptUI: {fileID: 1537288087}
-  promptText: Press
+  promptText: "\uCCB4\uB825 \uD68C\uBCF5"
+  useMarker: 1
   isOneTime: 1
   healEffect: {fileID: 8513560353204255378, guid: 5fae3175216f742af858ed3ec6b60a4c, type: 3}
   healAmount: 30
