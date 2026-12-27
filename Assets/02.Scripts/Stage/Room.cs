@@ -1,16 +1,5 @@
-using System;
 using UnityEngine;
 
-[System.Serializable]
-public class SpawnEntry
-{
-    public Enemy enemyPrefab;
-    public Vector3 position;
-    [Tooltip("이전 스폰 이후 이 적이 스폰되기까지 대기 시간(초)")]
-    public float delay;
-    [Tooltip("몇 번째 웨이브에 나올지 (0부터)")]
-    public int wave;
-}
 public enum RoomType
 {
     Enemies,
@@ -39,7 +28,13 @@ public class Room : MonoBehaviour
 
     public bool isCleared {get; private set;}
     public Vector3 ArrivalPosition => arrivalPoint != null ? arrivalPoint.position : transform.position;
-    public event Action<Room> OnRoomCleared;
+
+    private SpawnZone[] zones; // 방의 자식으로 둔 구역들
+
+    void Awake()
+    {
+        zones = GetComponentsInChildren<SpawnZone>();
+    }
 
     void Start()
     {
@@ -54,13 +49,16 @@ public class Room : MonoBehaviour
         {
             Debug.Log("RoomExit is null");
         }
-        // else
-        // {
-        //     roomExit.gameObject.SetActive(false);
-        // }
         switch (roomType)
         {
             case RoomType.Enemies : 
+                // 구역이 있으면 플레이어가 구역에 들어갈 때 스폰
+                if (zones.Length > 0)
+                {
+                    foreach (SpawnZone zone in zones)
+                        zone.Activate(OnZoneCleared);
+                    return;
+                }
                 if(spawnEntries == null || spawnEntries.Length == 0)
                 {
                     Debug.LogWarning("SpawnEntry가 비어있음", this);
@@ -91,12 +89,19 @@ public class Room : MonoBehaviour
                 break;
         }
     }
+    // 모든 구역을 정리하면 방 클리어
+    private void OnZoneCleared()
+    {
+        foreach (SpawnZone zone in zones)
+            if (!zone.IsCleared) return;
+
+        ClearRoom();
+    }
     public void ClearRoom()
     {
         if(isCleared) return;
         Debug.Log("Cleared",this);
         isCleared = true;
-        OnRoomCleared?.Invoke(this);
 
         // 보스방 클리어 = 던전 클리어
         if (roomType == RoomType.Boss)
@@ -105,7 +110,6 @@ public class Room : MonoBehaviour
             return;
         }
 
-        //UpgradeSelector.Instance.ShowUpgradeOptions();
         foreach (RoomExit exit in sideExits)
             exit.DisableFog();
 
@@ -134,6 +138,8 @@ public class Room : MonoBehaviour
     public void ResetRoom()
     {
         isCleared = false;
+        foreach (SpawnZone zone in zones)
+            zone.ResetZone();
         if (roomExit != null) roomExit.EnableFog();
         foreach(RoomExit exit in sideExits)
             exit.EnableFog();
@@ -141,12 +147,8 @@ public class Room : MonoBehaviour
     private void OnDrawGizmos()
     {
         if (spawnEntries == null) return;
- 
+
         foreach (SpawnEntry entry in spawnEntries)
-        {
-            if (entry == null) continue;
-            Gizmos.color = entry.enemyPrefab != null ? Color.red : Color.gray;
-            Gizmos.DrawWireSphere(transform.TransformPoint(entry.position), 5f);
-        }
+            entry.DrawGizmo(transform);
     }
 }

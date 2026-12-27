@@ -2373,9 +2373,11 @@ MonoBehaviour:
   clearObj: {fileID: 1665935227}
   roomType: 0
   spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
+    radius: 0
   roomExit: {fileID: 233970467}
   sideExits: []
   boss: {fileID: 0}
@@ -5842,9 +5844,11 @@ MonoBehaviour:
   clearObj: {fileID: 715912212}
   roomType: 0
   spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
+    radius: 0
   roomExit: {fileID: 1659382890}
   sideExits: []
   boss: {fileID: 0}
@@ -5957,9 +5961,16 @@ MonoBehaviour:
   clearObj: {fileID: 1240846391}
   roomType: 0
   spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
-    position: {x: 7, y: 7, z: 0}
-    delay: 0
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    count: 5
+    position: {x: -15, y: 7, z: 0}
+    radius: 17
+  - wave: 1
+    enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
+    count: 5
+    position: {x: 19.8, y: 7, z: 0}
+    radius: 17
   roomExit: {fileID: 2037634487}
   sideExits: []
   boss: {fileID: 0}
@@ -8365,18 +8376,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f2a2324cf07c074e85bae04bd28eedd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  spawnEffect: {fileID: 0}
-  spawnEffectDelay: 0.8
-  spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 8c0df37a8868241c9a45464123bb8d05, type: 3}
-    position: {x: 0, y: 0, z: 0}
-    delay: 0
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 4e7541c36a652402cb33c32800a46f61, type: 3}
-    position: {x: 4, y: 0, z: 0}
-    delay: 0
-  - enemyPrefab: {fileID: 1994828562325376701, guid: eab29f1397bd748f2a696c09222e5e39, type: 3}
-    position: {x: 8, y: 0, z: 0}
-    delay: 0
+  spawnEffect: {fileID: 1740363169789791185, guid: 00e08a1abd5b17c4d8a72290703d9429, type: 3}
+  spawnEffectDelay: 0.2
+  spawnInterval: 0.3
+  startDelay: 1
+  waveDelay: 1.5
 --- !u!4 &1064642841
 Transform:
   m_ObjectHideFlags: 0
@@ -10593,15 +10597,21 @@ MonoBehaviour:
   clearObj: {fileID: 1676822687}
   roomType: 0
   spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: 22735d4cd48ede34f9733ce2bcc51a53, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
+    radius: 0
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
-  - enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+    radius: 0
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: a3ee62ba2c4b1394f993682ed766aec8, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
+    radius: 0
   roomExit: {fileID: 1100118388}
   sideExits:
   - {fileID: 9000000003}
@@ -15170,9 +15180,11 @@ MonoBehaviour:
   clearObj: {fileID: 854469585}
   roomType: 0
   spawnEntries:
-  - enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
+  - wave: 0
+    enemyPrefab: {fileID: 1994828562325376701, guid: 62e8ca189e7e5c34197723b99dded83d, type: 3}
+    count: 1
     position: {x: 0, y: 0, z: 0}
-    delay: 0
+    radius: 0
   roomExit: {fileID: 69374079}
   sideExits: []
   boss: {fileID: 0}
