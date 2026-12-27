@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
+using WitchGardenDemo;
 
 public class DialoguePanel : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class DialoguePanel : MonoBehaviour
     [SerializeField] private Image characterIcon;
     private DialogueData dialogueData;
     private int index;
+    public event Action<DialogueLine> OnLineShown;
     private Action onEnd;
 
     public void Play(DialogueData data,  Action onEnd)
@@ -27,11 +29,18 @@ public class DialoguePanel : MonoBehaviour
     private void ShowLine()
     {
         // lines[index]의 이름, 대사, 이미지를 UI에 넣기
+       DialogueLine line = dialogueData.dialogueLine[index];
+        characterName.text = line.characterName;
+        dialogueLines.text = line.dialogueLines;
+        OnLineShown?.Invoke(line);
         if (characterIcon != null)
-            characterName.text = dialogueData.dialogueLine[index].characterName;
-        dialogueLines.text = dialogueData.dialogueLine[index].dialogueLines;
-       // if(characterIcon.sprite != null)
-       //     characterIcon.sprite = dialogueData.dialogueLine[index].characterSprite;
+        {
+            bool hasSprite = line.characterSprite != null;
+            characterIcon.sprite = line.characterSprite;
+            characterIcon.enabled = hasSprite; 
+        }
+           
+       
     }
 
     private void Next()

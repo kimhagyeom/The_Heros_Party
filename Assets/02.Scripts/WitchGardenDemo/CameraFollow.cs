@@ -17,6 +17,7 @@ namespace WitchGardenDemo
         private float shakePower;        // 흔들림 세기
         private float shakeLength;       //  흔들림 시간
         private Vector3 followPosition = Vector3.zero;
+        private Transform focusTarget;
         private Vector3 shakeOffset;
         private void Start()
         {
@@ -25,12 +26,10 @@ namespace WitchGardenDemo
 
         void LateUpdate()
         {
-            if (target == null)
-            {
-                return;
-            }
+            Transform current = focusTarget != null ? focusTarget : target;   // 추가
+            if (current == null) return;
 
-            Vector3 desiredPosition = target.position + offset;
+            Vector3 desiredPosition = current.position + offset;
             followPosition = Vector3.Lerp(followPosition, desiredPosition, followSpeed * Time.deltaTime);
             
             //transform.LookAt(target.position + Vector3.up);
@@ -51,6 +50,14 @@ namespace WitchGardenDemo
             }
 
             transform.position = followPosition + shakeOffset;
+        }
+        public void Follow(Transform t)
+        {   
+            focusTarget = t;   
+        }
+        public void ClearFocus()
+        {
+            focusTarget = null;
         }
         // 기본 세기·시간으로 흔들기
         public void ShakeCamera()

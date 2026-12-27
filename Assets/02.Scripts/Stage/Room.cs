@@ -32,6 +32,7 @@ public class Room : MonoBehaviour
 
     [SerializeField] private BossController boss;
     [SerializeField] private DialogueData bossDialogue;
+    [SerializeField] private DialogueData bossOutroDialogue;
 
 
     public bool isCleared {get; private set;}
@@ -76,7 +77,10 @@ public class Room : MonoBehaviour
                     Debug.LogWarning("Boss가 비어있음", this); return;
                 }
 
-                boss.GetComponent<Health>().OnDied += ClearRoom;
+                //보스 클리어 후 대화
+                Health bossHealth = boss.GetComponent<Health>();
+                bossHealth.OnDied -= OnBossDied;   
+                bossHealth.OnDied += OnBossDied;
 
                 if (bossDialogue != null)
                     DialogueManager.Instance.PlayDialogue(bossDialogue, boss.StartBattle);
@@ -114,6 +118,15 @@ public class Room : MonoBehaviour
         {
             roomExit.DisableFog();
         }
+    }
+    private void OnBossDied()
+    {
+        boss.GetComponent<Health>().OnDied -= OnBossDied;
+
+        if (bossOutroDialogue != null)
+            DialogueManager.Instance.PlayDialogue(bossOutroDialogue, ClearRoom);
+        else
+            ClearRoom();
     }
     //플레이어 사망 리셋 시 처음 상태 호출
     public void ResetRoom()
