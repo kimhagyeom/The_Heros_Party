@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +14,7 @@ public class GameManager : Singleton<GameManager>
 
     [SerializeField] private string baseCampScene = "BaseCamp";
     [SerializeField] private float returnDelay = 1f; // 사망 연출 보여주는 시간
+    [SerializeField] private float idleDealy = 0.2f;
 
     // 테스트용 자동 시작. 메인 메뉴/스테이지 선택 붙이면 이 호출은 지우고 메뉴 쪽에서 StartGame()을 직접 호출할 것
     // private void Start()
@@ -33,6 +35,8 @@ public class GameManager : Singleton<GameManager>
         SetState(GameState.Cleared);
         RunSaveManager.Delete();
 
+        StartCoroutine(WaitForSeconds(idleDealy));
+
         OnStageClear?.Invoke();
 
         // 보스 죽는 모습 보여주고 베이스캠프로
@@ -50,6 +54,10 @@ public class GameManager : Singleton<GameManager>
 
         // 바로 넘어가면 어색해서 조금 기다렸다가 베이스캠프로
         //Invoke(nameof(GoToBaseCamp), returnDelay);
+    }
+    IEnumerator WaitForSeconds(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
     }
 
     private void GoToBaseCamp()
