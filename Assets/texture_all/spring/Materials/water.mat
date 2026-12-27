@@ -25,6 +25,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - USER_LUT
   - VIGNETTE_MASKED
   - _LIGHTINGMODE_FLAT
   - _RIM2STYLE_POIYOMI
@@ -1659,7 +1660,7 @@ Material:
     - _EnableDepthRimLighting: 0
     - _EnableDissolve: 0
     - _EnableDissolveAudioLink: 0
-    - _EnableDistortion: 0
+    - _EnableDistortion: 1
     - _EnableDistortionAudioLink: 0
     - _EnableEmission: 0
     - _EnableEmission1: 0
@@ -2308,7 +2309,7 @@ Material:
     - _MainSaturationGlobalMask: 0
     - _MainSaturationGlobalMaskBlendType: 2
     - _MainTexStochastic: 0
-    - _MainTexUV: 0
+    - _MainTexUV: 7
     - _MainTintTextureUV: 0
     - _MainUseVertexColorAlpha: 0
     - _MainVertexColoring: 0

@@ -4859,7 +4859,7 @@ Material:
     - _LookAtRedPivotOffset: {r: 0, g: 0, b: 0, a: 1}
     - _LookAtRedUpDirection: {r: 0, g: 1, b: 0, a: 1}
     - _MainColorAdjustTexturePan: {r: 0, g: 0, b: 0, a: 0}
-    - _MainTexPan: {r: 0, g: 0, b: 0, a: 0}
+    - _MainTexPan: {r: 0, g: 10, b: 0, a: 0}
     - _MainTintColor: {r: 1, g: 1, b: 1, a: 0}
     - _MainTintTexturePan: {r: 0, g: 0, b: 0, a: 0}
     - _MatCap2ndBlendUV1: {r: 0, g: 0, b: 0, a: 0}
