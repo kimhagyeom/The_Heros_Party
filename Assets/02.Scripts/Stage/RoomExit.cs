@@ -26,6 +26,7 @@ public class RoomExit : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if(!other.CompareTag("Player")) return;
+        if (StageManager.Instance == null) return; //베이스캠프는 BaseCampPortal이 이동 처리
 
         StageManager.Instance.RequestMoveTo(nextRoom, arrivalPoint);
     }
