@@ -27,7 +27,7 @@ public class LobbyUI : MonoBehaviour
         continueCanvasGroup.alpha = hasSave ? 1f : 0.4f;
 
         if (hasSave)
-            continueProgressText.text = $"방 {data.dungeon.roomIndex + 1} · HP {data.player.hp:0}";
+            continueProgressText.text = $"방 {Mathf.Max(1, data.dungeon.roomIndex)} · HP {data.player.hp:0}";
         else
             continueProgressText.text = "저장된 진행 없음";
     }

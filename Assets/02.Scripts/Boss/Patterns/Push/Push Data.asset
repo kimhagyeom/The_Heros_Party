@@ -22,4 +22,4 @@ MonoBehaviour:
   patternSound: {fileID: 8300000, guid: 2ada91f626de62741a6b5a918b458636, type: 3}
   Push_Distance: 10
   Push_Speed: 20
-  Stun_Duration: 1
+  Stun_Duration: 2

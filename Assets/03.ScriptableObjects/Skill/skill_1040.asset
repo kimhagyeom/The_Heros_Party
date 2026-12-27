@@ -19,8 +19,8 @@ MonoBehaviour:
   has_Target: 0
   icon: {fileID: 21300000, guid: f1dffe6e4d78c6546b7959ab00b402ef, type: 3}
   dmg_Rate: 1.5
-  cooldown: 0
-  max_Stacks: 1
+  cooldown: 2
+  max_Stacks: 3
   windup_Time: 0.1
   active_Time: 2
   recovery_Time: 0.1
