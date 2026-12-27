@@ -72,9 +72,9 @@ public class SkillSlotUI : MonoBehaviour
     void RebuildSwords()
     {
         // 기존 칼 제거
-        foreach (Image icon in swordIcons)
+        foreach (Transform gem in swordContainer)
         {
-            if (icon != null) Destroy(icon.gameObject);
+            Destroy(gem.gameObject);
         }
         swordIcons.Clear();
 
@@ -85,7 +85,9 @@ public class SkillSlotUI : MonoBehaviour
 
         for (int i = 0; i < max; i++)
         {
-            swordIcons.Add(Instantiate(swordPrefab, swordContainer));
+            Image gem = Instantiate(swordPrefab,swordContainer);
+            gem.transform.rotation = Quaternion.identity; //각도 조정
+            swordIcons.Add(gem.transform.GetChild(0).GetComponent<Image>());
         }
     }
     void RefreshIcon()
