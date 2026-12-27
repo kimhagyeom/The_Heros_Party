@@ -83,7 +83,7 @@ public class Room : MonoBehaviour
                 bossHealth.OnDied += OnBossDied;
 
                 if (bossDialogue != null)
-                    DialogueManager.Instance.PlayDialogue(bossDialogue, boss.StartBattle);
+                    DialogueManager.Instance.PlayBossIntro(bossDialogue, boss.StartBattle);
                 else
                     boss.StartBattle();   // 대사가 없으면 바로 전투
                 break;
